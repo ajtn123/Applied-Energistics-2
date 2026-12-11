@@ -21,6 +21,7 @@
 # include markdowns
 !*.md
 !LICENSE
+!LICENSES/
 
 # include sourcecode
 !docs/

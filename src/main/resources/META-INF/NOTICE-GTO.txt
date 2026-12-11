@@ -1,0 +1,20 @@
+Applied Energistics 2 (GTOCEuM)
+
+Based on Applied Energistics 2 v26.1.15-beta by Team AppliedEnergistics.
+GTOCEuM modified the pattern provider storage capability in December 2026.
+Corresponding source, including build files and upstream attribution:
+https://github.com/ajtn123/Applied-Energistics-2/tree/26.1.2-gto
+Original GregTech Odyssey fix:
+https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/4819b8a1fefb2969127022fc7d0de2f2c1068287
+
+The mod code is licensed under LGPL-3.0 and the public API under MIT.
+See META-INF/licenses for the accompanying license texts and NOTICE for
+third-party library attributions.
+
+The original textures and models are unmodified. Copyright (c) 2020
+Ridanisaurus Rid and (c) 2013-2020 AlgorithmX2 et al. They are licensed
+under CC BY-NC-SA 3.0: https://creativecommons.org/licenses/by-nc-sa/3.0/
+Text and translations are CC0: https://creativecommons.org/publicdomain/zero/1.0/
+The guidebook click sound by EminYILDIRIM is licensed under CC BY 4.0:
+https://freesound.org/people/EminYILDIRIM/sounds/536108/
+https://creativecommons.org/licenses/by/4.0/

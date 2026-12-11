@@ -11,6 +11,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
+import appeng.api.AECapabilities;
 import appeng.api.config.Actionable;
 import appeng.api.config.LockCraftingMode;
 import appeng.api.config.Settings;
@@ -284,6 +285,8 @@ public final class PatternProviderLockModePlots {
         plot.test(helper -> {
             var host = getHost(helper);
             var pp = host.getLogic();
+            var returnStorage = helper.getCapability(BlockPos.ZERO, AECapabilities.ME_STORAGE, Direction.UP);
+            helper.check(returnStorage == pp.getReturnInv(), "ME storage should expose the provider return buffer");
 
             helper.startSequence()
                     .thenExecuteAfter(1, () -> {
@@ -299,14 +302,16 @@ public final class PatternProviderLockModePlots {
                     })
                     .thenExecuteAfter(1, () -> {
                         // Return one plank to the pattern provider (simulate)
-                        pp.getReturnInv().insert(AEItemKey.of(Items.OAK_PLANKS), 1, Actionable.SIMULATE, null);
+                        var accepted = returnStorage.insert(AEItemKey.of(Items.OAK_PLANKS), 1, Actionable.SIMULATE,
+                                null);
+                        helper.assertEquals(BlockPos.ZERO, 1L, accepted);
                         // Simulation should not have changed the state
                         helper.assertEquals(BlockPos.ZERO, LockCraftingMode.LOCK_UNTIL_RESULT,
                                 pp.getCraftingLockedReason());
                         helper.assertEquals(BlockPos.ZERO, TWO_PLANK.get(), pp.getUnlockStack());
 
                         // Now insert 1 for real
-                        pp.getReturnInv().insert(AEItemKey.of(Items.OAK_PLANKS), 1, Actionable.MODULATE, null);
+                        returnStorage.insert(AEItemKey.of(Items.OAK_PLANKS), 1, Actionable.MODULATE, null);
 
                         // This should STILL not have reduced the expected amount, because it will happen
                         // only once the items are pushed into the network
@@ -324,7 +329,7 @@ public final class PatternProviderLockModePlots {
                     })
                     .thenExecute(() -> {
                         // Now insert another one for real
-                        pp.getReturnInv().insert(AEItemKey.of(Items.OAK_PLANKS), 1, Actionable.MODULATE, null);
+                        returnStorage.insert(AEItemKey.of(Items.OAK_PLANKS), 1, Actionable.MODULATE, null);
                     })
                     .thenExecuteAfter(1, () -> {
                         // This should have unlocked the provider

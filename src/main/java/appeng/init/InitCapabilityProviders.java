@@ -138,6 +138,10 @@ public final class InitCapabilityProviders {
                 AECapabilities.GENERIC_INTERNAL_INV,
                 AEBlockEntities.PATTERN_PROVIDER.get(),
                 (blockEntity, context) -> blockEntity.getLogic().getReturnInv());
+        event.registerBlockEntity(
+                AECapabilities.ME_STORAGE,
+                AEBlockEntities.PATTERN_PROVIDER.get(),
+                (blockEntity, context) -> blockEntity.getLogic().getReturnInv());
     }
 
     private static void initCondenser(RegisterCapabilitiesEvent event) {
@@ -226,6 +230,8 @@ public final class InitCapabilityProviders {
                 (part, direction) -> part.getLogic().getBlankPatternInv().toResourceHandler(),
                 PatternEncodingTerminalPart.class);
         event.register(AECapabilities.GENERIC_INTERNAL_INV, (part, context) -> part.getLogic().getReturnInv(),
+                PatternProviderPart.class);
+        event.register(AECapabilities.ME_STORAGE, (part, context) -> part.getLogic().getReturnInv(),
                 PatternProviderPart.class);
         event.register(AECapabilities.GENERIC_INTERNAL_INV,
                 (part, context) -> part.getInterfaceLogic().getStorage(),
