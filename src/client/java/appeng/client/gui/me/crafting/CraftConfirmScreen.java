@@ -19,39 +19,31 @@
 package appeng.client.gui.me.crafting;
 
 import java.text.NumberFormat;
+import java.util.List;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-import appeng.client.gui.AEBaseScreen;
-import appeng.client.gui.StackWithBounds;
 import appeng.client.gui.style.ScreenStyle;
-import appeng.client.gui.widgets.Scrollbar;
 import appeng.core.localization.GuiText;
 import appeng.menu.me.crafting.CraftConfirmMenu;
 import appeng.menu.me.crafting.CraftingPlanSummary;
+import appeng.menu.me.crafting.CraftingPlanSummaryEntry;
 
 /**
  * This screen shows the computed crafting plan and allows the player to select a CPU on which it should be scheduled
  * for crafting.
  */
-public class CraftConfirmScreen extends AEBaseScreen<CraftConfirmMenu> {
-
-    private final CraftConfirmTableRenderer table;
+public class CraftConfirmScreen extends CraftingTableScreen<CraftConfirmMenu, CraftingPlanSummaryEntry> {
 
     private final Button start;
     private final Button selectCPU;
-    private final Scrollbar scrollbar;
 
     public CraftConfirmScreen(CraftConfirmMenu menu, Inventory playerInventory, Component title,
             ScreenStyle style) {
-        super(menu, playerInventory, title, style);
-        this.table = new CraftConfirmTableRenderer(this, 9, 19);
-
-        this.scrollbar = widgets.addScrollBar("scrollbar", Scrollbar.BIG);
+        super(menu, playerInventory, title, style, screen -> new CraftConfirmTableRenderer(screen, 9, 19));
 
         this.start = widgets.addButton("start", GuiText.Start.text(), this::start);
         this.start.active = false;
@@ -100,8 +92,7 @@ public class CraftConfirmScreen extends AEBaseScreen<CraftConfirmMenu> {
         setTextContent(TEXT_ID_DIALOG_TITLE, GuiText.CraftingPlan.text(planDetails));
         setTextContent("cpu_status", cpuDetails);
 
-        final int size = plan != null ? plan.getEntries().size() : 0;
-        scrollbar.setRange(0, this.table.getScrollableRows(size), 1);
+        showEntries(plan == null ? List.of() : plan.getEntries());
     }
 
     private Component getNextCpuButtonLabel() {
@@ -119,31 +110,10 @@ public class CraftConfirmScreen extends AEBaseScreen<CraftConfirmMenu> {
         return GuiText.SelectedCraftingCPU.text(cpuName);
     }
 
-    @Override
-    public void drawFG(GuiGraphicsExtractor guiGraphics, int offsetX, int offsetY, int mouseX,
-            int mouseY) {
-
-        CraftingPlanSummary plan = menu.getPlan();
-        if (plan != null) {
-            this.table.render(guiGraphics, mouseX, mouseY, plan.getEntries(), scrollbar.getCurrentScroll());
-        }
-
-    }
-
-    @org.jetbrains.annotations.Nullable
-    @Override
-    public StackWithBounds getStackUnderMouse(double mouseX, double mouseY) {
-        var hovered = table.getHoveredStack();
-        if (hovered != null) {
-            return hovered;
-        }
-        return super.getStackUnderMouse(mouseX, mouseY);
-    }
-
     // Allow players to confirm a craft via the enter key
     @Override
     public boolean keyPressed(KeyEvent event) {
-        if (event.isConfirmation()) {
+        if (!search.isFocused() && event.isConfirmation()) {
             this.start();
             return true;
         }

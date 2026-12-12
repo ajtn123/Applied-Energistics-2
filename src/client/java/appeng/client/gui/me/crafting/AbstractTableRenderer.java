@@ -34,7 +34,7 @@ import appeng.client.gui.StackWithBounds;
 import appeng.client.gui.style.PaletteColor;
 
 /**
- * Renders a 3x5 table where each cell displays an item and some text next to it.
+ * Renders a three-column table where each cell displays an item and some text next to it.
  */
 public abstract class AbstractTableRenderer<T> {
 
@@ -56,7 +56,8 @@ public abstract class AbstractTableRenderer<T> {
     private final float lineHeight;
     private final int x;
     private final int y;
-    private final int rows;
+    static final int ROW_HEIGHT = CELL_HEIGHT + CELL_BORDER;
+    int rows;
     private StackWithBounds hoveredStack;
 
     public AbstractTableRenderer(AEBaseScreen<?> screen, int x, int y, int rows) {

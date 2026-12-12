@@ -83,7 +83,15 @@ public final class MachineCraftingCpuTestPlots {
         }
 
         @Override
+        public boolean canOfferCpu(long bytes, IActionSource source) {
+            return bytes <= 4096;
+        }
+
+        @Override
         public ManagedCpu offerCpu(ICraftingPlan plan, IActionSource source) {
+            if (!canOfferCpu(plan.bytes(), source)) {
+                return null;
+            }
             var cpu = createCpu(plan.bytes(), 1, Component.literal("On demand"));
             cpus.add(cpu);
             return cpu;
@@ -109,6 +117,35 @@ public final class MachineCraftingCpuTestPlots {
                     List.of(new GenericStack(AEItemKey.of(Items.OAK_PLANKS), 4)));
             be.getLogic().getPatternInv().addItems(pattern);
             be.getLogic().setBlockingPolicy(PatternProviderBlockingMode.ANY_CONTENT);
+        });
+    }
+
+    @TestPlot(value = "machine_crafting_cpu_previews_capacity", maxTicks = 400)
+    public static void previewCapacity(PlotBuilder plot) {
+        setup(plot);
+        plot.chest(CHEST);
+        plot.test(helper -> {
+            var machine = new Machine(helper);
+            var source = new BaseActionSource();
+            var job = new TestCraftingJob(helper, PROVIDER, AEItemKey.of(Items.OAK_PLANKS), 4);
+            helper.startSequence()
+                    .thenWaitUntil(() -> helper.assertGridOnline(PROVIDER))
+                    .thenExecute(machine::connect)
+                    .thenWaitUntil(() -> {
+                        var service = helper.getGrid(PROVIDER).getCraftingService();
+                        helper.check(service.canOfferCpu(4096, source), "On-demand capacity missing");
+                        helper.check(!service.canOfferCpu(4097, source), "Oversized job should be rejected");
+                        helper.check(machine.cpus.isEmpty(), "Preview allocated a CPU");
+                    })
+                    .thenWaitUntil(job::tickUntilStarted)
+                    .thenExecute(() -> {
+                        helper.assertEquals(PROVIDER, 1, machine.cpus.size());
+                        helper.check(machine.cpus.getFirst().isBusy(), "Submission should create a CPU");
+                        machine.node.destroy();
+                    })
+                    .thenWaitUntil(() -> helper.check(!helper.getGrid(PROVIDER).getCraftingService()
+                            .canOfferCpu(4096, source), "Disconnected machine still offering capacity"))
+                    .thenSucceed();
         });
     }
 

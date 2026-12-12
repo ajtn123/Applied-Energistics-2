@@ -18,10 +18,12 @@
 
 package appeng.crafting;
 
+import java.util.List;
 import java.util.Map;
 
 import appeng.api.crafting.IPatternDetails;
 import appeng.api.networking.crafting.ICraftingPlan;
+import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 
@@ -32,5 +34,12 @@ public record CraftingPlan(GenericStack finalOutput,
         KeyCounter usedItems,
         KeyCounter emittedItems,
         KeyCounter missingItems,
-        Map<IPatternDetails, Long> patternTimes) implements ICraftingPlan {
+        Map<IPatternDetails, Long> patternTimes,
+        List<AEKey> cycle) implements ICraftingPlan {
+    public CraftingPlan(GenericStack finalOutput, long bytes, boolean simulation, boolean multiplePaths,
+            KeyCounter usedItems, KeyCounter emittedItems, KeyCounter missingItems,
+            Map<IPatternDetails, Long> patternTimes) {
+        this(finalOutput, bytes, simulation, multiplePaths, usedItems, emittedItems, missingItems, patternTimes,
+                List.of());
+    }
 }

@@ -136,6 +136,11 @@ public interface ICraftingService extends IGridService {
      */
     ImmutableSet<ICraftingCPU> getCpus();
 
+    /** Check on-demand machine capacity without creating a CPU or changing the set of selectable CPUs. */
+    default boolean canOfferCpu(long bytes, IActionSource source) {
+        return false;
+    }
+
     /**
      * @param what to be requested item
      *

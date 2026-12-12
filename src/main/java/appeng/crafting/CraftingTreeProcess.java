@@ -34,7 +34,7 @@ import appeng.crafting.inv.CraftingSimulationState;
  */
 public class CraftingTreeProcess {
 
-    private final CraftingTreeNode parent;
+    final CraftingTreeNode parent;
     final IPatternDetails details;
     private final CraftingCalculation job;
     // Use linked hashmap to ensure deterministic ordering of subcrafts

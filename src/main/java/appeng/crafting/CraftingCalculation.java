@@ -50,6 +50,7 @@ public class CraftingCalculation {
     private final NetworkCraftingSimulationState networkInv;
     private final Level level;
     private final KeyCounter missing = new KeyCounter();
+    private List<AEKey> cycle = List.of();
     private final Object monitor = new Object();
     private final Stopwatch watch = Stopwatch.createUnstarted();
     private final CraftingTreeNode tree;
@@ -82,6 +83,14 @@ public class CraftingCalculation {
 
     void addMissing(AEKey what, long amount) {
         missing.add(what, amount);
+    }
+
+    void recordCycle(List<AEKey> path) {
+        cycle = List.copyOf(path);
+    }
+
+    public List<AEKey> getCycle() {
+        return cycle;
     }
 
     public ICraftingPlan run() {

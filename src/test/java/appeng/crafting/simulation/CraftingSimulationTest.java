@@ -2,6 +2,7 @@ package appeng.crafting.simulation;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -22,6 +23,7 @@ import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.core.AELog;
+import appeng.crafting.CraftingPlan;
 import appeng.crafting.inv.CraftingSimulationState;
 import appeng.crafting.simulation.helpers.ProcessingPatternBuilder;
 import appeng.crafting.simulation.helpers.SimulationEnv;
@@ -179,6 +181,30 @@ public class CraftingSimulationTest {
                 .usedMatch(emptyBucket, mult(dirt, 100))
                 .bytesMatch(5, 500, 100);
         // the important thing is that the bucket was reused, so only 1 needed to be extracted from the network!
+    }
+
+    @Test
+    public void testMissingCycleAndAvailableAlternative() {
+        var env = new SimulationEnv();
+        var a = item(Items.STONE);
+        var b = item(Items.COBBLESTONE);
+        var c = item(Items.GRAVEL);
+        env.addPattern(new ProcessingPatternBuilder(a).addPreciseInput(1, b).build());
+        env.addPattern(new ProcessingPatternBuilder(b).addPreciseInput(1, c).build());
+        env.addPattern(new ProcessingPatternBuilder(c).addPreciseInput(1, a).build());
+        var failed = (CraftingPlan) env.runSimulation(a, CalculationStrategy.REPORT_MISSING_ITEMS);
+        assertThatPlan(failed).failed().missingMatch(c);
+        assertThat(failed.cycle()).isEqualTo(List.of(a.what(), b.what(), c.what(), a.what()));
+
+        var dirt = item(Items.DIRT);
+        env.addPattern(new ProcessingPatternBuilder(c).addPreciseInput(1, dirt).build());
+        var missing = (CraftingPlan) env.runSimulation(a, CalculationStrategy.REPORT_MISSING_ITEMS);
+        assertThatPlan(missing).failed().missingMatch(dirt);
+        assertThat(missing.cycle()).isEmpty();
+        env.addStoredItem(dirt);
+        var success = (CraftingPlan) env.runSimulation(a, CalculationStrategy.REPORT_MISSING_ITEMS);
+        assertThatPlan(success).succeeded();
+        assertThat(success.cycle()).isEmpty();
     }
 
     @Test

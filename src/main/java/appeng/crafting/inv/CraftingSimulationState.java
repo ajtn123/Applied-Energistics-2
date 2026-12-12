@@ -203,6 +203,6 @@ public abstract class CraftingSimulationState implements ICraftingSimulationStat
                 state.requiredExtract,
                 state.emittedItems,
                 calculation.getMissingItems(),
-                state.crafts);
+                state.crafts, calculation.getCycle());
     }
 }

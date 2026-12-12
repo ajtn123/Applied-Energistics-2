@@ -418,6 +418,7 @@
   "gui.ae2.PatternAccessTerminal": "样板管理终端",
   "gui.ae2.PatternAccessTerminalHint": "在样板管理终端中显示或隐藏。",
   "gui.ae2.PatternAccessTerminalShort": "样板管理终端",
+  "gui.ae2.CraftingCycle": "合成循环（点击复制 ID）  %s",
   "gui.ae2.FacilityTitle": "设施管理",
   "gui.ae2.FacilityAll": "全部",
   "gui.ae2.FacilityIdle": "空闲",

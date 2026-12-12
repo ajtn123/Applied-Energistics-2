@@ -418,6 +418,7 @@
   "gui.ae2.PatternAccessTerminal": "Pattern Access Terminal",
   "gui.ae2.PatternAccessTerminalHint": "Show Or Hide on Pattern Access Terminal.",
   "gui.ae2.PatternAccessTerminalShort": "Pattern A. Terminal",
+  "gui.ae2.CraftingCycle": "Crafting cycle (click an ID to copy)  %s",
   "gui.ae2.FacilityTitle": "Facilities",
   "gui.ae2.FacilityAll": "All",
   "gui.ae2.FacilityIdle": "Idle",

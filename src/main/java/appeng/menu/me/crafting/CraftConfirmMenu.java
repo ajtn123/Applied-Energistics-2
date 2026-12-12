@@ -26,7 +26,9 @@ import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerPlayer;
@@ -51,7 +53,9 @@ import appeng.api.stacks.GenericStack;
 import appeng.api.storage.ISubMenuHost;
 import appeng.core.AELog;
 import appeng.core.AppEng;
+import appeng.core.localization.GuiText;
 import appeng.core.network.clientbound.CraftConfirmPlanPacket;
+import appeng.crafting.CraftingPlan;
 import appeng.crafting.execution.CraftingSubmitResult;
 import appeng.helpers.ICraftingGridMenu;
 import appeng.me.helpers.PlayerSource;
@@ -96,6 +100,7 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
     // Indicates whether any CPUs are available
     @GuiSync(6)
     public boolean noCPU = true;
+    private boolean hasMatchingCpu;
 
     // Properties of the currently selected crafting CPU, this can be null
     // if no CPUs are available, or if an automatic one is selected
@@ -221,6 +226,8 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
         }
 
         this.cpuCycler.detectAndSendChanges(grid);
+        noCPU = !hasMatchingCpu && (result == null || result.simulation()
+                || !grid.getCraftingService().canOfferCpu(result.bytes(), getActionSrc()));
 
         super.broadcastChanges();
 
@@ -236,6 +243,18 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
                 this.plan = CraftingPlanSummary.fromJob(getGrid(), getActionSrc(), this.result);
 
                 sendPacketToClient(new CraftConfirmPlanPacket(plan));
+                if (result instanceof CraftingPlan computed && computed.simulation() && !computed.cycle().isEmpty()) {
+                    var path = Component.empty();
+                    for (var key : computed.cycle()) {
+                        if (!path.getSiblings().isEmpty()) {
+                            path.append(" → ");
+                        }
+                        var id = key.getId().toString();
+                        path.append(Component.literal(id).withStyle(style -> style.withColor(ChatFormatting.AQUA)
+                                .withClickEvent(new ClickEvent.CopyToClipboard(id))));
+                    }
+                    AppEng.instance().sendSystemMessage(getPlayer(), GuiText.CraftingCycle.text(path));
+                }
             } catch (Throwable e) {
                 AppEng.instance().sendSystemMessage(this.getPlayerInventory().player, Component.literal("Error: " + e));
                 AELog.warn("Failed to start crafting job.", e);
@@ -305,7 +324,7 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
     }
 
     private void onCPUSelectionChanged(CraftingCPURecord cpuRecord, boolean cpusAvailable) {
-        noCPU = !cpusAvailable;
+        hasMatchingCpu = cpusAvailable;
 
         if (cpuRecord == null) {
             cpuBytesAvail = 0;

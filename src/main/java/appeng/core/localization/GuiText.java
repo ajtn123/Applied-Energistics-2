@@ -164,6 +164,7 @@ public enum GuiText implements LocalizationEnum {
     PatternAccessTerminal("Pattern Access Terminal"),
     PatternAccessTerminalHint("Show Or Hide on Pattern Access Terminal."),
     PatternAccessTerminalShort("Pattern A. Terminal"),
+    CraftingCycle("Crafting cycle (click an ID to copy)  %s"),
     FacilityTitle("Facilities"),
     FacilityAll("All"),
     FacilityIdle("Idle"),

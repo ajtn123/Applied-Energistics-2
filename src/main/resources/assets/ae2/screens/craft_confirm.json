@@ -15,12 +15,18 @@
     "cpu_status": {
       "position": {
         "left": 109,
-        "top": 165
+        "bottom": 41
       },
       "align": "CENTER"
     }
   },
   "widgets": {
+    "search": {
+      "left": 64,
+      "bottom": 22,
+      "width": 90,
+      "height": 14
+    },
     "scrollbar": {
       "left": 218,
       "top": 19,

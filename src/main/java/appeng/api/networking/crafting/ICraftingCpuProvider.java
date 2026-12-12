@@ -31,6 +31,14 @@ public interface ICraftingCpuProvider extends IGridNodeService, IActionHost {
     Set<ManagedCpu> getCraftingCpus();
 
     /**
+     * Whether automatic selection can provision a CPU for this source. The confirmation menu polls this without
+     * reserving capacity. Only allocate a CPU when {@link #offerCpu} is called at submission.
+     */
+    default boolean canOfferCpu(long bytes, IActionSource source) {
+        return false;
+    }
+
+    /**
      * Called when the network has no suitable existing CPU. A machine with spare capacity can provision a CPU for the
      * request and add it to {@link #getCraftingCpus()} before returning it. AE2 rechecks eligibility and schedules a
      * refresh. Returning a CPU does not guarantee that the ingredients will be available.

@@ -280,8 +280,36 @@ public class CraftingTreeNode {
 
         if (this.job.isSimulation()) {
             job.addMissing(this.what, totalRequestedItems);
+            if (nodes.isEmpty() && job.getCycle().isEmpty()) {
+                explainMissingPattern();
+            }
         } else {
             throw new CraftBranchFailure(this.what, totalRequestedItems);
+        }
+    }
+
+    /** Only explain a missing input when no usable pattern remains. A shared byproduct alone isn't a cycle. */
+    private void explainMissingPattern() {
+        var gridNode = job.simRequester.getGridNode();
+        if (gridNode == null) {
+            return;
+        }
+        for (var pattern : gridNode.getGrid().getCraftingService().getCraftingFor(what)) {
+            for (var input : pattern.getInputs()) {
+                var first = input.getPossibleInputs()[0];
+                var path = new ArrayList<AEKey>();
+                // Bound the diagnostic sent to chat independently of the depth of the actual plan.
+                for (var node = this; node != null
+                        && path.size() < 32; node = node.parent == null ? null : node.parent.parent) {
+                    path.add(node.what);
+                    if (node.what.matches(first)) {
+                        var cycle = new ArrayList<>(path.reversed());
+                        cycle.add(node.what);
+                        job.recordCycle(cycle);
+                        return;
+                    }
+                }
+            }
         }
     }
 

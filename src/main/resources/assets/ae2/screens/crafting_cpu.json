@@ -14,6 +14,12 @@
     }
   },
   "widgets": {
+    "search": {
+      "left": 10,
+      "bottom": 22,
+      "width": 84,
+      "height": 14
+    },
     "suspend": {
       "left": 103,
       "bottom": 25,

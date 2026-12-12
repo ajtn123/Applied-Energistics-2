@@ -37,10 +37,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 import appeng.api.config.CpuSelectionMode;
 import appeng.api.config.Settings;
-import appeng.client.gui.AEBaseScreen;
-import appeng.client.gui.StackWithBounds;
 import appeng.client.gui.style.ScreenStyle;
-import appeng.client.gui.widgets.Scrollbar;
 import appeng.client.gui.widgets.ServerSettingToggleButton;
 import appeng.client.gui.widgets.SettingToggleButton;
 import appeng.core.localization.GuiText;
@@ -51,27 +48,19 @@ import appeng.menu.me.crafting.CraftingStatusEntry;
 /**
  * This screen shows the current crafting job that a crafting CPU is working on (if any).
  */
-public class CraftingCPUScreen<T extends CraftingCPUMenu> extends AEBaseScreen<T> {
+public class CraftingCPUScreen<T extends CraftingCPUMenu> extends CraftingTableScreen<T, CraftingStatusEntry> {
 
     private static final Logger LOG = LoggerFactory.getLogger(CraftingCPUScreen.class);
 
-    private final CraftingStatusTableRenderer table;
-
     private final Button cancel;
     private final Button suspend;
-
-    private final Scrollbar scrollbar;
 
     private final SettingToggleButton<CpuSelectionMode> schedulingModeButton;
 
     private CraftingStatus status;
 
     public CraftingCPUScreen(T menu, Inventory playerInventory, Component title, ScreenStyle style) {
-        super(menu, playerInventory, title, style);
-
-        this.table = new CraftingStatusTableRenderer(this, 9, 19);
-
-        this.scrollbar = widgets.addScrollBar("scrollbar", Scrollbar.BIG);
+        super(menu, playerInventory, title, style, screen -> new CraftingStatusTableRenderer(screen, 9, 19));
 
         this.cancel = this.widgets.addButton("cancel", GuiText.Cancel.text(), menu::cancelCrafting);
         this.suspend = this.widgets.addButton("suspend", GuiText.Suspend.text(), menu::toggleScheduling);
@@ -111,8 +100,7 @@ public class CraftingCPUScreen<T extends CraftingCPUMenu> extends AEBaseScreen<T
         }
         setTextContent(TEXT_ID_DIALOG_TITLE, title);
 
-        final int size = this.status != null ? this.status.getEntries().size() : 0;
-        scrollbar.setRange(0, this.table.getScrollableRows(size), 1);
+        showEntries(getVisualEntries());
 
         this.schedulingModeButton.set(this.menu.getSchedulingMode());
     }
@@ -127,25 +115,6 @@ public class CraftingCPUScreen<T extends CraftingCPUMenu> extends AEBaseScreen<T
         this.suspend.active = this.cancel.active;
 
         super.extractRenderState(guiGraphics, mouseX, mouseY, btn);
-    }
-
-    @Override
-    public void drawFG(GuiGraphicsExtractor guiGraphics, int offsetX, int offsetY, int mouseX, int mouseY) {
-        super.drawFG(guiGraphics, offsetX, offsetY, mouseX, mouseY);
-
-        if (status != null) {
-            this.table.render(guiGraphics, mouseX, mouseY, status.getEntries(), scrollbar.getCurrentScroll());
-        }
-    }
-
-    @org.jetbrains.annotations.Nullable
-    @Override
-    public StackWithBounds getStackUnderMouse(double mouseX, double mouseY) {
-        var hovered = table.getHoveredStack();
-        if (hovered != null) {
-            return hovered;
-        }
-        return super.getStackUnderMouse(mouseX, mouseY);
     }
 
     public void postUpdate(CraftingStatus status) {

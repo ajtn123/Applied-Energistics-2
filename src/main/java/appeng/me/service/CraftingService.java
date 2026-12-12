@@ -462,6 +462,18 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
         return validCpusClusters.get(0);
     }
 
+    @Override
+    public boolean canOfferCpu(long bytes, IActionSource source) {
+        for (var entry : cpuProviders.entrySet()) {
+            var node = entry.getKey();
+            var provider = entry.getValue();
+            if (node.isActive() && node == provider.getActionableNode() && provider.canOfferCpu(bytes, source)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     @Nullable
     private CraftingCPUCluster requestMachineCpu(ICraftingPlan job, IActionSource source) {
         for (var entry : cpuProviders.entrySet()) {
