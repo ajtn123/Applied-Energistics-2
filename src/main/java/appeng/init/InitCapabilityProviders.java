@@ -36,6 +36,7 @@ import appeng.parts.networking.EnergyAcceptorPart;
 import appeng.parts.p2p.FEP2PTunnelPart;
 import appeng.parts.p2p.FluidP2PTunnelPart;
 import appeng.parts.p2p.ItemP2PTunnelPart;
+import appeng.server.testplots.PatternProviderRoutingTestPlots;
 
 public final class InitCapabilityProviders {
 
@@ -51,6 +52,7 @@ public final class InitCapabilityProviders {
         event.setProxyable(AECapabilities.ME_STORAGE_INSERT);
         // Why not - in principle a crafting machine could be behind a tunnel.
         event.setProxyable(AECapabilities.CRAFTING_MACHINE);
+        event.setNonProxyable(AECapabilities.PATTERN_PROVIDER_TARGETS);
         // Why not - this is a storage capability, albeit in principle not exposed directly.
         event.setProxyable(AECapabilities.GENERIC_INTERNAL_INV);
         // Definitely not proxyable, we don't want to connect nodes through a capability tunnel.
@@ -60,6 +62,9 @@ public final class InitCapabilityProviders {
     }
 
     public static void register(RegisterCapabilitiesEvent event) {
+        if (Boolean.getBoolean("appeng.tests")) {
+            PatternProviderRoutingTestPlots.registerRouter(event);
+        }
 
         var partEvent = new RegisterPartCapabilitiesEvent();
         partEvent.addHostType(AEBlockEntities.CABLE_BUS.get());

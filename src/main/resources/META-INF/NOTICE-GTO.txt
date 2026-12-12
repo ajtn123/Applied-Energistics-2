@@ -4,7 +4,7 @@ Based on Applied Energistics 2 v26.1.15-beta by Team AppliedEnergistics.
 GTOCEuM modified pattern provider storage, interface ingress, export buses, machine output,
 item and fluid P2P delivery, storage mounts, Pattern Access Terminal transfers,
 brushable Sky Stone, wireless terminal access, terminal inventory views, pattern batch dispatch,
-and provider blocking in December 2026.
+provider blocking, and multi-destination routing in December 2026.
 Corresponding source, including build files and upstream attribution:
 https://github.com/ajtn123/Applied-Energistics-2/tree/26.1.2-gto
 Original GregTech Odyssey changes:
@@ -16,6 +16,7 @@ https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/414cebe4bce
 https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/b3ade9bf51f65893e16176c241b589150007cc46
 Pattern provider behavior reference:
 https://github.com/GregTech-Odyssey/GTOCore-Main/blob/26873b5716bd16a2bec1817a1fefa75512d221d2/src/main/java/com/gtocore/mixin/ae2/crafting/PatternProviderLogicMixin.java
+https://github.com/GregTech-Odyssey/GTOCore-Main/blob/26873b5716bd16a2bec1817a1fefa75512d221d2/src/main/java/com/gtocore/common/machine/tesseract/AdvancedTesseractMachine.java
 
 The mod code is licensed under LGPL-3.0 and the public API under MIT.
 See META-INF/licenses for the accompanying license texts and NOTICE for

@@ -26,6 +26,7 @@ import net.neoforged.neoforge.capabilities.BlockCapability;
 import appeng.api.behaviors.GenericInternalInventory;
 import appeng.api.implementations.blockentities.ICraftingMachine;
 import appeng.api.implementations.blockentities.ICrankable;
+import appeng.api.implementations.blockentities.PatternProviderTargetSource;
 import appeng.api.networking.IInWorldGridNodeHost;
 import appeng.api.storage.MEStorage;
 import appeng.core.AppEng;
@@ -49,6 +50,9 @@ public final class AECapabilities {
 
     public static BlockCapability<ICraftingMachine, @Nullable Direction> CRAFTING_MACHINE = BlockCapability
             .createSided(AppEng.makeId("crafting_machine"), ICraftingMachine.class);
+
+    public static final BlockCapability<PatternProviderTargetSource, @Nullable Direction> PATTERN_PROVIDER_TARGETS = BlockCapability
+            .createSided(AppEng.makeId("pattern_provider_targets"), PatternProviderTargetSource.class);
 
     public static BlockCapability<GenericInternalInventory, @Nullable Direction> GENERIC_INTERNAL_INV = BlockCapability
             .createSided(AppEng.makeId("generic_internal_inv"), GenericInternalInventory.class);
