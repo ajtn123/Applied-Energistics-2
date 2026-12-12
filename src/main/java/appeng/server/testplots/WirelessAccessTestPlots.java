@@ -10,22 +10,71 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
 import appeng.api.config.Actionable;
 import appeng.api.features.GridLinkables;
+import appeng.api.networking.GridHelper;
+import appeng.api.networking.InterdimensionalLinkEvent;
 import appeng.api.networking.WirelessTerminalAccessEvent;
 import appeng.api.stacks.AEItemKey;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
+import appeng.me.GridConnection;
 import appeng.menu.locator.MenuLocators;
 import appeng.server.testworld.PlotBuilder;
 
 @TestPlotClass
 public final class WirelessAccessTestPlots {
     private WirelessAccessTestPlots() {
+    }
+
+    @TestPlot("interdimensional_link_suspension")
+    public static void linkSuspension(PlotBuilder plot) {
+        plot.creativeEnergyCell(BlockPos.ZERO);
+        plot.test(helper -> helper.startSequence()
+                .thenExecute(() -> {
+                    var level = helper.getLevel();
+                    var remote = level.getServer().getLevel(Level.NETHER);
+                    var local = helper.getGridNode(BlockPos.ZERO);
+                    var endpoint = GridHelper.createManagedNode(new Object(), (owner, node) -> {
+                    }).setInWorldNode(false);
+                    endpoint.create(remote, null);
+                    var other = endpoint.getNode();
+                    var link = GridHelper.createConnection(local, other);
+                    helper.check(local.getGrid() == other.getGrid(), "Initial connection failed");
+                    Consumer<InterdimensionalLinkEvent> storm = event -> {
+                        if (event.first() == remote || event.second() == remote)
+                            event.block();
+                    };
+                    NeoForge.EVENT_BUS.addListener(storm);
+                    try {
+                        GridConnection.refreshRemoteLinks();
+                        helper.check(local.getGrid() != other.getGrid(), "Blocked link did not split");
+                        helper.check(link == GridHelper.createConnection(local, other), "Suspended handle changed");
+                    } finally {
+                        NeoForge.EVENT_BUS.unregister(storm);
+                    }
+                    GridConnection.refreshRemoteLinks();
+                    helper.check(local.getGrid() == other.getGrid(), "Lost connection after storm");
+                    link.destroy();
+                    NeoForge.EVENT_BUS.addListener(storm);
+                    try {
+                        var blocked = GridHelper.createConnection(local, other);
+                        helper.check(local.getGrid() != other.getGrid(), "New link bypassed block");
+                        blocked.destroy();
+                        GridHelper.createConnection(local, other);
+                        endpoint.destroy();
+                    } finally {
+                        NeoForge.EVENT_BUS.unregister(storm);
+                    }
+                    GridConnection.refreshRemoteLinks();
+                    helper.check(local.getConnections().isEmpty(), "Removed endpoint reconnected");
+                })
+                .thenSucceed());
     }
 
     @TestPlot("wireless_terminal_rechecks_access_policy")

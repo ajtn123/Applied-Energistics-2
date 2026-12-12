@@ -18,7 +18,10 @@
 
 package appeng.me;
 
+import java.util.HashSet;
+import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
@@ -26,15 +29,55 @@ import com.google.common.collect.ImmutableList;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.Direction;
+import net.neoforged.neoforge.common.NeoForge;
 
 import appeng.api.networking.GridFlags;
 import appeng.api.networking.IGridConnection;
 import appeng.api.networking.IGridNode;
 import appeng.api.networking.IGridNodeListener;
+import appeng.api.networking.InterdimensionalLinkEvent;
 import appeng.api.networking.pathing.ChannelMode;
 import appeng.me.pathfinding.IPathItem;
 
 public class GridConnection implements IGridConnection, IPathItem {
+    // Only cross-level links participate. Keep suspended handles alive until an endpoint is removed.
+    private static final Set<GridConnection> remoteLinks = new HashSet<>();
+    private boolean suspended;
+    private boolean retired;
+
+    public static void refreshRemoteLinks() {
+        if (remoteLinks.isEmpty())
+            return;
+        for (var link : List.copyOf(remoteLinks)) {
+            if (link.retired)
+                continue;
+            boolean blocked = link.blocked();
+            if (blocked != link.suspended && !link.retired) {
+                link.suspended = blocked;
+                if (blocked)
+                    link.disconnect();
+                else
+                    link.connect();
+            }
+        }
+    }
+
+    public static void clearRemoteLinks() {
+        remoteLinks.clear();
+    }
+
+    private boolean blocked() {
+        return NeoForge.EVENT_BUS.post(new InterdimensionalLinkEvent(sideA.getLevel(), sideB.getLevel())).isBlocked();
+    }
+
+    static void retireRemoteLinks(GridNode node) {
+        remoteLinks.removeIf(link -> {
+            if (link.sideA != node && link.sideB != node)
+                return false;
+            link.retired = true;
+            return true;
+        });
+    }
 
     /**
      * Will be modified during pathing and should not be exposed outside of that purpose.
@@ -87,6 +130,15 @@ public class GridConnection implements IGridConnection, IPathItem {
 
     @Override
     public void destroy() {
+        if (retired)
+            return;
+        retired = true;
+        remoteLinks.remove(this);
+        if (!suspended)
+            disconnect();
+    }
+
+    private void disconnect() {
         // a connection was destroyed RE-PATH!! (this is not done immediately)
         var p = this.sideA.getInternalGrid().getPathingService();
         p.repath();
@@ -215,16 +267,26 @@ public class GridConnection implements IGridConnection, IPathItem {
         // Create the actual connection
         var connection = new GridConnection(a, b, fromAtoB);
 
-        mergeGrids(a, b);
-
-        // a connection was destroyed RE-PATH!!
-        var p = connection.sideA.getInternalGrid().getPathingService();
-        p.repath();
-
-        connection.sideA.addConnection(connection);
-        connection.sideB.addConnection(connection);
-
+        if (a.getLevel() != b.getLevel()) {
+            for (var existing : remoteLinks) {
+                if (existing.suspended && (existing.a() == a && existing.b() == b
+                        || existing.a() == b && existing.b() == a))
+                    return existing;
+            }
+            connection.suspended = connection.blocked();
+            remoteLinks.add(connection);
+            a.hasRemoteLinks = b.hasRemoteLinks = true;
+        }
+        if (!connection.suspended)
+            connection.connect();
         return connection;
+    }
+
+    private void connect() {
+        mergeGrids(sideA, sideB);
+        sideA.getInternalGrid().getPathingService().repath();
+        sideA.addConnection(this);
+        sideB.addConnection(this);
     }
 
     /**

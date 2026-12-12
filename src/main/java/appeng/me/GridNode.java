@@ -91,6 +91,7 @@ public class GridNode implements IGridNode, IPathItem, IDebugExportable {
      */
     private boolean ready;
     protected final List<GridConnection> connections = new ArrayList<>();
+    boolean hasRemoteLinks;
     // old power draw, used to diff
     private double previousDraw = 0.0;
     // idle power usage per tick in AE
@@ -344,6 +345,10 @@ public class GridNode implements IGridNode, IPathItem, IDebugExportable {
         // Allows connection destroy logic to know that this node is
         // no longer available.
         this.ready = false;
+        if (hasRemoteLinks) {
+            GridConnection.retireRemoteLinks(this);
+            hasRemoteLinks = false;
+        }
 
         boolean movedPivot = false;
 
