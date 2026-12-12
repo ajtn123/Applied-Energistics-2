@@ -210,7 +210,8 @@ public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAware
     @Override
     public void doAction(ServerPlayer player, InventoryAction action, int slot, long id) {
         final ContainerTracker inv = this.byId.get(id);
-        if (inv == null) {
+        var grid = getGrid();
+        if (inv == null || grid == null || inv.container.getGrid() != grid || !isVisible(inv.container)) {
             // Can occur if the client sent an interaction packet right before an inventory got removed
             return;
         }
@@ -267,19 +268,15 @@ public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAware
             }
             case SHIFT_CLICK -> {
                 var stack = patternSlot.getStackInSlot(0).copy();
-                if (!player.getInventory().add(stack)) {
-                    patternSlot.setItemDirect(0, stack);
-                } else {
-                    patternSlot.setItemDirect(0, ItemStack.EMPTY);
-                }
+                player.getInventory().add(stack);
+                patternSlot.setItemDirect(0, stack);
             }
             case MOVE_REGION -> {
                 for (int x = 0; x < inv.server.size(); x++) {
-                    var stack = inv.server.getStackInSlot(x);
-                    if (!player.getInventory().add(stack)) {
-                        patternSlot.setItemDirect(0, stack);
-                    } else {
-                        patternSlot.setItemDirect(0, ItemStack.EMPTY);
+                    var stack = inv.server.getStackInSlot(x).copy();
+                    if (!stack.isEmpty()) {
+                        player.getInventory().add(stack);
+                        inv.server.setItemDirect(x, stack);
                     }
                 }
             }
@@ -308,13 +305,17 @@ public class PatternAccessTermMenu extends AEBaseMenu implements LinkStatusAware
             return;
         }
         boolean molecularAssemblerPattern = pattern instanceof IMolecularAssemblerSupportedPattern;
+        var grid = getGrid();
+        if (grid == null) {
+            return;
+        }
 
         // Collect possible targets
         List<ContainerTracker> targets = new ArrayList<>();
         for (var id : allowedPatternContainers) {
             var inv = this.byId.get(id.longValue());
             // Check pattern container exists and is visible
-            if (inv != null && isVisible(inv.container)) {
+            if (inv != null && inv.container.getGrid() == grid && isVisible(inv.container)) {
                 var icon = inv.group.icon();
                 // Keep molecular assembler iff pattern is supported by molecular assembler
                 boolean molecularAssembler = icon != null && icon.is(AEBlocks.MOLECULAR_ASSEMBLER);

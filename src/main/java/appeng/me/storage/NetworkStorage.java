@@ -50,7 +50,7 @@ public class NetworkStorage implements MEStorage {
     private final NavigableMap<Integer, List<MEStorage>> priorityInventory;
     private final List<MEStorage> secondPassInventories = new ArrayList<>();
 
-    // Queued mount/unmount operations that occurred while an insert/extract was ongoing
+    // Mount and unmount operations requested while traversing the mounted storage.
     // Is only non-null if something is queued
     @Nullable
     private List<QueuedOperation> queuedOperations;
@@ -135,9 +135,8 @@ public class NetworkStorage implements MEStorage {
 
         } finally {
             mountsInUse = false;
+            flushQueuedOperations();
         }
-
-        flushQueuedOperations();
 
         return amount - remaining;
     }
@@ -193,9 +192,8 @@ public class NetworkStorage implements MEStorage {
             }
         } finally {
             mountsInUse = false;
+            flushQueuedOperations();
         }
-
-        flushQueuedOperations();
 
         return extracted;
     }
@@ -215,6 +213,7 @@ public class NetworkStorage implements MEStorage {
             }
         } finally {
             mountsInUse = false;
+            flushQueuedOperations();
         }
     }
 
@@ -234,6 +233,7 @@ public class NetworkStorage implements MEStorage {
             }
         } finally {
             mountsInUse = false;
+            flushQueuedOperations();
         }
         return total;
     }

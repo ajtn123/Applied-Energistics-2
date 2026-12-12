@@ -28,6 +28,7 @@ import net.minecraft.world.level.Level;
 import appeng.api.config.Actionable;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.GenericStack;
+import appeng.api.stacks.KeyCounter;
 import appeng.api.storage.MEStorage;
 import appeng.helpers.externalstorage.GenericStackInv;
 
@@ -49,6 +50,16 @@ public class PatternProviderReturnInventory extends GenericStackInv {
     @Override
     public boolean canExtract() {
         return false;
+    }
+
+    @Override
+    public void getAvailableStacks(KeyCounter out) {
+        // Buffered results count as stored resources only once the network accepts them.
+    }
+
+    @Override
+    public int getEstimatedStackCount() {
+        return 0;
     }
 
     @Override

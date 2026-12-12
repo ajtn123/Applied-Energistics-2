@@ -476,7 +476,9 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
                     actionSource);
         }
 
-        return targetCaches[side.get3DDataValue()].find();
+        var grid = mainNode.getGrid();
+        var ownStorage = grid == null ? null : grid.getStorageService().getInventory();
+        return targetCaches[side.get3DDataValue()].find(ownStorage);
     }
 
     private boolean adapterAcceptsAll(PatternProviderTarget target, KeyCounter[] inputHolder) {

@@ -271,6 +271,33 @@ public final class PatternProviderLockModePlots {
         testLockModeResult(plot);
     }
 
+    @TestPlot("pp_does_not_target_own_storage")
+    public static void testDoesNotTargetOwnStorage(PlotBuilder plot) {
+        var origin = BlockPos.ZERO;
+        var adjacentInterface = origin.east();
+        plot.blockEntity(origin, AEBlocks.PATTERN_PROVIDER, host -> setupPatternProvider(host, LockCraftingMode.NONE));
+        plot.cable(adjacentInterface).part(Direction.WEST, AEParts.INTERFACE);
+        plot.cable(origin.south());
+        plot.cable(adjacentInterface.south());
+        plot.creativeEnergyCell(origin.below());
+        plot.storageDrive(origin.south().south(), Direction.SOUTH);
+
+        plot.test(helper -> helper.startSequence()
+                .thenWaitUntil(() -> {
+                    helper.check(helper.getGridNode(origin).isActive(), "Provider must be online");
+                    var inventory = helper.getGrid(origin).getStorageService().getInventory();
+                    var target = helper.getCapability(adjacentInterface, AECapabilities.ME_STORAGE, Direction.WEST);
+                    helper.check(target == inventory, "Interface must expose the provider's own network");
+                })
+                .thenExecute(() -> {
+                    var node = helper.getGridNode(origin);
+                    helper.check(!node.getInWorldConnections().containsKey(Direction.EAST),
+                            "The fixture must reach the interface without a direct grid connection");
+                    helper.check(!pushPattern(getHost(helper)), "Provider routed a pattern back to its own storage");
+                })
+                .thenSucceed());
+    }
+
     @TestPlot("pp_part_lockmode_result")
     public static void testPartLockModeResult(PlotBuilder plot) {
         setup(plot, true, LockCraftingMode.LOCK_UNTIL_RESULT);
@@ -312,6 +339,8 @@ public final class PatternProviderLockModePlots {
 
                         // Now insert 1 for real
                         returnStorage.insert(AEItemKey.of(Items.OAK_PLANKS), 1, Actionable.MODULATE, null);
+                        helper.assertEquals(BlockPos.ZERO, 0L,
+                                returnStorage.getAvailableStacks().get(AEItemKey.of(Items.OAK_PLANKS)));
 
                         // This should STILL not have reduced the expected amount, because it will happen
                         // only once the items are pushed into the network
