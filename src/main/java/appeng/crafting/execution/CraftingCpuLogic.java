@@ -395,6 +395,8 @@ public class CraftingCpuLogic {
 
         // Store all remaining items.
         this.storeItems();
+        // A cancelled job may have no remaining inputs to flush, but its removal still needs to be saved.
+        cluster.markDirty();
     }
 
     /**

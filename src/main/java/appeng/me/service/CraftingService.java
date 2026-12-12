@@ -50,6 +50,7 @@ import appeng.api.networking.IGridNode;
 import appeng.api.networking.IGridServiceProvider;
 import appeng.api.networking.crafting.CalculationStrategy;
 import appeng.api.networking.crafting.ICraftingCPU;
+import appeng.api.networking.crafting.ICraftingCpuProvider;
 import appeng.api.networking.crafting.ICraftingLink;
 import appeng.api.networking.crafting.ICraftingPlan;
 import appeng.api.networking.crafting.ICraftingProvider;
@@ -114,6 +115,7 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
     }
 
     private final Set<CraftingCPUCluster> craftingCPUClusters = new HashSet<>();
+    private final Map<IGridNode, ICraftingCpuProvider> cpuProviders = new HashMap<>();
     private final Map<IGridNode, StackWatcher<ICraftingWatcherNode>> craftingWatchers = new HashMap<>();
     private final IGrid grid;
     private final NetworkCraftingProviders craftingProviders = new NetworkCraftingProviders();
@@ -233,7 +235,7 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
 
         this.craftingProviders.removeProvider(gridNode);
 
-        if (gridNode.getOwner() instanceof CraftingBlockEntity) {
+        if (cpuProviders.remove(gridNode) != null || gridNode.getOwner() instanceof CraftingBlockEntity) {
             this.updateList = true;
         }
     }
@@ -262,7 +264,11 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
             }
         }
 
-        if (gridNode.getOwner() instanceof CraftingBlockEntity) {
+        var cpuProvider = gridNode.getService(ICraftingCpuProvider.class);
+        if (cpuProvider != null) {
+            cpuProviders.put(gridNode, cpuProvider);
+        }
+        if (cpuProvider != null || gridNode.getOwner() instanceof CraftingBlockEntity) {
             this.updateList = true;
         }
     }
@@ -279,11 +285,20 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
             final CraftingCPUCluster cluster = blockEntity.getCluster();
             if (cluster != null) {
                 this.craftingCPUClusters.add(cluster);
-
-                ICraftingLink maybeLink = cluster.craftingLogic.getLastLink();
-                if (maybeLink != null) {
-                    this.addLink((CraftingLink) maybeLink);
+            }
+        }
+        for (var entry : cpuProviders.entrySet()) {
+            var provider = entry.getValue();
+            for (var cpu : provider.getCraftingCpus()) {
+                if (cpu instanceof CraftingCPUCluster cluster && cluster.isHostedBy(provider)
+                        && cluster.getNode() == entry.getKey()) {
+                    craftingCPUClusters.add(cluster);
                 }
+            }
+        }
+        for (var cluster : craftingCPUClusters) {
+            if (cluster.craftingLogic.getLastLink() instanceof CraftingLink link) {
+                addLink(link);
             }
         }
     }
@@ -304,7 +319,9 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
     public long insertIntoCpus(AEKey what, long amount, Actionable type) {
         long inserted = 0;
         for (var cpu : this.craftingCPUClusters) {
-            inserted += cpu.craftingLogic.insert(what, amount - inserted, type);
+            if (cpu.isAvailableOn(grid)) {
+                inserted += cpu.craftingLogic.insert(what, amount - inserted, type);
+            }
         }
 
         return inserted;
@@ -365,8 +382,11 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
 
         CraftingCPUCluster cpuCluster;
 
-        if (target instanceof CraftingCPUCluster) {
-            cpuCluster = (CraftingCPUCluster) target;
+        if (target instanceof CraftingCPUCluster selected) {
+            if (!selected.isAvailableOn(grid)) {
+                return CraftingSubmitResult.CPU_OFFLINE;
+            }
+            cpuCluster = selected;
         } else {
             var unsuitableCpusResult = new MutableObject<UnsuitableCpus>();
             cpuCluster = findSuitableCraftingCPU(job, prioritizePower, src, unsuitableCpusResult);
@@ -393,7 +413,7 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
         int tooSmall = 0;
         int excluded = 0;
         for (var cpu : this.craftingCPUClusters) {
-            if (!cpu.isActive()) {
+            if (!cpu.isAvailableOn(grid) || !cpu.isActive()) {
                 offline++;
                 continue;
             }
@@ -413,6 +433,10 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
         }
 
         if (validCpusClusters.isEmpty()) {
+            var offered = requestMachineCpu(job, src);
+            if (offered != null) {
+                return offered;
+            }
             if (offline > 0 || busy > 0 || tooSmall > 0 || excluded > 0) {
                 unsuitableCpus.setValue(new UnsuitableCpus(offline, busy, tooSmall, excluded));
             }
@@ -438,11 +462,31 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
         return validCpusClusters.get(0);
     }
 
+    @Nullable
+    private CraftingCPUCluster requestMachineCpu(ICraftingPlan job, IActionSource source) {
+        for (var entry : cpuProviders.entrySet()) {
+            var provider = entry.getValue();
+            var node = entry.getKey();
+            if (!node.isActive() || node != provider.getActionableNode()) {
+                continue;
+            }
+            var offered = provider.offerCpu(job, source);
+            if (offered instanceof CraftingCPUCluster cpu && cpu.isHostedBy(provider) && cpu.isAvailableOn(grid)) {
+                updateList = true;
+                if (cpu.isActive() && !cpu.isBusy() && cpu.getAvailableStorage() >= job.bytes()
+                        && cpu.canBeAutoSelectedFor(source)) {
+                    return cpu;
+                }
+            }
+        }
+        return null;
+    }
+
     @Override
     public ImmutableSet<ICraftingCPU> getCpus() {
         var cpus = ImmutableSet.<ICraftingCPU>builder();
         for (CraftingCPUCluster cpu : this.craftingCPUClusters) {
-            if (cpu.isActive() && !cpu.isDestroyed()) {
+            if (cpu.isAvailableOn(grid) && cpu.isActive() && !cpu.isDestroyed()) {
                 cpus.add(cpu);
             }
         }

@@ -37,7 +37,7 @@ import appeng.api.config.Settings;
 import appeng.api.networking.IGrid;
 import appeng.api.networking.IGridNode;
 import appeng.api.networking.crafting.CraftingJobStatus;
-import appeng.api.networking.crafting.ICraftingCPU;
+import appeng.api.networking.crafting.ICraftingCpuProvider;
 import appeng.api.networking.crafting.ICraftingPlan;
 import appeng.api.networking.crafting.ICraftingRequester;
 import appeng.api.networking.crafting.ICraftingSubmitResult;
@@ -53,7 +53,7 @@ import appeng.me.cluster.IAECluster;
 import appeng.me.cluster.MBCalculator;
 import appeng.me.helpers.MachineSource;
 
-public final class CraftingCPUCluster implements IAECluster, ICraftingCPU {
+public final class CraftingCPUCluster implements IAECluster, ICraftingCpuProvider.ManagedCpu {
 
     private static final String LOG_MARK_AS_COMPLETE = "Completed job for %s.";
 
@@ -63,6 +63,8 @@ public final class CraftingCPUCluster implements IAECluster, ICraftingCPU {
     private final List<CraftingBlockEntity> blockEntities = new ArrayList<>();
     private final List<CraftingMonitorBlockEntity> status = new ArrayList<>();
     private final IConfigManager configManager;
+    @Nullable
+    private final ICraftingCpuProvider provider;
     private Component myName = null;
     private boolean isDestroyed = false;
     private long storage = 0;
@@ -74,6 +76,23 @@ public final class CraftingCPUCluster implements IAECluster, ICraftingCPU {
     public final CraftingCpuLogic craftingLogic = new CraftingCpuLogic(this);
 
     public CraftingCPUCluster(BlockPos boundsMin, BlockPos boundsMax) {
+        this(boundsMin, boundsMax, null);
+    }
+
+    public CraftingCPUCluster(ICraftingCpuProvider provider, long storageBytes, int coProcessors,
+            @Nullable Component name) {
+        this(provider.getCpuHost().getBlockPos(), provider.getCpuHost().getBlockPos(), provider);
+        if (storageBytes < 0 || coProcessors < 0 || coProcessors == Integer.MAX_VALUE) {
+            throw new IllegalArgumentException("Invalid crafting CPU capacity");
+        }
+        this.storage = storageBytes;
+        this.accelerator = coProcessors;
+        this.myName = name;
+        this.machineSrc = new MachineSource(provider);
+    }
+
+    private CraftingCPUCluster(BlockPos boundsMin, BlockPos boundsMax, @Nullable ICraftingCpuProvider provider) {
+        this.provider = provider;
         this.boundsMin = boundsMin.immutable();
         this.boundsMax = boundsMax.immutable();
 
@@ -168,7 +187,11 @@ public final class CraftingCPUCluster implements IAECluster, ICraftingCPU {
     }
 
     public void markDirty() {
-        this.getCore().saveChanges();
+        if (provider != null) {
+            provider.saveCpuChanges();
+        } else {
+            this.getCore().saveChanges();
+        }
     }
 
     public void updateOutput(GenericStack finalOutput) {
@@ -188,7 +211,7 @@ public final class CraftingCPUCluster implements IAECluster, ICraftingCPU {
     }
 
     private CraftingBlockEntity getCore() {
-        if (this.machineSrc == null) {
+        if (provider != null || this.machineSrc == null) {
             return null;
         }
         return (CraftingBlockEntity) this.machineSrc.machine().get();
@@ -252,8 +275,20 @@ public final class CraftingCPUCluster implements IAECluster, ICraftingCPU {
 
     @Nullable
     public IGridNode getNode() {
+        if (provider != null) {
+            return provider.getActionableNode();
+        }
         CraftingBlockEntity core = getCore();
         return core != null ? core.getActionableNode() : null;
+    }
+
+    public boolean isHostedBy(ICraftingCpuProvider host) {
+        return provider == host;
+    }
+
+    /** A machine can disconnect or withdraw a CPU before the grid rebuilds its CPU list at end of tick. */
+    public boolean isAvailableOn(IGrid grid) {
+        return provider == null || (getGrid() == grid && provider.getCraftingCpus().contains(this));
     }
 
     public boolean isActive() {
@@ -299,6 +334,9 @@ public final class CraftingCPUCluster implements IAECluster, ICraftingCPU {
     }
 
     public ServerLevel getLevel() {
+        if (provider != null) {
+            return (ServerLevel) provider.getCpuHost().getLevel();
+        }
         return (ServerLevel) this.getCore().getLevel();
     }
 
