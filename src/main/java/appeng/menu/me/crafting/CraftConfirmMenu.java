@@ -125,8 +125,7 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
      * if canceling should return to the craft amount menu.
      */
     @Nullable
-    private List<ICraftingGridMenu.AutoCraftEntry> autoCraftingQueue;
-    private List<Integer> requestedSlots;
+    private List<GenericStack> autoCraftingQueue;
 
     public CraftConfirmMenu(int id, Inventory ip, ISubMenuHost te) {
         super(TYPE, id, ip, te);
@@ -146,6 +145,13 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
      */
     public static void openWithCraftingList(@Nullable IActionHost terminal, ServerPlayer player,
             @Nullable MenuHostLocator locator, List<ICraftingGridMenu.AutoCraftEntry> stacksToCraft) {
+        openWithAmounts(terminal, player, locator, stacksToCraft.stream()
+                .map(entry -> new GenericStack(entry.what(), entry.slots().size())).toList());
+    }
+
+    /** Like a recipe transfer, but for measured amounts of any resource, including fluids. */
+    public static void openWithAmounts(@Nullable IActionHost terminal, ServerPlayer player,
+            @Nullable MenuHostLocator locator, List<GenericStack> stacksToCraft) {
         if (terminal == null || locator == null || stacksToCraft.isEmpty()) {
             return;
         }
@@ -159,7 +165,7 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
             if (player.containerMenu instanceof CraftConfirmMenu ccc) {
                 if (!ccc.planJob(
                         firstToCraft.what(),
-                        firstToCraft.slots().size(),
+                        Math.toIntExact(firstToCraft.amount()),
                         // Use CRAFT_LESS to still try to partially craft the ingredients.
                         CalculationStrategy.CRAFT_LESS)) {
                     ccc.setValidMenu(false);
@@ -167,7 +173,6 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
                 }
 
                 ccc.autoCraftingQueue = subsequentCrafts;
-                ccc.requestedSlots = firstToCraft.slots();
                 ccc.broadcastChanges();
             }
         } catch (Throwable e) {
@@ -294,7 +299,7 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
             if (submitResult.successful()) {
                 if (autoCraftingQueue != null && !autoCraftingQueue.isEmpty()) {
                     // Process next stack!
-                    CraftConfirmMenu.openWithCraftingList(getActionHost(), (ServerPlayer) getPlayer(), getLocator(),
+                    CraftConfirmMenu.openWithAmounts(getActionHost(), (ServerPlayer) getPlayer(), getLocator(),
                             autoCraftingQueue);
                 } else {
                     this.host.returnToMainMenu(getPlayer(), this);
@@ -391,7 +396,7 @@ public class CraftConfirmMenu extends AEBaseMenu implements ISubMenu {
         if (player instanceof ServerPlayer serverPlayer) {
             if (autoCraftingQueue != null && !autoCraftingQueue.isEmpty()) {
                 // Process next stack!
-                CraftConfirmMenu.openWithCraftingList(getActionHost(), (ServerPlayer) getPlayer(), getLocator(),
+                CraftConfirmMenu.openWithAmounts(getActionHost(), (ServerPlayer) getPlayer(), getLocator(),
                         autoCraftingQueue);
             } else if (whatToCraft != null) {
                 CraftAmountMenu.open(serverPlayer, getLocator(), whatToCraft, amount);

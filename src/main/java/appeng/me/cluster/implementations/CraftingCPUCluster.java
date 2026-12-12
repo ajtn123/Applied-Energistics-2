@@ -234,6 +234,20 @@ public final class CraftingCPUCluster implements IAECluster, ICraftingCpuProvide
     }
 
     @Override
+    public boolean hasBufferedReturns() {
+        return !craftingLogic.getInventory().list.isEmpty();
+    }
+
+    @Override
+    public void dismantle(appeng.api.stacks.KeyCounter returns) {
+        cancelJob();
+        var contents = craftingLogic.getInventory().list;
+        returns.addAll(contents);
+        contents.clear();
+        markDirty();
+    }
+
+    @Override
     public boolean isBusy() {
         return craftingLogic.hasJob();
     }

@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
 
+import appeng.api.implementations.menuobjects.ItemMenuHost;
 import appeng.api.networking.security.IActionHost;
 import appeng.api.parts.IPartItem;
 import appeng.blockentity.networking.CableBusBlockEntity;
@@ -41,6 +42,13 @@ public final class FacilityLocator implements MenuHostLocator {
 
     static FacilityLocator read(FriendlyByteBuf buf) {
         return new FacilityLocator(IPartItem.byNetworkId(buf.readVarInt()), buf.readEnum(Direction.class));
+    }
+
+    /** Maintain range, power and access checks while a wireless user is inside a remote menu. */
+    public void tickOrigin() {
+        if (terminal instanceof ItemMenuHost<?> itemHost && itemHost.isValid()) {
+            itemHost.tick();
+        }
     }
 
     public boolean connected() {

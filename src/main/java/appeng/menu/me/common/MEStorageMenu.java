@@ -244,6 +244,10 @@ public class MEStorageMenu extends AEBaseMenu
             this.updateActiveCraftingJobs();
 
             for (var set : this.serverCM.getSettings()) {
+                // A multi-purpose terminal can also store settings belonging to its other menus.
+                if (!this.clientCM.getSettings().contains(set)) {
+                    continue;
+                }
                 var sideLocal = this.serverCM.getSetting(set);
                 var sideRemote = this.clientCM.getSetting(set);
 

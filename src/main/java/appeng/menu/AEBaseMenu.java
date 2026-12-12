@@ -319,6 +319,9 @@ public abstract class AEBaseMenu extends AbstractContainerMenu {
 
     @Override
     public void broadcastChanges() {
+        if (isServerSide() && locator instanceof FacilityLocator remote) {
+            remote.tickOrigin();
+        }
         if (!isValidMenu()) {
             return;
         }

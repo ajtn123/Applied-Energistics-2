@@ -13,6 +13,7 @@ import appeng.api.networking.IGridNodeService;
 import appeng.api.networking.events.GridCraftingCpuChange;
 import appeng.api.networking.security.IActionHost;
 import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.KeyCounter;
 import appeng.api.util.IConfigManager;
 import appeng.me.cluster.implementations.CraftingCPUCluster;
 
@@ -64,6 +65,12 @@ public interface ICraftingCpuProvider extends IGridNodeService, IActionHost {
     }
 
     interface ManagedCpu extends ICraftingCPU {
+        /** A finished CPU can still be holding resources when network storage is full. */
+        boolean hasBufferedReturns();
+
+        /** Stop the job and hand any resources the network cannot receive back to the dismantled host. */
+        void dismantle(KeyCounter returns);
+
         IConfigManager getConfigManager();
 
         void writeToNBT(ValueOutput output);
