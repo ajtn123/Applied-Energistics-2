@@ -15,11 +15,15 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 
 import appeng.api.AECapabilities;
 import appeng.api.config.Actionable;
+import appeng.api.config.Settings;
+import appeng.api.config.YesNo;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEFluidKey;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
+import appeng.blockentity.crafting.MolecularAssemblerBlockEntity;
+import appeng.blockentity.misc.InscriberBlockEntity;
 import appeng.blockentity.misc.InterfaceBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
@@ -309,6 +313,63 @@ public class InterfaceTestPlots {
                     .thenExecute(() -> helper.assertEquals(pos, 0L, cell.getAmount(0)))
                     .thenSucceed();
         });
+    }
+
+    @TestPlot("interface_inscriber_auto_export")
+    public static void inscriberAutoExport(PlotBuilder plot) {
+        var origin = BlockPos.ZERO;
+        var receiver = origin.east();
+        var output = AEItems.SILICON_PRINT;
+        var key = AEItemKey.of(output);
+        plot.blockEntity(origin, AEBlocks.INSCRIBER,
+                be -> be.getConfigManager().putSetting(Settings.AUTO_EXPORT, YesNo.YES));
+        plot.creativeEnergyCell(origin.below());
+        plot.block(receiver, AEBlocks.INTERFACE);
+        plot.storageDrive(receiver.east(), Direction.EAST);
+
+        plot.test(helper -> helper.startSequence()
+                .thenWaitUntil(() -> helper.check(helper.getGridNode(receiver).isActive(), "Interface must be online"))
+                .thenExecute(() -> {
+                    var iface = helper.getBlockEntity(receiver, InterfaceBlockEntity.class);
+                    iface.getStorage().setCapacity(key.getType(), 0);
+                    var inscriber = helper.getBlockEntity(origin, InscriberBlockEntity.class);
+                    inscriber.getInternalInventory().setItemDirect(3, output.stack(2));
+                })
+                .thenWaitUntil(() -> {
+                    var storage = helper.getGrid(receiver).getStorageService().getInventory();
+                    helper.assertEquals(receiver, 2L, storage.getAvailableStacks().get(key));
+                    var inscriber = helper.getBlockEntity(origin, InscriberBlockEntity.class);
+                    helper.check(inscriber.getInternalInventory().getStackInSlot(3).isEmpty(), "Output did not clear");
+                })
+                .thenSucceed());
+    }
+
+    @TestPlot("interface_assembler_returns_wrapped_fluid")
+    public static void assemblerReturnsWrappedFluid(PlotBuilder plot) {
+        var origin = BlockPos.ZERO;
+        var receiver = origin.east();
+        var water = AEFluidKey.of(Fluids.WATER);
+        long amount = AEFluidKey.AMOUNT_BUCKET;
+        plot.block(origin, AEBlocks.MOLECULAR_ASSEMBLER);
+        plot.creativeEnergyCell(origin.below());
+        plot.block(receiver, AEBlocks.INTERFACE);
+        plot.storageDrive(receiver.east(), Direction.EAST);
+
+        plot.test(helper -> helper.startSequence()
+                .thenWaitUntil(() -> helper.check(helper.getGridNode(receiver).isActive(), "Interface must be online"))
+                .thenExecute(() -> {
+                    var iface = helper.getBlockEntity(receiver, InterfaceBlockEntity.class);
+                    iface.getStorage().setCapacity(water.getType(), 0);
+                    var assembler = helper.getBlockEntity(origin, MolecularAssemblerBlockEntity.class);
+                    assembler.getInternalInventory().setItemDirect(9, GenericStack.wrapInItemStack(water, amount));
+                })
+                .thenWaitUntil(() -> {
+                    var storage = helper.getGrid(receiver).getStorageService().getInventory();
+                    helper.assertEquals(receiver, amount, storage.getAvailableStacks().get(water));
+                    var assembler = helper.getBlockEntity(origin, MolecularAssemblerBlockEntity.class);
+                    helper.check(assembler.getInternalInventory().getStackInSlot(9).isEmpty(), "Output did not clear");
+                })
+                .thenSucceed());
     }
 
     /**

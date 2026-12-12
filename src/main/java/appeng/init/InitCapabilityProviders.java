@@ -48,6 +48,7 @@ public final class InitCapabilityProviders {
     public static void markProxyableCapabilities(RegisterCapabilitiesEvent event) {
         // Definitely proxyable - this is a storage capability.
         event.setProxyable(AECapabilities.ME_STORAGE);
+        event.setProxyable(AECapabilities.ME_STORAGE_INSERT);
         // Why not - in principle a crafting machine could be behind a tunnel.
         event.setProxyable(AECapabilities.CRAFTING_MACHINE);
         // Why not - this is a storage capability, albeit in principle not exposed directly.
@@ -247,9 +248,13 @@ public final class InitCapabilityProviders {
 
         event.register(Capabilities.Item.BLOCK, (part, context) -> part.getExposedApi(),
                 ItemP2PTunnelPart.class);
+        event.register(AECapabilities.ME_STORAGE_INSERT, (part, context) -> part.getInsertStorage(),
+                ItemP2PTunnelPart.class);
         event.register(Capabilities.Energy.BLOCK, (part, context) -> part.getExposedApi(),
                 FEP2PTunnelPart.class);
         event.register(Capabilities.Fluid.BLOCK, (part, context) -> part.getExposedApi(),
+                FluidP2PTunnelPart.class);
+        event.register(AECapabilities.ME_STORAGE_INSERT, (part, context) -> part.getInsertStorage(),
                 FluidP2PTunnelPart.class);
 
         event.register(Capabilities.Energy.BLOCK, (part, context) -> part.getEnergyStorage(),

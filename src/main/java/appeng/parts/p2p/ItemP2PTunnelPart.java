@@ -5,9 +5,10 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 
 import appeng.api.parts.IPartItem;
 import appeng.api.stacks.AEKeyType;
+import appeng.parts.automation.HandlerStrategy;
 
 public class ItemP2PTunnelPart extends ResourceHandlerP2PTunnelPart<ItemP2PTunnelPart, ItemResource> {
     public ItemP2PTunnelPart(IPartItem<?> partItem) {
-        super(partItem, Capabilities.Item.BLOCK, ItemResource.EMPTY, AEKeyType.items());
+        super(partItem, Capabilities.Item.BLOCK, ItemResource.EMPTY, AEKeyType.items(), HandlerStrategy.ITEMS);
     }
 }

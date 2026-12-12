@@ -67,6 +67,7 @@ import appeng.blockentity.grid.AENetworkedPoweredBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.settings.TickRates;
+import appeng.helpers.externalstorage.MachineOutput;
 import appeng.recipes.handlers.InscriberProcessType;
 import appeng.recipes.handlers.InscriberRecipe;
 import appeng.util.inv.AppEngInternalInventory;
@@ -86,6 +87,7 @@ public class InscriberBlockEntity extends AENetworkedPoweredBlockEntity
 
     private final IUpgradeInventory upgrades;
     private final IConfigManager configManager;
+    private final MachineOutput output = new MachineOutput(this);
     private int processingTime = 0;
     // cycles from 0 - 16, at 8 it preforms the action, at 16 it re-enables the
     // normal routine.
@@ -398,15 +400,13 @@ public class InscriberBlockEntity extends AENetworkedPoweredBlockEntity
         }
 
         for (var dir : pushSides) {
-            var target = InternalInventory.wrapExternal(level, getBlockPos().relative(dir), dir.getOpposite());
-
-            if (target != null) {
-                int startItems = this.sideItemHandler.getStackInSlot(1).getCount();
-                this.sideItemHandler.insertItem(1, target.addItems(this.sideItemHandler.extractItem(1, 64, false)),
-                        false);
-                int endItems = this.sideItemHandler.getStackInSlot(1).getCount();
-
-                if (startItems != endItems) {
+            var stack = sideItemHandler.extractItem(1, 64, true);
+            int accepted = stack.getCount() - output.insert(dir, stack, Actionable.SIMULATE).getCount();
+            if (accepted > 0) {
+                var extracted = sideItemHandler.extractItem(1, accepted, false);
+                var remainder = output.insert(dir, extracted, Actionable.MODULATE);
+                sideItemHandler.insertItem(1, remainder, false);
+                if (remainder.getCount() < extracted.getCount()) {
                     return true;
                 }
             }

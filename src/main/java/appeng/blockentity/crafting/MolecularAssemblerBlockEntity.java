@@ -67,6 +67,7 @@ import appeng.core.localization.GuiText;
 import appeng.core.localization.Tooltips;
 import appeng.core.network.clientbound.MolecularAssemblerAnimationPacket;
 import appeng.crafting.CraftingEvent;
+import appeng.helpers.externalstorage.MachineOutput;
 import appeng.menu.AutoCraftingMenu;
 import appeng.util.inv.AppEngInternalInventory;
 import appeng.util.inv.CombinedInternalInventory;
@@ -82,6 +83,7 @@ public class MolecularAssemblerBlockEntity extends AENetworkedInvBlockEntity
     public static final Identifier INV_MAIN = AppEng.makeId("molecular_assembler");
 
     private final CraftingContainer craftingInv;
+    private final MachineOutput outputTarget = new MachineOutput(this);
     private final AppEngInternalInventory gridInv = new AppEngInternalInventory(this, 9 + 1, 1);
     private final AppEngInternalInventory patternInv = new AppEngInternalInventory(this, 1, 1);
     private final InternalInventory gridInvExt = new FilteredInternalInventory(this.gridInv, new CraftingGridFilter());
@@ -520,24 +522,12 @@ public class MolecularAssemblerBlockEntity extends AENetworkedInvBlockEntity
     }
 
     private ItemStack pushTo(ItemStack output, Direction d) {
-        if (output.isEmpty()) {
-            return output;
-        }
-
-        var adaptor = InternalInventory.wrapExternal(getLevel(), this.worldPosition.relative(d), d.getOpposite());
-        if (adaptor == null) {
-            return output;
-        }
-
-        final int size = output.getCount();
-        output = adaptor.addItems(output);
-        final int newSize = output.isEmpty() ? 0 : output.getCount();
-
-        if (size != newSize) {
+        var remainder = outputTarget.insert(d, output, Actionable.MODULATE);
+        if (remainder != output) {
             this.saveChanges();
         }
 
-        return output;
+        return remainder;
     }
 
     @Override

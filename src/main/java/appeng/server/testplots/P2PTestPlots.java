@@ -16,6 +16,11 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 
+import appeng.api.AECapabilities;
+import appeng.api.config.Actionable;
+import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.AEItemKey;
+import appeng.blockentity.misc.InterfaceBlockEntity;
 import appeng.blockentity.networking.EnergyCellBlockEntity;
 import appeng.blockentity.storage.SkyStoneTankBlockEntity;
 import appeng.core.definitions.AEBlocks;
@@ -123,6 +128,36 @@ public class P2PTestPlots {
                     })
                     .thenSucceed();
         });
+    }
+
+    @TestPlot("p2p_item_insert_into_me_interface")
+    public static void itemInsertIntoInterface(PlotBuilder plot) {
+        var origin = BlockPos.ZERO;
+        var input = origin.west();
+        var exit = origin.east();
+        var receiver = exit.east();
+        var iron = AEItemKey.of(Items.IRON_INGOT);
+        placeTunnel(plot, AEParts.ITEM_P2P_TUNNEL);
+        plot.block(receiver, AEBlocks.INTERFACE);
+        plot.creativeEnergyCell(receiver.below());
+        plot.storageDrive(receiver.east(), Direction.EAST);
+
+        plot.test(helper -> helper.startSequence()
+                .thenWaitUntil(() -> helper.check(helper.getGridNode(receiver).isActive(), "Interface must be online"))
+                .thenExecute(() -> {
+                    var iface = helper.getBlockEntity(receiver, InterfaceBlockEntity.class);
+                    iface.getStorage().setCapacity(iron.getType(), 0);
+                    var cap = helper.getCapability(input, AECapabilities.ME_STORAGE_INSERT, Direction.WEST);
+                    var outputCap = helper.getCapability(exit, AECapabilities.ME_STORAGE_INSERT, Direction.EAST);
+                    helper.check(cap != null && outputCap == null, "Expected a sink on the tunnel input only");
+                    var target = helper.getGrid(receiver).getStorageService().getInventory();
+                    var source = IActionSource.empty();
+                    helper.assertEquals(input, 3L, cap.insert(iron, 3, Actionable.SIMULATE, source));
+                    helper.assertEquals(receiver, 0L, target.getAvailableStacks().get(iron));
+                    helper.assertEquals(input, 3L, cap.insert(iron, 3, Actionable.MODULATE, source));
+                    helper.assertEquals(receiver, 3L, target.getAvailableStacks().get(iron));
+                })
+                .thenSucceed());
     }
 
     @TestPlot("p2p_light")

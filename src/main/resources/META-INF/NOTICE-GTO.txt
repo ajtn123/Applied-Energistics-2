@@ -1,7 +1,8 @@
 Applied Energistics 2 (GTOCEuM)
 
 Based on Applied Energistics 2 v26.1.15-beta by Team AppliedEnergistics.
-GTOCEuM modified pattern provider storage, interface ingress, and export buses in December 2026.
+GTOCEuM modified pattern provider storage, interface ingress, export buses, machine output,
+and item and fluid P2P delivery in December 2026.
 Corresponding source, including build files and upstream attribution:
 https://github.com/ajtn123/Applied-Energistics-2/tree/26.1.2-gto
 Original GregTech Odyssey changes:

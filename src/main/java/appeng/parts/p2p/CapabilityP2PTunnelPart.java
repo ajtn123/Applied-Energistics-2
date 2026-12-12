@@ -20,6 +20,8 @@ package appeng.parts.p2p;
 
 import java.util.Objects;
 
+import org.jetbrains.annotations.Nullable;
+
 import net.minecraft.core.Direction;
 import net.neoforged.neoforge.capabilities.BlockCapability;
 
@@ -83,19 +85,15 @@ public abstract class CapabilityP2PTunnelPart<P extends CapabilityP2PTunnelPart<
          * Get the capability, or a null handler if not available. Use within the scope of the enclosing AdjCapability.
          */
         public T get() {
+            return Objects.requireNonNullElse(find(adjacentCapability), emptyHandler);
+        }
+
+        @Nullable
+        public <C> C find(PartAdjacentApi<C> adjacent) {
             if (accessDepth == 0) {
                 throw new IllegalStateException("get was called after closing the wrapper");
-            } else if (accessDepth == 1) {
-                if (isActive()) {
-                    return Objects.requireNonNullElse(adjacentCapability.find(), emptyHandler);
-                }
-
-                return emptyHandler;
-            } else {
-                // This capability is already in use (as the nesting is > 1), so we return an empty handler to prevent
-                // infinite recursion.
-                return emptyHandler;
             }
+            return accessDepth == 1 && isActive() ? adjacent.find() : null;
         }
 
         @Override
@@ -117,6 +115,12 @@ public abstract class CapabilityP2PTunnelPart<P extends CapabilityP2PTunnelPart<
         @Override
         public T get() {
             return emptyHandler;
+        }
+
+        @Nullable
+        @Override
+        public <C> C find(PartAdjacentApi<C> adjacent) {
+            return null;
         }
     }
 
