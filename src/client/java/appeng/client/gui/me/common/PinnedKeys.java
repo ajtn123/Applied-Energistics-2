@@ -17,9 +17,10 @@ public final class PinnedKeys {
     // One rows worth of keys
     public static final int MAX_PINNED = 9;
 
-    // Compares by time the entry was pinned in ascending order
-    private static final Comparator<Map.Entry<AEKey, PinInfo>> TIME_COMPARATOR = Comparator
-            .comparing(e -> e.getValue().since);
+    // Replace older crafting pins before removing a pin the player created.
+    private static final Comparator<Map.Entry<AEKey, PinInfo>> EVICTION_ORDER = Comparator.<Map.Entry<AEKey, PinInfo>, Boolean>comparing(
+            e -> e.getValue().reason == PinReason.MANUAL)
+            .thenComparing(e -> e.getValue().since);
 
     private static final Map<AEKey, PinInfo> pinned = new HashMap<>(MAX_PINNED);
 
@@ -48,6 +49,10 @@ public final class PinnedKeys {
         var info = pinned.get(key);
         if (info != null) {
             info.since = Instant.now();
+            if (reason == PinReason.MANUAL) {
+                info.reason = reason;
+                info.canPrune = false;
+            }
         } else {
             pinned.put(key, new PinInfo(reason));
         }
@@ -55,8 +60,8 @@ public final class PinnedKeys {
         // Remove older keys if we exceed the max amount of pinned keys
         if (pinned.size() > MAX_PINNED) {
             var toRemove = new ArrayList<>(pinned.entrySet());
-            toRemove.sort(TIME_COMPARATOR);
-            for (var entry : toRemove.subList(0, MAX_PINNED - toRemove.size())) {
+            toRemove.sort(EVICTION_ORDER);
+            for (var entry : toRemove.subList(0, toRemove.size() - MAX_PINNED)) {
                 pinned.remove(entry.getKey());
             }
         }
@@ -89,6 +94,7 @@ public final class PinnedKeys {
     }
 
     public enum PinReason {
-        CRAFTING
+        CRAFTING,
+        MANUAL
     }
 }

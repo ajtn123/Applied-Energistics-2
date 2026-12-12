@@ -114,6 +114,7 @@ public final class AEBlockIds {
     public static final Identifier CHISELED_QUARTZ_BLOCK = id("chiseled_quartz_block");
     public static final Identifier FLUIX_BLOCK = id("fluix_block");
     public static final Identifier SKY_STONE_BLOCK = id("sky_stone_block");
+    public static final Identifier SUSPICIOUS_SKY_STONE = id("suspicious_sky_stone");
     public static final Identifier SMOOTH_SKY_STONE_BLOCK = id("smooth_sky_stone_block");
     public static final Identifier SKY_STONE_BRICK = id("sky_stone_brick");
     public static final Identifier SKY_STONE_SMALL_BRICK = id("sky_stone_small_brick");

@@ -70,6 +70,7 @@ import appeng.block.misc.InterfaceBlock;
 import appeng.block.misc.LightDetectorBlock;
 import appeng.block.misc.MysteriousCubeBlock;
 import appeng.block.misc.QuartzFixtureBlock;
+import appeng.block.misc.SuspiciousSkyStoneBlock;
 import appeng.block.misc.TinyTNTBlock;
 import appeng.block.misc.VibrationChamberBlock;
 import appeng.block.networking.CableBusBlock;
@@ -147,6 +148,7 @@ public final class AEBlocks {
     public static final BlockDefinition<QuartzFixtureBlock> QUARTZ_FIXTURE = block("Charged Quartz Fixture", AEBlockIds.QUARTZ_FIXTURE, QuartzFixtureBlock::new);
     public static final BlockDefinition<AEDecorativeBlock> FLUIX_BLOCK = block("Fluix Block", AEBlockIds.FLUIX_BLOCK, p -> new AEDecorativeBlock(fluixProperties(p)));
     public static final BlockDefinition<AEDecorativeBlock> SKY_STONE_BLOCK = block("Sky Stone", AEBlockIds.SKY_STONE_BLOCK, p -> new AEDecorativeBlock(stoneProps(p).strength(50, 150).requiresCorrectToolForDrops()));
+    public static final BlockDefinition<SuspiciousSkyStoneBlock> SUSPICIOUS_SKY_STONE = block("Suspicious Sky Stone", AEBlockIds.SUSPICIOUS_SKY_STONE, p -> new SuspiciousSkyStoneBlock(stoneProps(p)));
 
     public static final BlockDefinition<AEDecorativeBlock> SMOOTH_SKY_STONE_BLOCK = block("Sky Stone Block", AEBlockIds.SMOOTH_SKY_STONE_BLOCK, p -> new AEDecorativeBlock(skystoneProperties(p)));
     public static final BlockDefinition<AEDecorativeBlock> SKY_STONE_BRICK = block("Sky Stone Brick", AEBlockIds.SKY_STONE_BRICK, p -> new AEDecorativeBlock(skystoneProperties(p)));

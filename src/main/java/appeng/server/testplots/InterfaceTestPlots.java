@@ -255,7 +255,8 @@ public class InterfaceTestPlots {
         var pos = BlockPos.ZERO;
         var busPos = pos.above();
         var iron = AEItemKey.of(Items.IRON_INGOT);
-        plot.cable(busPos).part(Direction.DOWN, AEParts.EXPORT_BUS);
+        plot.cable(busPos).part(Direction.DOWN, AEParts.EXPORT_BUS,
+                part -> part.getUpgrades().addItems(AEItems.SPEED_CARD.stack(2)));
         plot.drive(busPos.north()).addItemCell64k().add(iron, 8);
         plot.creativeEnergyCell(busPos.east());
         plot.block(pos, AEBlocks.INTERFACE);

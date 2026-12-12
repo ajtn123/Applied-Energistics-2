@@ -81,6 +81,7 @@ import appeng.client.gui.widgets.KeyTypeSelectionButton;
 import appeng.client.gui.widgets.Scrollbar;
 import appeng.client.gui.widgets.SettingToggleButton;
 import appeng.client.gui.widgets.TabButton;
+import appeng.client.gui.widgets.ToggleButton;
 import appeng.client.gui.widgets.ToolboxPanel;
 import appeng.client.gui.widgets.UpgradesPanel;
 import appeng.core.AEConfig;
@@ -125,6 +126,7 @@ public class MEStorageScreen<C extends MEStorageMenu>
     private SettingToggleButton<ViewItems> viewModeToggle;
     private SettingToggleButton<SortOrder> sortByToggle;
     private final SettingToggleButton<SortDir> sortDirToggle;
+    private final ToggleButton freezeUpdatesToggle;
     private int currentMouseX = 0;
     private int currentMouseY = 0;
     private final Scrollbar scrollbar;
@@ -189,6 +191,9 @@ public class MEStorageScreen<C extends MEStorageMenu>
                 Settings.SORT_DIRECTION, getSortDir(), this::toggleServerSetting));
 
         this.addToLeftToolbar(new ActionButton(ActionItems.TERMINAL_SETTINGS, this::showSettings));
+        this.freezeUpdatesToggle = this.addToLeftToolbar(new ToggleButton(Icon.LOCKED, Icon.UNLOCKED,
+                ButtonToolTips.TerminalFreezeView.text(), ButtonToolTips.TerminalFreezeViewHint.text(),
+                menu::setViewFrozen));
 
         appeng.api.config.TerminalStyle terminalStyle = config.getTerminalStyle();
         this.addToLeftToolbar(
@@ -375,6 +380,7 @@ public class MEStorageScreen<C extends MEStorageMenu>
     protected void updateBeforeRender() {
         super.updateBeforeRender();
 
+        freezeUpdatesToggle.setState(menu.viewFrozen);
         repo.setPaused(getMinecraft().hasShiftDown());
         updateSearch();
 
@@ -506,6 +512,20 @@ public class MEStorageScreen<C extends MEStorageMenu>
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+        if (event.hasAltDown() && event.button() == InputConstants.MOUSE_BUTTON_LEFT
+                && getHoveredSlot(event.x(), event.y()) instanceof RepoSlot slot && slot.getEntry() != null) {
+            var key = slot.getEntry().getWhat();
+            var pin = PinnedKeys.getPinInfo(key);
+            if (pin != null && pin.reason == PinnedKeys.PinReason.MANUAL) {
+                PinnedKeys.unpin(key);
+            } else {
+                PinnedKeys.pinKey(key, PinnedKeys.PinReason.MANUAL);
+            }
+            repo.updateView();
+            updateScrollbar();
+            return true;
+        }
+
         // Right-clicking on the search field should clear it
         if (this.searchField.isMouseOver(event.x(), event.y()) && event.button() == 1) {
             this.searchField.setValue("");

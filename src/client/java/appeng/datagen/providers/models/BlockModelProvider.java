@@ -166,6 +166,8 @@ public class BlockModelProvider extends ModelSubProvider {
         blockStateOutput.accept(
                 createSimpleBlock(AEBlocks.NOT_SO_MYSTERIOUS_CUBE, plainVariant(makeId("block/mysterious_cube"))));
         blockModels.registerSimpleItemModel(AEBlocks.NOT_SO_MYSTERIOUS_CUBE.asItem(), makeId("block/mysterious_cube"));
+
+        simpleBlockAndItem(AEBlocks.SUSPICIOUS_SKY_STONE, "block/sky_stone_block");
     }
 
     private void crank() {

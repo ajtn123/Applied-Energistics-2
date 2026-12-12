@@ -24,8 +24,10 @@ import org.apache.commons.lang3.mutable.MutableObject;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
 
 import appeng.api.config.Actionable;
 import appeng.api.config.PowerMultiplier;
@@ -35,6 +37,7 @@ import appeng.api.implementations.menuobjects.IPortableTerminal;
 import appeng.api.implementations.menuobjects.ItemMenuHost;
 import appeng.api.networking.IGrid;
 import appeng.api.networking.IGridNode;
+import appeng.api.networking.WirelessTerminalAccessEvent;
 import appeng.api.networking.security.IActionHost;
 import appeng.api.stacks.AEKey;
 import appeng.api.storage.ILinkStatus;
@@ -71,14 +74,16 @@ public class WirelessTerminalMenuHost<T extends WirelessTerminalItem> extends It
     protected double currentRemainingRange = Double.MIN_VALUE;
     private final MEStorage storage;
     private ILinkStatus linkStatus = ILinkStatus.ofDisconnected();
+    @Nullable
+    private Component wirelessDenial;
 
     public WirelessTerminalMenuHost(T item, Player player, ItemMenuHostLocator locator,
             BiConsumer<Player, ISubMenu> returnToMainMenu) {
         super(item, player, locator);
         this.returnToMainMenu = returnToMainMenu;
 
-        this.storage = new SupplierStorage(new StackDependentSupplier<>(
-                this::getItemStack, this::getStorageFromStack));
+        var linkedStorage = new StackDependentSupplier<>(this::getItemStack, this::getStorageFromStack);
+        this.storage = new SupplierStorage(() -> wirelessDenial == null ? linkedStorage.get() : NullInventory.of());
 
         updateConnectedAccessPoint();
         updateLinkStatus();
@@ -141,9 +146,18 @@ public class WirelessTerminalMenuHost<T extends WirelessTerminalItem> extends It
         this.currentAccessPoint = null;
         this.currentDistanceFromGrid = Double.MAX_VALUE;
         this.currentRemainingRange = Double.MIN_VALUE;
+        this.wirelessDenial = null;
 
         var targetGrid = getLinkedGrid(getItemStack());
         if (targetGrid != null) {
+            if (getPlayer() instanceof ServerPlayer player) {
+                var event = NeoForge.EVENT_BUS.post(new WirelessTerminalAccessEvent(player, targetGrid));
+                wirelessDenial = event.getDenialReason();
+                if (wirelessDenial != null) {
+                    return;
+                }
+            }
+
             @Nullable
             IWirelessAccessPoint bestWap = null;
             double bestSqDistance = Double.MAX_VALUE;
@@ -211,7 +225,9 @@ public class WirelessTerminalMenuHost<T extends WirelessTerminalItem> extends It
      */
     protected void updateLinkStatus() {
         // Update the link status after checking for range + power
-        if (!consumeIdlePower(Actionable.SIMULATE)) {
+        if (wirelessDenial != null) {
+            this.linkStatus = ILinkStatus.ofDisconnected(wirelessDenial);
+        } else if (!consumeIdlePower(Actionable.SIMULATE)) {
             this.linkStatus = ILinkStatus.ofDisconnected(GuiText.OutOfPower.text());
         } else if (currentAccessPoint != null) {
             this.linkStatus = ILinkStatus.ofConnected();

@@ -2,13 +2,17 @@ Applied Energistics 2 (GTOCEuM)
 
 Based on Applied Energistics 2 v26.1.15-beta by Team AppliedEnergistics.
 GTOCEuM modified pattern provider storage, interface ingress, export buses, machine output,
-item and fluid P2P delivery, storage mounts, and Pattern Access Terminal transfers in December 2026.
+item and fluid P2P delivery, storage mounts, Pattern Access Terminal transfers,
+brushable Sky Stone, wireless terminal access, and terminal inventory views in December 2026.
 Corresponding source, including build files and upstream attribution:
 https://github.com/ajtn123/Applied-Energistics-2/tree/26.1.2-gto
 Original GregTech Odyssey changes:
 https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/4819b8a1fefb2969127022fc7d0de2f2c1068287
 https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/f8b86dc1f9322500b138c1ee2698ab42be70c9ca
 https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/8634efed5bf62e97a85ad4a0991387f313aa63b2
+https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/eecfc65fbdd9d698161612819aade5d7e1ff1391
+https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/414cebe4bce07fd1eeaab4993c1f5a696a0e7d0b
+https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/b3ade9bf51f65893e16176c241b589150007cc46
 
 The mod code is licensed under LGPL-3.0 and the public API under MIT.
 See META-INF/licenses for the accompanying license texts and NOTICE for

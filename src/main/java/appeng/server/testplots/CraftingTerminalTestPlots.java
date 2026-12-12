@@ -5,6 +5,8 @@ import java.util.UUID;
 
 import com.mojang.authlib.GameProfile;
 
+import org.apache.commons.lang3.mutable.MutableInt;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -16,16 +18,70 @@ import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
 import appeng.api.stacks.AEItemKey;
+import appeng.api.stacks.KeyCounter;
 import appeng.core.definitions.AEParts;
 import appeng.core.network.serverbound.FillCraftingGridFromRecipePacket;
+import appeng.helpers.InventoryAction;
+import appeng.helpers.externalstorage.GenericStackInv;
 import appeng.menu.locator.MenuLocators;
+import appeng.menu.me.common.MEStorageMenu;
 import appeng.menu.me.items.CraftingTermMenu;
 import appeng.parts.reporting.CraftingTerminalPart;
+import appeng.parts.reporting.TerminalPart;
 import appeng.server.testworld.PlotBuilder;
 
 @TestPlotClass
 public final class CraftingTerminalTestPlots {
     private CraftingTerminalTestPlots() {
+    }
+
+    @TestPlot("terminal_freeze_keeps_local_transfers_live")
+    public static void terminalFreeze(PlotBuilder plot) {
+        var pos = BlockPos.ZERO;
+        plot.cable(pos).part(Direction.NORTH, AEParts.TERMINAL);
+        plot.creativeEnergyCell(pos.below());
+
+        plot.test(helper -> helper.startSequence()
+                .thenWaitUntil(() -> helper.check(helper.getGridNode(pos).isActive(), "Terminal must be online"))
+                .thenExecute(() -> {
+                    var scans = new MutableInt();
+                    var cell = new GenericStackInv(null, 1) {
+                        @Override
+                        public void getAvailableStacks(KeyCounter out) {
+                            scans.increment();
+                            super.getAvailableStacks(out);
+                        }
+                    };
+                    helper.getGrid(pos).getStorageService().addGlobalStorageProvider(mounts -> mounts.mount(cell));
+                    var part = helper.getPart(pos, Direction.NORTH, TerminalPart.class);
+                    var player = new FakePlayer(helper.getLevel(), new GameProfile(UUID.randomUUID(), "test-freeze"));
+                    var menu = new MEStorageMenu(MEStorageMenu.TYPE, 1, player.getInventory(), part);
+                    menu.setLocator(MenuLocators.forPart(part));
+                    player.containerMenu = menu;
+                    try {
+                        menu.broadcastChanges();
+                        menu.setViewFrozen(true);
+                        menu.broadcastChanges();
+                        var frozenScans = scans.intValue();
+                        menu.broadcastChanges();
+                        helper.assertEquals(pos, frozenScans, scans.intValue());
+
+                        menu.setCarried(new ItemStack(Items.IRON_INGOT));
+                        menu.handleInteraction(-1, InventoryAction.PICKUP_OR_SET_DOWN);
+                        menu.broadcastChanges();
+                        helper.assertEquals(pos, 1L, cell.getAmount(0));
+                        helper.assertEquals(pos, frozenScans + 1, scans.intValue());
+                        menu.broadcastChanges();
+                        helper.assertEquals(pos, frozenScans + 1, scans.intValue());
+
+                        menu.setViewFrozen(false);
+                        menu.broadcastChanges();
+                        helper.assertEquals(pos, frozenScans + 2, scans.intValue());
+                    } finally {
+                        player.closeContainer();
+                    }
+                })
+                .thenSucceed());
     }
 
     /**

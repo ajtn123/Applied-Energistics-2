@@ -34,6 +34,7 @@ import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
@@ -81,6 +82,7 @@ import appeng.me.helpers.ActionHostEnergySource;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.SlotSemantics;
 import appeng.menu.ToolboxMenu;
+import appeng.menu.guisync.ClientActionKey;
 import appeng.menu.guisync.GuiSync;
 import appeng.menu.guisync.LinkStatusAwareMenu;
 import appeng.menu.implementations.MenuTypeBuilder;
@@ -94,6 +96,7 @@ public class MEStorageMenu extends AEBaseMenu
         implements IConfigurableObject, IMEInteractionHandler, LinkStatusAwareMenu,
         KeyTypeSelectionMenu {
     private static final Logger LOG = LoggerFactory.getLogger(MEStorageMenu.class);
+    private static final ClientActionKey<Boolean> SET_VIEW_FROZEN = new ClientActionKey<>("setViewFrozen");
 
     public static final MenuType<MEStorageMenu> TYPE = MenuTypeBuilder
             .<MEStorageMenu, ITerminalHost>create(MEStorageMenu::new, ITerminalHost.class)
@@ -123,6 +126,10 @@ public class MEStorageMenu extends AEBaseMenu
     private static final short SEARCH_KEY_TYPES_ID = 101;
     @GuiSync(SEARCH_KEY_TYPES_ID)
     public SyncedKeyTypes searchKeyTypes = new SyncedKeyTypes();
+    @GuiSync(102)
+    public boolean viewFrozen;
+
+    private boolean inventoryUpdatePending;
 
     // Client-side: last status received from server
     // Server-side: last status sent to client
@@ -159,6 +166,7 @@ public class MEStorageMenu extends AEBaseMenu
         super(menuType, id, ip, host);
 
         this.host = host;
+        registerClientAction(SET_VIEW_FROZEN, ByteBufCodecs.BOOL, this::setViewFrozen);
         if (host instanceof IEnergySource hostEnergySource) {
             this.energySource = hostEnergySource;
         } else if (host instanceof IActionHost actionHost) {
@@ -249,42 +257,52 @@ public class MEStorageMenu extends AEBaseMenu
                 this.searchKeyTypes = new SyncedKeyTypes(keyTypeSelectionHost.getKeyTypeSelection().enabled());
             }
 
-            var craftables = getCraftablesFromGrid();
-            var availableStacks = storage.getAvailableStacks();
-
-            // This is currently not supported/backed by any network service
-            var requestables = new KeyCounter();
-
-            try {
-                // Craftables
-                // Newly craftable
-                Sets.difference(previousCraftables, craftables).forEach(updateHelper::addChange);
-                // No longer craftable
-                Sets.difference(craftables, previousCraftables).forEach(updateHelper::addChange);
-
-                // Available changes
-                previousAvailableStacks.removeAll(availableStacks);
-                previousAvailableStacks.removeZeros();
-                previousAvailableStacks.keySet().forEach(updateHelper::addChange);
-
-                if (updateHelper.hasChanges()) {
-                    var builder = MEInventoryUpdatePacket
-                            .builder(containerId, updateHelper.isFullUpdate(), getPlayer().registryAccess());
-                    builder.setFilter(this::isKeyVisible);
-                    builder.addChanges(updateHelper, availableStacks, craftables, requestables);
-                    builder.buildAndSend(this::sendPacketToClient);
-                    updateHelper.commitChanges();
-                }
-
-            } catch (Exception e) {
-                LOG.warn("Failed to send incremental inventory update to client", e);
+            if (!viewFrozen || inventoryUpdatePending) {
+                broadcastStorageChanges();
             }
-
-            previousCraftables = ImmutableSet.copyOf(craftables);
-            previousAvailableStacks = availableStacks;
-
             super.broadcastChanges();
         }
+    }
+
+    public void setViewFrozen(boolean frozen) {
+        if (isClientSide()) {
+            sendClientAction(SET_VIEW_FROZEN, frozen);
+        } else if (viewFrozen != frozen) {
+            viewFrozen = frozen;
+            inventoryUpdatePending = true;
+        }
+    }
+
+    private void broadcastStorageChanges() {
+        var craftables = getCraftablesFromGrid();
+        var availableStacks = storage.getAvailableStacks();
+        // This is currently not supported/backed by any network service
+        var requestables = new KeyCounter();
+
+        try {
+            Sets.difference(previousCraftables, craftables).forEach(updateHelper::addChange);
+            Sets.difference(craftables, previousCraftables).forEach(updateHelper::addChange);
+
+            previousAvailableStacks.removeAll(availableStacks);
+            previousAvailableStacks.removeZeros();
+            previousAvailableStacks.keySet().forEach(updateHelper::addChange);
+
+            if (updateHelper.hasChanges()) {
+                var builder = MEInventoryUpdatePacket
+                        .builder(containerId, updateHelper.isFullUpdate(), getPlayer().registryAccess());
+                builder.setFilter(this::isKeyVisible);
+                builder.addChanges(updateHelper, availableStacks, craftables, requestables);
+                builder.buildAndSend(this::sendPacketToClient);
+                updateHelper.commitChanges();
+            }
+            inventoryUpdatePending = false;
+        } catch (Exception e) {
+            inventoryUpdatePending = true;
+            LOG.warn("Failed to send incremental inventory update to client", e);
+        }
+
+        previousCraftables = ImmutableSet.copyOf(craftables);
+        previousAvailableStacks = availableStacks;
 
     }
 
@@ -406,6 +424,8 @@ public class MEStorageMenu extends AEBaseMenu
         if (!canInteractWithGrid()) {
             return;
         }
+
+        inventoryUpdatePending = true;
 
         // Handle auto-crafting requests
         if (action == InventoryAction.AUTO_CRAFT) {
@@ -680,9 +700,13 @@ public class MEStorageMenu extends AEBaseMenu
             return 0;
         }
 
-        return (int) StorageHelper.poweredInsert(energySource, storage,
+        int inserted = (int) StorageHelper.poweredInsert(energySource, storage,
                 key, input.getCount(),
                 this.getActionSource());
+        if (inserted > 0) {
+            inventoryUpdatePending = true;
+        }
+        return inserted;
     }
 
     /**

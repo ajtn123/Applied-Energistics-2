@@ -158,6 +158,8 @@ public enum ButtonToolTips implements LocalizationEnum {
     SubstitutionsOff("Substitutions Disabled"),
     SubstitutionsOn("Substitutions Enabled"),
     TerminalSettings("Terminal Settings"),
+    TerminalFreezeView("Freeze Inventory View"),
+    TerminalFreezeViewHint("Pause automatic inventory updates. Your transfers still refresh the view."),
     TerminalStyle("Terminal Style"),
     TerminalStyle_Small("Small Centered Terminal"),
     TerminalStyle_Medium("Medium Centered Terminal"),
