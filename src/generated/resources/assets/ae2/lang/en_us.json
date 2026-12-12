@@ -547,6 +547,8 @@
   "gui.tooltips.ae2.BlockPlacementNo": "Blocks will be dropped as items.",
   "gui.tooltips.ae2.BlockPlacementYes": "Blocks will be placed as blocks.",
   "gui.tooltips.ae2.Blocking": "Do not push crafting ingredients if inventory contains a pattern input.",
+  "gui.tooltips.ae2.BlockingAnyContent": "Wait until the destination inventory is empty before sending inputs.",
+  "gui.tooltips.ae2.BlockingSamePattern": "If the destination is occupied, only send the same pattern again.",
   "gui.tooltips.ae2.CanExtractFrom": "Can extract from %s",
   "gui.tooltips.ae2.CanInsertFrom": "Can insert from %s",
   "gui.tooltips.ae2.Clear": "Clear",

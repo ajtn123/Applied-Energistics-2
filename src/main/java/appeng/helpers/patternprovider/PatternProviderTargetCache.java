@@ -2,7 +2,6 @@ package appeng.helpers.patternprovider;
 
 import java.util.IdentityHashMap;
 import java.util.Map;
-import java.util.Set;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -13,9 +12,7 @@ import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 
 import appeng.api.AECapabilities;
 import appeng.api.behaviors.ExternalStorageStrategy;
-import appeng.api.config.Actionable;
 import appeng.api.networking.security.IActionSource;
-import appeng.api.stacks.AEKey;
 import appeng.api.stacks.AEKeyType;
 import appeng.api.storage.MEStorage;
 import appeng.me.storage.CompositeStorage;
@@ -37,7 +34,7 @@ class PatternProviderTargetCache {
         // our capability first: allows any storage channel
         var meStorage = cache.getCapability();
         if (meStorage != null) {
-            return meStorage == ownStorage ? null : wrapMeStorage(meStorage);
+            return meStorage == ownStorage ? null : new MEPatternProviderTarget(meStorage, src);
         }
 
         // otherwise fall back to the platform capability
@@ -51,28 +48,10 @@ class PatternProviderTargetCache {
         }
 
         if (!externalStorages.isEmpty()) {
-            return wrapMeStorage(new CompositeStorage(externalStorages));
+            return new MEPatternProviderTarget(new CompositeStorage(externalStorages), src);
         }
 
         return null;
     }
 
-    private PatternProviderTarget wrapMeStorage(MEStorage storage) {
-        return new PatternProviderTarget() {
-            @Override
-            public long insert(AEKey what, long amount, Actionable type) {
-                return storage.insert(what, amount, type, src);
-            }
-
-            @Override
-            public boolean containsPatternInput(Set<AEKey> patternInputs) {
-                for (var stack : storage.getAvailableStacks()) {
-                    if (patternInputs.contains(stack.getKey().dropSecondary())) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        };
-    }
 }

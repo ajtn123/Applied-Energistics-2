@@ -3,7 +3,8 @@ Applied Energistics 2 (GTOCEuM)
 Based on Applied Energistics 2 v26.1.15-beta by Team AppliedEnergistics.
 GTOCEuM modified pattern provider storage, interface ingress, export buses, machine output,
 item and fluid P2P delivery, storage mounts, Pattern Access Terminal transfers,
-brushable Sky Stone, wireless terminal access, terminal inventory views, and pattern batch dispatch in December 2026.
+brushable Sky Stone, wireless terminal access, terminal inventory views, pattern batch dispatch,
+and provider blocking in December 2026.
 Corresponding source, including build files and upstream attribution:
 https://github.com/ajtn123/Applied-Energistics-2/tree/26.1.2-gto
 Original GregTech Odyssey changes:
@@ -13,7 +14,7 @@ https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/8634efed5bf
 https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/eecfc65fbdd9d698161612819aade5d7e1ff1391
 https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/414cebe4bce07fd1eeaab4993c1f5a696a0e7d0b
 https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/b3ade9bf51f65893e16176c241b589150007cc46
-Batch behavior reference:
+Pattern provider behavior reference:
 https://github.com/GregTech-Odyssey/GTOCore-Main/blob/26873b5716bd16a2bec1817a1fefa75512d221d2/src/main/java/com/gtocore/mixin/ae2/crafting/PatternProviderLogicMixin.java
 
 The mod code is licensed under LGPL-3.0 and the public API under MIT.

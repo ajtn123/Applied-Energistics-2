@@ -97,6 +97,8 @@ public enum ButtonToolTips implements LocalizationEnum {
     InscriberSidenessSeparate(
             "Automation can access slots from specific sides. Top and bottom slots can be extracted from."),
     InterfaceBlockingMode("Blocking Mode"),
+    BlockingAnyContent("Wait until the destination inventory is empty before sending inputs."),
+    BlockingSamePattern("If the destination is occupied, only send the same pattern again."),
     InterfaceCraftingMode("Crafting Mode"),
     InterfaceSetStockAmount("Set amount to stock"),
     InterfaceTerminalDisplayMode("Display Mode"),

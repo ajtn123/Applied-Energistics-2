@@ -56,7 +56,7 @@ public interface PatternProviderTarget {
             storage = l.getCapability(AECapabilities.ME_STORAGE, pos, side);
         }
         if (storage != null) {
-            return wrapMeStorage(storage, src);
+            return new MEPatternProviderTarget(storage, src);
         }
 
         // otherwise fall back to the platform capability
@@ -71,32 +71,18 @@ public interface PatternProviderTarget {
         }
 
         if (!externalStorages.isEmpty()) {
-            return wrapMeStorage(new CompositeStorage(externalStorages), src);
+            return new MEPatternProviderTarget(new CompositeStorage(externalStorages), src);
         }
 
         return null;
     }
 
-    private static PatternProviderTarget wrapMeStorage(MEStorage storage, IActionSource src) {
-        return new PatternProviderTarget() {
-            @Override
-            public long insert(AEKey what, long amount, Actionable type) {
-                return storage.insert(what, amount, type, src);
-            }
-
-            @Override
-            public boolean containsPatternInput(Set<AEKey> patternInputs) {
-                for (var stack : storage.getAvailableStacks()) {
-                    if (patternInputs.contains(stack.getKey().dropSecondary())) {
-                        return true;
-                    }
-                }
-                return false;
-            }
-        };
-    }
-
     long insert(AEKey what, long amount, Actionable type);
 
     boolean containsPatternInput(Set<AEKey> patternInputs);
+
+    /** Returns true if the target exposes an empty inventory. Unknown contents are treated as occupied. */
+    default boolean isEmpty() {
+        return false;
+    }
 }

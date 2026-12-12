@@ -18,10 +18,14 @@
 
 package appeng.menu.implementations;
 
+import java.util.EnumSet;
+
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
 
 import appeng.api.config.LockCraftingMode;
+import appeng.api.config.PatternProviderBlockingMode;
 import appeng.api.config.Settings;
 import appeng.api.config.YesNo;
 import appeng.api.stacks.GenericStack;
@@ -31,14 +35,19 @@ import appeng.helpers.patternprovider.PatternProviderLogicHost;
 import appeng.helpers.patternprovider.PatternProviderReturnInventory;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.SlotSemantics;
+import appeng.menu.guisync.ClientActionKey;
 import appeng.menu.guisync.GuiSync;
 import appeng.menu.slot.AppEngSlot;
 import appeng.menu.slot.RestrictedInputSlot;
+import appeng.util.EnumCycler;
 
 /**
  * @see appeng.client.gui.implementations.PatternProviderScreen
  */
 public class PatternProviderMenu extends AEBaseMenu {
+    private static final ClientActionKey<Boolean> CYCLE_BLOCKING_POLICY = new ClientActionKey<>("cycleBlockingPolicy");
+    private static final EnumSet<PatternProviderBlockingMode> BLOCKING_POLICIES = EnumSet.complementOf(
+            EnumSet.of(PatternProviderBlockingMode.LEGACY));
 
     public static final MenuType<PatternProviderMenu> TYPE = MenuTypeBuilder
             .create(PatternProviderMenu::new, PatternProviderLogicHost.class)
@@ -56,6 +65,8 @@ public class PatternProviderMenu extends AEBaseMenu {
     public LockCraftingMode craftingLockedReason = LockCraftingMode.NONE;
     @GuiSync(7)
     public GenericStack unlockStack = null;
+    @GuiSync(8)
+    public PatternProviderBlockingMode blockingPolicy = PatternProviderBlockingMode.OFF;
 
     public PatternProviderMenu(MenuType<? extends PatternProviderMenu> menuType, int id, Inventory playerInventory,
             PatternProviderLogicHost host) {
@@ -63,6 +74,7 @@ public class PatternProviderMenu extends AEBaseMenu {
         this.createPlayerInventorySlots(playerInventory);
 
         this.logic = host.getLogic();
+        registerClientAction(CYCLE_BLOCKING_POLICY, ByteBufCodecs.BOOL, this::cycleBlockingPolicy);
 
         var patternInv = logic.getPatternInv();
         for (int x = 0; x < patternInv.size(); x++) {
@@ -84,6 +96,7 @@ public class PatternProviderMenu extends AEBaseMenu {
     public void broadcastChanges() {
         if (isServerSide()) {
             blockingMode = logic.getConfigManager().getSetting(Settings.BLOCKING_MODE);
+            blockingPolicy = logic.getBlockingPolicy();
             showInAccessTerminal = logic.getConfigManager().getSetting(Settings.PATTERN_ACCESS_TERMINAL);
             lockCraftingMode = logic.getConfigManager().getSetting(Settings.LOCK_CRAFTING_MODE);
             craftingLockedReason = logic.getCraftingLockedReason();
@@ -99,6 +112,14 @@ public class PatternProviderMenu extends AEBaseMenu {
 
     public YesNo getBlockingMode() {
         return blockingMode;
+    }
+
+    public void cycleBlockingPolicy(boolean backwards) {
+        if (isClientSide()) {
+            sendClientAction(CYCLE_BLOCKING_POLICY, backwards);
+        } else {
+            logic.setBlockingPolicy(EnumCycler.rotateEnum(logic.getBlockingPolicy(), backwards, BLOCKING_POLICIES));
+        }
     }
 
     public LockCraftingMode getLockCraftingMode() {

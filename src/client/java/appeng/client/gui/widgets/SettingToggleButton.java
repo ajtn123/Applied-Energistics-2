@@ -43,6 +43,7 @@ import appeng.api.config.FuzzyMode;
 import appeng.api.config.InscriberInputCapacity;
 import appeng.api.config.LockCraftingMode;
 import appeng.api.config.OperationMode;
+import appeng.api.config.PatternProviderBlockingMode;
 import appeng.api.config.PowerUnit;
 import appeng.api.config.RedstoneMode;
 import appeng.api.config.RelativeDirection;
@@ -206,6 +207,17 @@ public class SettingToggleButton<T extends Enum<T>> extends IconButton {
                     ButtonToolTips.Blocking);
             registerApp(Icon.BLOCKING_MODE_NO, Settings.BLOCKING_MODE, YesNo.NO, ButtonToolTips.InterfaceBlockingMode,
                     ButtonToolTips.NonBlocking);
+
+            registerApp(Icon.BLOCKING_MODE_NO, Settings.PATTERN_PROVIDER_BLOCKING_MODE,
+                    PatternProviderBlockingMode.OFF, ButtonToolTips.InterfaceBlockingMode, ButtonToolTips.NonBlocking);
+            registerApp(Icon.BLOCKING_MODE_YES, Settings.PATTERN_PROVIDER_BLOCKING_MODE,
+                    PatternProviderBlockingMode.PATTERN_INPUTS, ButtonToolTips.InterfaceBlockingMode,
+                    ButtonToolTips.Blocking);
+            registerApp(Icon.LOCKED, Settings.PATTERN_PROVIDER_BLOCKING_MODE, PatternProviderBlockingMode.ANY_CONTENT,
+                    ButtonToolTips.InterfaceBlockingMode, ButtonToolTips.BlockingAnyContent);
+            registerApp(Icon.COPY_MODE_ON, Settings.PATTERN_PROVIDER_BLOCKING_MODE,
+                    PatternProviderBlockingMode.SAME_PATTERN, ButtonToolTips.InterfaceBlockingMode,
+                    ButtonToolTips.BlockingSamePattern);
 
             registerApp(Icon.VIEW_MODE_CRAFTING, Settings.CRAFT_ONLY, YesNo.YES, ButtonToolTips.Craft,
                     ButtonToolTips.CraftOnly);

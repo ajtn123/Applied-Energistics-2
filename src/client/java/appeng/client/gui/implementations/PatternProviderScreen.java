@@ -23,6 +23,7 @@ import net.minecraft.world.entity.player.Inventory;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 import appeng.api.config.LockCraftingMode;
+import appeng.api.config.PatternProviderBlockingMode;
 import appeng.api.config.Settings;
 import appeng.api.config.YesNo;
 import appeng.client.gui.AEBaseScreen;
@@ -38,7 +39,7 @@ import appeng.util.Icon;
 
 public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBaseScreen<C> {
 
-    private final SettingToggleButton<YesNo> blockingModeButton;
+    private final SettingToggleButton<PatternProviderBlockingMode> blockingModeButton;
     private final SettingToggleButton<LockCraftingMode> lockCraftingModeButton;
     private final ToggleButton showInPatternAccessTerminalButton;
     private final PatternProviderLockReason lockReason;
@@ -47,7 +48,9 @@ public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBase
             ScreenStyle style) {
         super(menu, playerInventory, title, style);
 
-        this.blockingModeButton = new ServerSettingToggleButton<>(Settings.BLOCKING_MODE, YesNo.NO);
+        this.blockingModeButton = new SettingToggleButton<>(Settings.PATTERN_PROVIDER_BLOCKING_MODE,
+                PatternProviderBlockingMode.OFF, mode -> mode != PatternProviderBlockingMode.LEGACY,
+                (button, backwards) -> menu.cycleBlockingPolicy(backwards));
         this.addToLeftToolbar(this.blockingModeButton);
 
         lockCraftingModeButton = new ServerSettingToggleButton<>(Settings.LOCK_CRAFTING_MODE, LockCraftingMode.NONE);
@@ -70,7 +73,7 @@ public class PatternProviderScreen<C extends PatternProviderMenu> extends AEBase
         super.updateBeforeRender();
 
         this.lockReason.setVisible(menu.getLockCraftingMode() != LockCraftingMode.NONE);
-        this.blockingModeButton.set(this.menu.getBlockingMode());
+        this.blockingModeButton.set(this.menu.blockingPolicy);
         this.lockCraftingModeButton.set(this.menu.getLockCraftingMode());
         this.showInPatternAccessTerminalButton.setState(this.menu.getShowInAccessTerminal() == YesNo.YES);
     }

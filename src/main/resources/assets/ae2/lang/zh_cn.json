@@ -547,6 +547,8 @@
   "gui.tooltips.ae2.BlockPlacementNo": "方块将以物品形式掉落。",
   "gui.tooltips.ae2.BlockPlacementYes": "方块将被放置。",
   "gui.tooltips.ae2.Blocking": "容器内存在样板所需的一份合成材料时暂停发送。",
+  "gui.tooltips.ae2.BlockingAnyContent": "目标库存为空时才发送材料。",
+  "gui.tooltips.ae2.BlockingSamePattern": "目标库存非空时，只继续发送同一个样板的材料。",
   "gui.tooltips.ae2.CanExtractFrom": "可从 %s 取出",
   "gui.tooltips.ae2.CanInsertFrom": "可从 %s 存入",
   "gui.tooltips.ae2.Clear": "清除",

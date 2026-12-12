@@ -19,6 +19,7 @@
 package appeng.helpers.patternprovider;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -44,6 +45,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 import appeng.api.config.Actionable;
 import appeng.api.config.LockCraftingMode;
+import appeng.api.config.PatternProviderBlockingMode;
 import appeng.api.config.Setting;
 import appeng.api.config.Settings;
 import appeng.api.config.YesNo;
@@ -64,17 +66,20 @@ import appeng.api.networking.security.IActionSource;
 import appeng.api.networking.ticking.IGridTickable;
 import appeng.api.networking.ticking.TickRateModulation;
 import appeng.api.networking.ticking.TickingRequest;
+import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
 import appeng.api.util.IConfigManager;
 import appeng.core.AELog;
+import appeng.core.definitions.AEAttachmentTypes;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.PlayerMessages;
 import appeng.core.settings.TickRates;
 import appeng.helpers.InterfaceLogicHost;
 import appeng.me.helpers.MachineSource;
+import appeng.util.Platform;
 import appeng.util.inv.AppEngInternalInventory;
 import appeng.util.inv.InternalInventoryHost;
 import appeng.util.inv.PlayerInternalInventory;
@@ -91,6 +96,7 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
     public static final String NBT_PRIORITY = "priority";
     public static final String NBT_SEND_LIST = "sendList";
     public static final String NBT_SEND_DIRECTION = "sendDirection";
+    private static final String NBT_SEND_PATTERN = "sendPattern";
     public static final String NBT_RETURN_INV = "returnInv";
 
     private final PatternProviderLogicHost host;
@@ -111,6 +117,8 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
     // Pattern sending logic
     private final List<GenericStack> sendList = new ArrayList<>();
     private Direction sendDirection;
+    @Nullable
+    private AEItemKey sendPattern;
     // Stack returning logic
     private final PatternProviderReturnInventory returnInv;
 
@@ -140,6 +148,7 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
 
         configManager = IConfigManager.builder(this::configChanged)
                 .registerSetting(Settings.BLOCKING_MODE, YesNo.NO)
+                .registerSetting(Settings.PATTERN_PROVIDER_BLOCKING_MODE, PatternProviderBlockingMode.LEGACY)
                 .registerSetting(Settings.PATTERN_ACCESS_TERMINAL, YesNo.YES)
                 .registerSetting(Settings.LOCK_CRAFTING_MODE, LockCraftingMode.NONE)
                 .build();
@@ -183,6 +192,7 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
             GenericStack.writeTag(sendListTag.addChild(), toSend);
         }
         output.storeNullable(NBT_SEND_DIRECTION, Direction.CODEC, sendDirection);
+        output.storeNullable(NBT_SEND_PATTERN, AEItemKey.CODEC, sendPattern);
         this.returnInv.writeToTag(output.childrenList(NBT_RETURN_INV));
     }
 
@@ -211,14 +221,16 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
             this.unlockStack = null;
         }
 
-        var sendListTag = input.childrenListOrEmpty("sendList");
+        sendList.clear();
+        var sendListTag = input.childrenListOrEmpty(NBT_SEND_LIST);
         for (var sendListEntry : sendListTag) {
             var stack = GenericStack.readTag(sendListEntry);
             if (stack != null) {
                 this.addToSendList(stack.what(), stack.amount());
             }
         }
-        sendDirection = input.read("sendDirection", Direction.CODEC).orElse(null);
+        sendDirection = input.read(NBT_SEND_DIRECTION, Direction.CODEC).orElse(null);
+        sendPattern = input.read(NBT_SEND_PATTERN, AEItemKey.CODEC).orElse(null);
 
         this.returnInv.readFromTag(input.childrenListOrEmpty("returnInv"));
     }
@@ -382,14 +394,24 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
 
         // Rearrange for round-robin
         rearrangeRoundRobin(possibleTargets);
+        var mode = getBlockingPolicy();
+        var definition = patternDetails.getDefinition();
 
         // Push to other kinds of blocks
         for (int i = 0; i < possibleTargets.size(); ++i) {
             var target = possibleTargets.get(i);
             var direction = target.direction();
             var adapter = target.target();
+            var face = direction.getOpposite();
+            var targetEntity = Platform.getTickingBlockEntity(level, be.getBlockPos().relative(direction));
 
-            if (this.isBlocking() && adapter.containsPatternInput(this.patternInputs)) {
+            boolean blocked = switch (mode) {
+                case PATTERN_INPUTS -> adapter.containsPatternInput(this.patternInputs);
+                case ANY_CONTENT -> !adapter.isEmpty();
+                case SAME_PATTERN -> !acceptsSamePattern(adapter, targetEntity, face, definition);
+                case LEGACY, OFF -> false;
+            };
+            if (blocked) {
                 continue;
             }
 
@@ -400,9 +422,14 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
                         this.addToSendList(what, amount - inserted);
                     }
                 });
+                rememberPattern(targetEntity, face, definition);
                 onPushPatternSuccess(patternDetails);
                 this.sendDirection = direction;
+                this.sendPattern = definition;
                 this.sendStacksOut();
+                if (!sendList.isEmpty()) {
+                    saveChanges();
+                }
                 roundRobinIndex += i + 1;
                 return true;
             }
@@ -500,6 +527,53 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
         return this.configManager.getSetting(Settings.BLOCKING_MODE) == YesNo.YES;
     }
 
+    public PatternProviderBlockingMode getBlockingPolicy() {
+        var policy = configManager.getSetting(Settings.PATTERN_PROVIDER_BLOCKING_MODE);
+        if (policy == PatternProviderBlockingMode.LEGACY) {
+            return isBlocking() ? PatternProviderBlockingMode.PATTERN_INPUTS : PatternProviderBlockingMode.OFF;
+        }
+        return policy;
+    }
+
+    public void setBlockingPolicy(PatternProviderBlockingMode policy) {
+        if (policy == PatternProviderBlockingMode.OFF || policy == PatternProviderBlockingMode.PATTERN_INPUTS) {
+            configManager.putSetting(Settings.BLOCKING_MODE,
+                    policy == PatternProviderBlockingMode.PATTERN_INPUTS ? YesNo.YES : YesNo.NO);
+            configManager.putSetting(Settings.PATTERN_PROVIDER_BLOCKING_MODE, PatternProviderBlockingMode.LEGACY);
+        } else {
+            configManager.putSetting(Settings.PATTERN_PROVIDER_BLOCKING_MODE, policy);
+        }
+    }
+
+    private static boolean acceptsSamePattern(PatternProviderTarget target, @Nullable BlockEntity destination,
+            Direction face, AEItemKey pattern) {
+        if (destination != null) {
+            var remembered = destination.getExistingDataOrNull(AEAttachmentTypes.DISPATCHED_PATTERNS);
+            if (remembered != null && pattern.equals(remembered.get(face))) {
+                return true;
+            }
+        }
+        return target.isEmpty();
+    }
+
+    private static void rememberPattern(@Nullable BlockEntity destination, Direction face, AEItemKey pattern) {
+        if (destination == null) {
+            return;
+        }
+        var remembered = destination.getData(AEAttachmentTypes.DISPATCHED_PATTERNS);
+        if (!pattern.equals(remembered.get(face))) {
+            var updated = new EnumMap<Direction, AEItemKey>(Direction.class);
+            // Faces can share an inventory. A different dispatch ends the old association on every face.
+            remembered.forEach((knownFace, knownPattern) -> {
+                if (pattern.equals(knownPattern)) {
+                    updated.put(knownFace, knownPattern);
+                }
+            });
+            updated.put(face, pattern);
+            destination.setData(AEAttachmentTypes.DISPATCHED_PATTERNS, updated);
+        }
+    }
+
     @Nullable
     private PatternProviderTarget findAdapter(Direction side) {
         if (targetCaches[side.get3DDataValue()] == null) {
@@ -537,15 +611,25 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
     }
 
     private boolean sendStacksOut() {
-        if (sendDirection == null) {
-            if (!sendList.isEmpty()) {
-                throw new IllegalStateException("Invalid pattern provider state, this is a bug.");
-            }
+        if (sendList.isEmpty()) {
+            sendDirection = null;
+            sendPattern = null;
             return false;
+        }
+        if (sendDirection == null) {
+            throw new IllegalStateException("Invalid pattern provider state, this is a bug.");
         }
 
         var adapter = findAdapter(sendDirection);
         if (adapter == null) {
+            return false;
+        }
+
+        var be = host.getBlockEntity();
+        var destination = Platform.getTickingBlockEntity(be.getLevel(), be.getBlockPos().relative(sendDirection));
+        var face = sendDirection.getOpposite();
+        if (sendPattern != null && getBlockingPolicy() == PatternProviderBlockingMode.SAME_PATTERN
+                && !acceptsSamePattern(adapter, destination, face, sendPattern)) {
             return false;
         }
 
@@ -566,8 +650,15 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
             }
         }
 
+        if (didSomething && sendPattern != null) {
+            rememberPattern(destination, face, sendPattern);
+        }
         if (sendList.isEmpty()) {
             sendDirection = null;
+            sendPattern = null;
+        }
+        if (didSomething) {
+            saveChanges();
         }
 
         return didSomething;
@@ -617,6 +708,8 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
     public void clearContent() {
         this.patternInventory.clear();
         this.sendList.clear();
+        this.sendDirection = null;
+        this.sendPattern = null;
         this.returnInv.clear();
     }
 
