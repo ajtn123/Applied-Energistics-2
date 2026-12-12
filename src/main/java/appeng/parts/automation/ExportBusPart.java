@@ -132,6 +132,7 @@ public class ExportBusPart extends IOBusPart implements ICraftingRequester {
                     var transferFactory = fuzzyWhat.getKey().getAmountPerOperation();
                     long amount = (long) context.getOperationsRemaining() * transferFactory;
                     amount = getExportStrategy().transfer(context, fuzzyWhat.getKey(), amount);
+                    getFacilityActivity().record(fuzzyWhat.getKey(), amount, false);
                     context.reduceOperationsRemaining(Math.max(1, amount / transferFactory));
                     if (!context.hasOperationsLeft()) {
                         break;
@@ -142,6 +143,7 @@ public class ExportBusPart extends IOBusPart implements ICraftingRequester {
                 var transferFactor = what.getAmountPerOperation();
                 long amount = (long) context.getOperationsRemaining() * transferFactor;
                 amount = getExportStrategy().transfer(context, what, amount);
+                getFacilityActivity().record(what, amount, false);
                 if (amount > 0) {
                     context.reduceOperationsRemaining(Math.max(1, amount / transferFactor));
                 }
@@ -179,7 +181,11 @@ public class ExportBusPart extends IOBusPart implements ICraftingRequester {
     public long insertCraftedItems(ICraftingLink link, AEKey what, long amount, Actionable mode) {
         var grid = getMainNode().getGrid();
         if (grid != null && getMainNode().isActive()) {
-            return getExportStrategy().push(what, amount, mode);
+            var pushed = getExportStrategy().push(what, amount, mode);
+            if (mode == Actionable.MODULATE) {
+                getFacilityActivity().record(what, pushed, false);
+            }
+            return pushed;
         }
 
         return 0;

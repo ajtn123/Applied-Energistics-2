@@ -156,6 +156,8 @@ public class PartModelProvider extends ModelSubProvider {
         customPartItemModel(AEParts.INTERFACE.asItem());
         terminal(AEParts.PATTERN_ACCESS_TERMINAL, makeId("part/pattern_access_terminal"));
         customPartItemModel(AEParts.PATTERN_ACCESS_TERMINAL.asItem());
+        terminal(AEParts.FACILITY_TERMINAL, makeId("part/facility_terminal"));
+        customPartItemModel(AEParts.FACILITY_TERMINAL.asItem());
         partModels.staticModel(AEParts.ENERGY_ACCEPTOR, makeId("part/energy_acceptor"));
         customPartItemModel(AEParts.ENERGY_ACCEPTOR.asItem());
     }

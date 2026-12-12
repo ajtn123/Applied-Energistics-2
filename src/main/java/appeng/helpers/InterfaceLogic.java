@@ -76,6 +76,8 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
     private MEStorage networkStorage;
 
     protected final InterfaceLogicHost host;
+    private final FacilityActivity activity = new FacilityActivity();
+
     protected final IManagedGridNode mainNode;
     protected final IActionSource actionSource;
     protected final IActionSource interfaceRequestSource;
@@ -188,8 +190,11 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
             }
 
             boolean couldDoWork = updateStorage();
-            return hasWorkToDo() ? couldDoWork ? TickRateModulation.URGENT : TickRateModulation.SLOWER
-                    : TickRateModulation.SLEEP;
+            if (!hasWorkToDo()) {
+                return TickRateModulation.SLEEP;
+            }
+            activity.working(couldDoWork);
+            return couldDoWork ? TickRateModulation.URGENT : TickRateModulation.SLOWER;
         }
     }
 
@@ -236,6 +241,10 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
     @Override
     public IConfigManager getConfigManager() {
         return this.cm;
+    }
+
+    public FacilityActivity getFacilityActivity() {
+        return activity;
     }
 
     public ConfigInventory getStorage() {
@@ -333,7 +342,11 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
     @Override
     public long insertCraftedItems(ICraftingLink link, AEKey what, long amount, Actionable mode) {
         int slot = this.craftingTracker.getSlot(link);
-        return storage.insert(slot, what, amount, mode);
+        var inserted = storage.insert(slot, what, amount, mode);
+        if (mode == Actionable.MODULATE) {
+            activity.record(what, inserted, false);
+        }
+        return inserted;
     }
 
     @Override
@@ -442,6 +455,7 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
             // Remove the items we just injected somewhere else into the network.
             if (inserted > 0) {
                 storage.extract(slot, what, inserted, Actionable.MODULATE);
+                activity.record(what, inserted, true);
             }
 
             return inserted > 0;
@@ -490,6 +504,7 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
                 this.interfaceRequestSource);
         if (acquired > 0) {
             var inserted = storage.insert(slot, what, acquired, Actionable.MODULATE);
+            activity.record(what, inserted, false);
             if (inserted < acquired) {
                 throw new IllegalStateException("bad attempt at managing inventory. Voided items: " + inserted);
             }
@@ -583,6 +598,9 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
             // Keep local-buffer behavior if a producer is exporting from this very network.
             if (!hasConfig && mainNode.isActive() && networkStorage != null && !isSameGrid(source)) {
                 accepted = networkStorage.insert(what, amount, mode, interfaceRequestSource);
+                if (mode == Actionable.MODULATE) {
+                    activity.record(what, accepted, true);
+                }
             }
             if (accepted < amount) {
                 accepted += getLocalInventory().insert(what, amount - accepted, mode, source);

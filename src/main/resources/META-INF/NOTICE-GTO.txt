@@ -4,7 +4,8 @@ Based on Applied Energistics 2 v26.1.15-beta by Team AppliedEnergistics.
 GTOCEuM modified pattern provider storage, interface ingress, export buses, machine output,
 item and fluid P2P delivery, storage mounts, Pattern Access Terminal transfers,
 brushable Sky Stone, wireless terminal access, terminal inventory views, pattern batch dispatch,
-provider blocking, multi-destination routing, and machine-hosted crafting CPUs in December 2026.
+provider blocking, multi-destination routing, machine-hosted crafting CPUs, and the
+ME Facility Management Terminal in December 2026.
 Corresponding source, including build files and upstream attribution:
 https://github.com/ajtn123/Applied-Energistics-2/tree/26.1.2-gto
 Original GregTech Odyssey changes:
@@ -25,7 +26,10 @@ The mod code is licensed under LGPL-3.0 and the public API under MIT.
 See META-INF/licenses for the accompanying license texts and NOTICE for
 third-party library attributions.
 
-The original textures and models are unmodified. Copyright (c) 2020
+Facility terminal textures are from GregTech Odyssey's AE2 GTO Edition at 44532b35.
+The terminal models adapt the AE2 Pattern Access Terminal models for these textures.
+https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/tree/44532b35bf5542d9c95d0c9d40fa5080bee24f9d
+Textures and models, including those adaptations, are copyright (c) 2020
 Ridanisaurus Rid and (c) 2013-2020 AlgorithmX2 et al. They are licensed
 under CC BY-NC-SA 3.0: https://creativecommons.org/licenses/by-nc-sa/3.0/
 Text and translations are CC0: https://creativecommons.org/publicdomain/zero/1.0/

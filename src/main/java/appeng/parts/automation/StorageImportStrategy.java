@@ -68,6 +68,9 @@ public class StorageImportStrategy<T, S> implements StackImportStrategy {
             if (amount > 0) {
                 var inserted = inv.getInventory().insert(resource.what(), amount, Actionable.MODULATE,
                         context.getActionSource());
+                if (context.getActionSource().machine().orElse(null) instanceof ImportBusPart bus) {
+                    bus.getFacilityActivity().record(resource.what(), inserted, true);
+                }
 
                 if (inserted < amount) {
                     // Be nice and try to give the overflow back

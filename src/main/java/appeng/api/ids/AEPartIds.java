@@ -253,6 +253,7 @@ public final class AEPartIds {
     public static final Identifier CRAFTING_TERMINAL = id("crafting_terminal");
     public static final Identifier PATTERN_ENCODING_TERMINAL = id("pattern_encoding_terminal");
     public static final Identifier PATTERN_ACCESS_TERMINAL = id("pattern_access_terminal");
+    public static final Identifier FACILITY_TERMINAL = id("facility_terminal");
     public static final Identifier STORAGE_MONITOR = id("storage_monitor");
 
     ///

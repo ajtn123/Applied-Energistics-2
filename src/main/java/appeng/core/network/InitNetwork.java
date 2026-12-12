@@ -15,6 +15,7 @@ import appeng.core.network.clientbound.CraftConfirmPlanPacket;
 import appeng.core.network.clientbound.CraftingJobStatusPacket;
 import appeng.core.network.clientbound.CraftingStatusPacket;
 import appeng.core.network.clientbound.ExportedGridContent;
+import appeng.core.network.clientbound.FacilityUpdatePacket;
 import appeng.core.network.clientbound.GuiDataSyncPacket;
 import appeng.core.network.clientbound.ItemTransitionEffectPacket;
 import appeng.core.network.clientbound.MEInventoryUpdatePacket;
@@ -59,6 +60,7 @@ public class InitNetwork {
         registrar.playToClient(MEInventoryUpdatePacket.TYPE, MEInventoryUpdatePacket.STREAM_CODEC);
         registrar.playToClient(MockExplosionPacket.TYPE, MockExplosionPacket.STREAM_CODEC);
         registrar.playToClient(NetworkStatusPacket.TYPE, NetworkStatusPacket.STREAM_CODEC);
+        registrar.playToClient(FacilityUpdatePacket.TYPE, FacilityUpdatePacket.STREAM_CODEC);
         registrar.playToClient(PatternAccessTerminalPacket.TYPE, PatternAccessTerminalPacket.STREAM_CODEC);
         registrar.playToClient(SetLinkStatusPacket.TYPE, SetLinkStatusPacket.STREAM_CODEC);
         registrar.playToClient(ExportedGridContent.TYPE, ExportedGridContent.STREAM_CODEC);

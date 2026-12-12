@@ -55,6 +55,7 @@ import appeng.core.network.clientbound.CraftConfirmPlanPacket;
 import appeng.core.network.clientbound.CraftingJobStatusPacket;
 import appeng.core.network.clientbound.CraftingStatusPacket;
 import appeng.core.network.clientbound.ExportedGridContent;
+import appeng.core.network.clientbound.FacilityUpdatePacket;
 import appeng.core.network.clientbound.GuiDataSyncPacket;
 import appeng.core.network.clientbound.ItemTransitionEffectPacket;
 import appeng.core.network.clientbound.MEInventoryUpdatePacket;
@@ -69,6 +70,7 @@ import appeng.core.particles.ParticleTypes;
 import appeng.hooks.CompassManager;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.guisync.LinkStatusAwareMenu;
+import appeng.menu.implementations.FacilityMenu;
 import appeng.menu.me.common.MEStorageMenu;
 import appeng.menu.me.crafting.CraftConfirmMenu;
 
@@ -333,6 +335,11 @@ public class AEClientboundPacketHandler {
         register(event, CraftingStatusPacket.TYPE, this::handleCraftingStatusPacket);
         register(event, CraftConfirmPlanPacket.TYPE, this::handleCraftConfirmPlanPacket);
         register(event, NetworkStatusPacket.TYPE, this::handleNetworkStatusPacket);
+        register(event, FacilityUpdatePacket.TYPE, (packet, minecraft, player) -> {
+            if (player.containerMenu instanceof FacilityMenu menu) {
+                menu.receive(packet);
+            }
+        });
         register(event, MolecularAssemblerAnimationPacket.TYPE, this::handleMolecularAssemblerAnimationPacket);
         register(event, MEInventoryUpdatePacket.TYPE, this::handleMEInventoryUpdatePacket);
         register(event, CompassResponsePacket.TYPE, this::handleCompassResponsePacket);

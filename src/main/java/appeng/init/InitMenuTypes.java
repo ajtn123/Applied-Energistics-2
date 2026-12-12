@@ -29,6 +29,7 @@ import appeng.menu.implementations.CellWorkbenchMenu;
 import appeng.menu.implementations.CondenserMenu;
 import appeng.menu.implementations.DriveMenu;
 import appeng.menu.implementations.EnergyLevelEmitterMenu;
+import appeng.menu.implementations.FacilityMenu;
 import appeng.menu.implementations.FormationPlaneMenu;
 import appeng.menu.implementations.IOBusMenu;
 import appeng.menu.implementations.IOPortMenu;
@@ -95,6 +96,7 @@ public final class InitMenuTypes {
                 NetworkStatusMenu.CONTROLLER_TYPE,
                 NetworkToolMenu.TYPE,
                 PatternAccessTermMenu.TYPE,
+                FacilityMenu.TYPE,
                 PatternProviderMenu.TYPE,
                 PatternEncodingTermMenu.TYPE,
                 PriorityMenu.TYPE,

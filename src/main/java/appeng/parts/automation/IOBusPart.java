@@ -47,10 +47,12 @@ import appeng.api.util.IConfigManager;
 import appeng.api.util.IConfigManagerBuilder;
 import appeng.core.definitions.AEItems;
 import appeng.core.settings.TickRates;
+import appeng.helpers.FacilityActivity;
 import appeng.helpers.IConfigInvHost;
 import appeng.me.helpers.MachineSource;
 import appeng.menu.ISubMenu;
 import appeng.menu.MenuOpener;
+import appeng.menu.locator.MenuHostLocator;
 import appeng.menu.locator.MenuLocators;
 import appeng.util.ConfigInventory;
 import appeng.util.Platform;
@@ -62,6 +64,8 @@ public abstract class IOBusPart extends UpgradeablePart implements IGridTickable
     @Nullable
     private IPartitionList filter;
     private final TickRates tickRates;
+    private final FacilityActivity activity = new FacilityActivity();
+
     protected final IActionSource source;
     private boolean lastRedstone = false;
     /**
@@ -109,6 +113,14 @@ public abstract class IOBusPart extends UpgradeablePart implements IGridTickable
      * All export and import bus parts have a configuration ui.
      */
     protected abstract MenuType<?> getMenuType();
+
+    public final FacilityActivity getFacilityActivity() {
+        return activity;
+    }
+
+    public final void openFacilityMenu(Player player, MenuHostLocator locator) {
+        MenuOpener.open(getMenuType(), player, locator);
+    }
 
     @Override
     public void upgradesChanged() {
@@ -198,6 +210,9 @@ public abstract class IOBusPart extends UpgradeablePart implements IGridTickable
         this.pendingPulse = false;
 
         var hasDoneWork = this.doBusWork(node.getGrid());
+        if (hasDoneWork) {
+            activity.working(ticksSinceLastCall <= tickRates.getMin());
+        }
 
         // We may be back to sleep (i.e. in pulse mode)
         if (isSleeping()) {

@@ -79,6 +79,7 @@ import appeng.helpers.externalstorage.GenericStackInv;
 import appeng.me.helpers.PlayerSource;
 import appeng.menu.guisync.ClientActionKey;
 import appeng.menu.guisync.DataSynchronization;
+import appeng.menu.locator.FacilityLocator;
 import appeng.menu.locator.MenuHostLocator;
 import appeng.menu.slot.AppEngSlot;
 import appeng.menu.slot.CraftingMatrixSlot;
@@ -866,7 +867,7 @@ public abstract class AEBaseMenu extends AbstractContainerMenu {
     }
 
     public boolean isValidMenu() {
-        return this.menuValid;
+        return this.menuValid && (!(locator instanceof FacilityLocator remote) || remote.connected());
     }
 
     public void setValidMenu(boolean isContainerValid) {
