@@ -33,8 +33,10 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 import appeng.api.config.Actionable;
 import appeng.api.config.PowerMultiplier;
+import appeng.api.crafting.IPatternDetails;
 import appeng.api.features.IPlayerRegistry;
 import appeng.api.networking.IGrid;
+import appeng.api.networking.crafting.CraftingBatch;
 import appeng.api.networking.crafting.ICraftingLink;
 import appeng.api.networking.crafting.ICraftingPlan;
 import appeng.api.networking.crafting.ICraftingRequester;
@@ -181,87 +183,121 @@ public class CraftingCpuLogic {
     public int executeCrafting(int maxPatterns, CraftingService craftingService, IEnergyService energyService,
             Level level) {
         var job = this.job;
-        if (job == null)
+        if (job == null || maxPatterns <= 0) {
             return 0;
+        }
 
         var pushedPatterns = 0;
 
         var it = job.tasks.entrySet().iterator();
-        taskLoop: while (it.hasNext()) {
-            var task = it.next();
-            if (task.getValue().value <= 0) {
+        while (it.hasNext() && pushedPatterns < maxPatterns) {
+            var entry = it.next();
+            var task = entry.getValue();
+            if (task.value <= 0) {
                 it.remove();
                 continue;
             }
 
-            var details = task.getKey();
-            var expectedOutputs = new KeyCounter();
-            var expectedContainerItems = new KeyCounter();
-            // Contains the inputs for the pattern.
-            @Nullable
-            var craftingContainer = CraftingCpuHelper.extractPatternInputs(
-                    details, inventory, level, expectedOutputs, expectedContainerItems);
-
-            // Try to push to each provider.
-            for (var provider : craftingService.getProviders(details)) {
-                if (craftingContainer == null)
-                    break;
-                if (provider.isBusy())
-                    continue;
-
-                var patternPower = CraftingCpuHelper.calculatePatternPower(craftingContainer);
-
-                if (energyService.extractAEPower(patternPower, Actionable.SIMULATE,
-                        PowerMultiplier.CONFIG) < patternPower - 0.01)
-                    break;
-
-                if (provider.pushPattern(details, craftingContainer)) {
-                    energyService.extractAEPower(patternPower, Actionable.MODULATE, PowerMultiplier.CONFIG);
-                    pushedPatterns++;
-
-                    for (var expectedOutput : expectedOutputs) {
-                        job.waitingFor.insert(expectedOutput.getKey(), expectedOutput.getLongValue(),
-                                Actionable.MODULATE);
+            var details = entry.getKey();
+            try (var batch = new DispatchBatch(job, task, details, level, energyService,
+                    maxPatterns - pushedPatterns)) {
+                for (var provider : craftingService.getProviders(details)) {
+                    if (!batch.canDispatch()) {
+                        break;
                     }
-                    for (var expectedContainerItem : expectedContainerItems) {
-                        job.waitingFor.insert(expectedContainerItem.getKey(), expectedContainerItem.getLongValue(),
-                                Actionable.MODULATE);
-                        job.timeTracker.addMaxItems(expectedContainerItem.getLongValue(),
-                                expectedContainerItem.getKey().getType());
+                    if (!provider.isBusy()) {
+                        provider.pushPatternBatch(details, batch);
                     }
-
-                    cluster.markDirty();
-
-                    task.getValue().value--;
-                    if (task.getValue().value <= 0) {
-                        it.remove();
-
-                        if (pushedPatterns == maxPatterns) {
-                            break taskLoop;
-                        }
-
-                        continue taskLoop;
-                    }
-
-                    if (pushedPatterns == maxPatterns) {
-                        break taskLoop;
-                    }
-
-                    // Prepare next inputs.
-                    expectedOutputs.reset();
-                    expectedContainerItems.reset();
-                    craftingContainer = CraftingCpuHelper.extractPatternInputs(details, inventory,
-                            level, expectedOutputs, expectedContainerItems);
                 }
+                pushedPatterns += batch.accepted;
             }
-
-            // Failed to push this pattern, reinject the inputs.
-            if (craftingContainer != null) {
-                CraftingCpuHelper.reinjectPatternInputs(inventory, craftingContainer);
+            if (task.value <= 0) {
+                it.remove();
             }
         }
 
         return pushedPatterns;
+    }
+
+    private final class DispatchBatch implements CraftingBatch, AutoCloseable {
+        private final ExecutingCraftingJob job;
+        private final ExecutingCraftingJob.TaskProgress task;
+        private final IPatternDetails pattern;
+        private final Level level;
+        private final IEnergyService energy;
+        private final int limit;
+        private final KeyCounter expectedOutputs = new KeyCounter();
+        private final KeyCounter expectedContainerItems = new KeyCounter();
+        @Nullable
+        private KeyCounter[] reserved;
+        private double power;
+        private int accepted;
+        private boolean closed;
+
+        private DispatchBatch(ExecutingCraftingJob job, ExecutingCraftingJob.TaskProgress task, IPatternDetails pattern,
+                Level level, IEnergyService energy, int limit) {
+            this.job = job;
+            this.task = task;
+            this.pattern = pattern;
+            this.level = level;
+            this.energy = energy;
+            this.limit = limit;
+        }
+
+        private boolean canDispatch() {
+            return !closed && accepted < limit && task.value > 0 && CraftingCpuLogic.this.job == job;
+        }
+
+        @Override
+        @Nullable
+        public KeyCounter[] inputs() {
+            if (!canDispatch()) {
+                return null;
+            }
+            if (reserved == null) {
+                expectedOutputs.reset();
+                expectedContainerItems.reset();
+                reserved = CraftingCpuHelper.extractPatternInputs(pattern, inventory, level, expectedOutputs,
+                        expectedContainerItems);
+                if (reserved == null) {
+                    close();
+                    return null;
+                }
+                power = CraftingCpuHelper.calculatePatternPower(reserved);
+                if (energy.extractAEPower(power, Actionable.SIMULATE, PowerMultiplier.CONFIG) < power - 0.01) {
+                    close();
+                    return null;
+                }
+            }
+            return reserved;
+        }
+
+        @Override
+        public void accept() {
+            Preconditions.checkState(reserved != null, "No craft is reserved for dispatch");
+            reserved = null;
+            energy.extractAEPower(power, Actionable.MODULATE, PowerMultiplier.CONFIG);
+            for (var entry : expectedOutputs) {
+                job.waitingFor.insert(entry.getKey(), entry.getLongValue(), Actionable.MODULATE);
+            }
+            for (var entry : expectedContainerItems) {
+                job.waitingFor.insert(entry.getKey(), entry.getLongValue(), Actionable.MODULATE);
+                job.timeTracker.addMaxItems(entry.getLongValue(), entry.getKey().getType());
+            }
+            task.value--;
+            accepted++;
+            cluster.markDirty();
+        }
+
+        @Override
+        public void close() {
+            closed = true;
+            var unused = reserved;
+            reserved = null;
+            if (unused != null) {
+                CraftingCpuHelper.reinjectPatternInputs(inventory, unused);
+            }
+        }
     }
 
     /**

@@ -37,7 +37,7 @@ import appeng.api.stacks.KeyCounter;
  */
 public interface ICraftingProvider extends IGridNodeService {
     /**
-     * Return the patterns offered by this provider. {@link #pushPattern} will be called if they need to be crafted.
+     * Return the patterns offered by this provider for {@link #pushPattern} or {@link #pushPatternBatch}.
      */
     List<IPatternDetails> getAvailablePatterns();
 
@@ -58,6 +58,26 @@ public interface ICraftingProvider extends IGridNodeService {
      * @return if the pattern was successfully pushed.
      */
     boolean pushPattern(IPatternDetails patternDetails, KeyCounter[] inputHolder);
+
+    /**
+     * Offers several crafts of the same pattern. Report success if any craft was accepted and call
+     * {@link CraftingBatch#accept()} after every acceptance. The batch is valid only during this method call. The
+     * default gives providers that implement the single-craft method one attempt per dispatch.
+     */
+    default PatternPushResult pushPatternBatch(IPatternDetails patternDetails, CraftingBatch batch) {
+        if (isBusy()) {
+            return PatternPushResult.PATTERN_PROVIDER_LOCKED;
+        }
+        var inputs = batch.inputs();
+        if (inputs == null) {
+            return PatternPushResult.NO_CRAFT_AVAILABLE;
+        }
+        if (pushPattern(patternDetails, inputs)) {
+            batch.accept();
+            return PatternPushResult.SUCCESS;
+        }
+        return PatternPushResult.REJECTED;
+    }
 
     /**
      * @return if this is true, the crafting engine will refuse to send patterns to this provider.

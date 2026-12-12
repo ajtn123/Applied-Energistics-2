@@ -57,7 +57,9 @@ import appeng.api.networking.GridFlags;
 import appeng.api.networking.IGrid;
 import appeng.api.networking.IGridNode;
 import appeng.api.networking.IManagedGridNode;
+import appeng.api.networking.crafting.CraftingBatch;
 import appeng.api.networking.crafting.ICraftingProvider;
+import appeng.api.networking.crafting.PatternPushResult;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.networking.ticking.IGridTickable;
 import appeng.api.networking.ticking.TickRateModulation;
@@ -303,16 +305,49 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
 
     @Override
     public boolean pushPattern(IPatternDetails patternDetails, KeyCounter[] inputHolder) {
-        if (!sendList.isEmpty() || !this.mainNode.isActive() || !this.patterns.contains(patternDetails)) {
-            return false;
-        }
+        return dispatchBlocker(patternDetails) == null && pushToTargets(patternDetails, inputHolder);
+    }
 
+    @Override
+    public PatternPushResult pushPatternBatch(IPatternDetails patternDetails, CraftingBatch batch) {
+        if (getClass() != PatternProviderLogic.class) {
+            // Preserve overridden single-craft behavior until a specialized provider opts into batching.
+            return ICraftingProvider.super.pushPatternBatch(patternDetails, batch);
+        }
+        boolean pushed = false;
+        var blocker = dispatchBlocker(patternDetails);
+        while (blocker == null) {
+            var inputs = batch.inputs();
+            if (inputs == null) {
+                blocker = PatternPushResult.NO_CRAFT_AVAILABLE;
+            } else if (!pushToTargets(patternDetails, inputs)) {
+                blocker = PatternPushResult.NOWHERE_TO_PUSH;
+            } else {
+                batch.accept();
+                pushed = true;
+                blocker = dispatchBlocker(patternDetails);
+            }
+        }
+        return pushed ? PatternPushResult.SUCCESS : blocker;
+    }
+
+    @Nullable
+    private PatternPushResult dispatchBlocker(IPatternDetails patternDetails) {
+        if (!mainNode.isActive()) {
+            return PatternPushResult.GRID_NODE_MISSING;
+        }
+        if (!patterns.contains(patternDetails)) {
+            return PatternPushResult.PATTERN_DOES_NOT_EXIST;
+        }
+        if (!sendList.isEmpty() || getCraftingLockedReason() != LockCraftingMode.NONE) {
+            return PatternPushResult.PATTERN_PROVIDER_LOCKED;
+        }
+        return null;
+    }
+
+    private boolean pushToTargets(IPatternDetails patternDetails, KeyCounter[] inputHolder) {
         var be = host.getBlockEntity();
         var level = be.getLevel();
-
-        if (getCraftingLockedReason() != LockCraftingMode.NONE) {
-            return false;
-        }
 
         record PushTarget(Direction direction, PatternProviderTarget target) {
         }
