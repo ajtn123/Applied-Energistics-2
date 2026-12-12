@@ -131,6 +131,10 @@ public final class InitCapabilityProviders {
                 (blockEntity, context) -> {
                     return blockEntity.getInterfaceLogic().getInventory();
                 });
+        event.registerBlockEntity(
+                AECapabilities.ME_STORAGE_INSERT,
+                AEBlockEntities.INTERFACE.get(),
+                (be, context) -> be.getInterfaceLogic().getInsertInventory());
     }
 
     private static void initPatternProvider(RegisterCapabilitiesEvent event) {
@@ -238,6 +242,8 @@ public final class InitCapabilityProviders {
                 InterfacePart.class);
         event.register(AECapabilities.ME_STORAGE,
                 (part, context) -> part.getInterfaceLogic().getInventory(), InterfacePart.class);
+        event.register(AECapabilities.ME_STORAGE_INSERT,
+                (part, context) -> part.getInterfaceLogic().getInsertInventory(), InterfacePart.class);
 
         event.register(Capabilities.Item.BLOCK, (part, context) -> part.getExposedApi(),
                 ItemP2PTunnelPart.class);

@@ -1,11 +1,12 @@
 Applied Energistics 2 (GTOCEuM)
 
 Based on Applied Energistics 2 v26.1.15-beta by Team AppliedEnergistics.
-GTOCEuM modified the pattern provider storage capability in December 2026.
+GTOCEuM modified pattern provider storage, interface ingress, and export buses in December 2026.
 Corresponding source, including build files and upstream attribution:
 https://github.com/ajtn123/Applied-Energistics-2/tree/26.1.2-gto
-Original GregTech Odyssey fix:
+Original GregTech Odyssey changes:
 https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/4819b8a1fefb2969127022fc7d0de2f2c1068287
+https://github.com/GregTech-Odyssey/Applied-Energistics-2-gto/commit/f8b86dc1f9322500b138c1ee2698ab42be70c9ca
 
 The mod code is licensed under LGPL-3.0 and the public API under MIT.
 See META-INF/licenses for the accompanying license texts and NOTICE for

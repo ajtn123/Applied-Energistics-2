@@ -13,7 +13,10 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
+import appeng.api.AECapabilities;
 import appeng.api.config.Actionable;
+import appeng.api.networking.security.IActionSource;
+import appeng.api.stacks.AEFluidKey;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.GenericStack;
 import appeng.api.stacks.KeyCounter;
@@ -21,7 +24,10 @@ import appeng.blockentity.misc.InterfaceBlockEntity;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
+import appeng.helpers.externalstorage.GenericStackInv;
 import appeng.me.helpers.BaseActionSource;
+import appeng.parts.automation.ExportBusPart;
+import appeng.parts.automation.StorageExportStrategy;
 import appeng.parts.misc.InterfacePart;
 import appeng.server.testworld.PlotBuilder;
 
@@ -167,6 +173,140 @@ public class InterfaceTestPlots {
                         var storage = interfacePart.getInterfaceLogic().getStorage();
                         helper.assertEquals(BlockPos.ZERO, AEItemKey.of(Items.DIRT), storage.getKey(0));
                     })
+                    .thenSucceed();
+        });
+    }
+
+    @TestPlot("interface_block_export_ingress")
+    public static void interfaceBlockExportIngress(PlotBuilder plot) {
+        var pos = BlockPos.ZERO;
+        plot.block(pos, AEBlocks.INTERFACE);
+        testExportIngress(plot, false);
+    }
+
+    @TestPlot("interface_part_export_ingress")
+    public static void interfacePartExportIngress(PlotBuilder plot) {
+        plot.cable(BlockPos.ZERO).part(Direction.UP, AEParts.INTERFACE);
+        testExportIngress(plot, true);
+    }
+
+    private static void testExportIngress(PlotBuilder plot, boolean part) {
+        var pos = BlockPos.ZERO;
+        plot.creativeEnergyCell(pos.below());
+        plot.test(helper -> helper.startSequence()
+                .thenWaitUntil(() -> helper.check(helper.getGridNode(pos).isActive(), "Interface must be online"))
+                .thenExecute(() -> {
+                    var logic = part
+                            ? helper.getPart(pos, Direction.UP, InterfacePart.class).getInterfaceLogic()
+                            : helper.getBlockEntity(pos, InterfaceBlockEntity.class).getInterfaceLogic();
+                    var iron = AEItemKey.of(Items.IRON_INGOT);
+                    var gold = AEItemKey.of(Items.GOLD_INGOT);
+                    var cell = new GenericStackInv(null, 1);
+                    cell.setCapacity(iron.getType(), 5);
+                    var grid = helper.getGrid(pos);
+                    grid.getStorageService().addGlobalStorageProvider(mounts -> mounts.mount(cell));
+                    var export = StorageExportStrategy.createItem(helper.getLevel(), helper.absolutePos(pos),
+                            Direction.UP);
+
+                    helper.assertEquals(pos, 8L, export.push(iron, 8, Actionable.SIMULATE));
+                    helper.check(cell.isEmpty() && logic.getStorage().isEmpty(), "Simulation changed storage");
+                    helper.assertEquals(pos, 8L, export.push(iron, 8, Actionable.MODULATE));
+                    helper.assertEquals(pos, 5L, cell.getAvailableStacks().get(iron));
+                    helper.assertEquals(pos, 3L, logic.getStorage().getAvailableStacks().get(iron));
+
+                    var sink = helper.getCapability(pos, AECapabilities.ME_STORAGE_INSERT, Direction.UP);
+                    helper.assertEquals(pos, 0L, sink.extract(iron, 8, Actionable.MODULATE, IActionSource.empty()));
+                    cell.clear();
+                    var sameGrid = IActionSource.ofMachine(() -> helper.getGridNode(pos));
+                    helper.assertEquals(pos, 1L, sink.insert(gold, 1, Actionable.MODULATE, sameGrid));
+                    helper.assertEquals(pos, 0L, cell.getAvailableStacks().get(gold));
+
+                    logic.getConfig().setStack(1, new GenericStack(gold, 2));
+                    helper.assertEquals(pos, 1L, export.push(gold, 1, Actionable.MODULATE));
+                    helper.assertEquals(pos, 2L, logic.getStorage().getAvailableStacks().get(gold));
+                    helper.assertEquals(pos, 0L, cell.getAvailableStacks().get(gold));
+                })
+                .thenSucceed());
+    }
+
+    @TestPlot("interface_offline_export_ingress")
+    public static void interfaceOfflineExportIngress(PlotBuilder plot) {
+        var pos = BlockPos.ZERO;
+        plot.block(pos, AEBlocks.INTERFACE);
+        plot.test(helper -> helper.startSequence()
+                .thenExecute(() -> {
+                    helper.check(!helper.getGridNode(pos).isActive(), "Interface must be offline");
+                    var logic = helper.getBlockEntity(pos, InterfaceBlockEntity.class).getInterfaceLogic();
+                    var export = StorageExportStrategy.createFluid(helper.getLevel(), helper.absolutePos(pos),
+                            Direction.UP);
+                    var water = AEFluidKey.of(Fluids.WATER);
+                    helper.assertEquals(pos, 1_000L, export.push(water, 1_000, Actionable.MODULATE));
+                    helper.assertEquals(pos, 1_000L, logic.getStorage().getAvailableStacks().get(water));
+                })
+                .thenSucceed());
+    }
+
+    @TestPlot(value = "interface_export_bus_network_delivery", maxTicks = 300)
+    public static void interfaceExportBusNetworkDelivery(PlotBuilder plot) {
+        var pos = BlockPos.ZERO;
+        var busPos = pos.above();
+        var iron = AEItemKey.of(Items.IRON_INGOT);
+        plot.cable(busPos).part(Direction.DOWN, AEParts.EXPORT_BUS);
+        plot.drive(busPos.north()).addItemCell64k().add(iron, 8);
+        plot.creativeEnergyCell(busPos.east());
+        plot.block(pos, AEBlocks.INTERFACE);
+        plot.storageDrive(pos.south(), Direction.SOUTH);
+        plot.creativeEnergyCell(pos.below());
+
+        plot.test(helper -> helper.startSequence()
+                .thenWaitUntil(() -> {
+                    helper.check(helper.getGridNode(pos).isActive(), "Interface must be online");
+                    var sender = helper.getGrid(busPos).getStorageService().getInventory();
+                    helper.assertEquals(busPos, 8L, sender.getAvailableStacks().get(iron));
+                })
+                .thenExecute(() -> {
+                    helper.check(helper.getGrid(pos) != helper.getGrid(busPos), "Expected two separate grids");
+                    helper.check(helper.getGrid(pos) == helper.getGrid(pos.south()), "Drive must be on receiver grid");
+                    var iface = helper.getBlockEntity(pos, InterfaceBlockEntity.class);
+                    iface.getStorage().setCapacity(iron.getType(), 0);
+                    var exportBus = helper.getPart(busPos, Direction.DOWN, ExportBusPart.class);
+                    exportBus.getConfig().setStack(0, new GenericStack(iron, 1));
+                })
+                .thenWaitUntil(() -> {
+                    var receiver = helper.getGrid(pos).getStorageService().getInventory();
+                    helper.assertEquals(pos, 8L, receiver.getAvailableStacks().get(iron));
+                    var sender = helper.getGrid(busPos).getStorageService().getInventory();
+                    helper.assertEquals(busPos, 0L, sender.getAvailableStacks().get(iron));
+                })
+                .thenSucceed());
+    }
+
+    @TestPlot("interface_large_fluid_quantities")
+    public static void interfaceLargeFluidQuantities(PlotBuilder plot) {
+        var pos = BlockPos.ZERO;
+        var water = AEFluidKey.of(Fluids.WATER);
+        var amount = 1L + Integer.MAX_VALUE;
+        plot.block(pos, AEBlocks.INTERFACE);
+        plot.creativeEnergyCell(pos.below());
+        plot.test(helper -> {
+            var iface = helper.getBlockEntity(pos, InterfaceBlockEntity.class);
+            var cell = new GenericStackInv(null, 1);
+            helper.startSequence()
+                    .thenWaitUntil(() -> helper.check(helper.getGridNode(pos).isActive(), "Interface must be online"))
+                    .thenExecute(() -> {
+                        var grid = helper.getGrid(pos);
+                        grid.getStorageService().addGlobalStorageProvider(mounts -> mounts.mount(cell));
+                        iface.getStorage().setCapacity(water.getType(), amount);
+                        iface.getInterfaceLogic().getConfig().setCapacity(water.getType(), amount);
+                        iface.getStorage().setStack(0, new GenericStack(water, amount));
+                    })
+                    .thenWaitUntil(() -> helper.assertEquals(pos, amount, cell.getAmount(0)))
+                    .thenExecute(() -> {
+                        helper.assertEquals(pos, 0L, iface.getStorage().getAmount(0));
+                        iface.getInterfaceLogic().getConfig().setStack(0, new GenericStack(water, amount));
+                    })
+                    .thenWaitUntil(() -> helper.assertEquals(pos, amount, iface.getStorage().getAmount(0)))
+                    .thenExecute(() -> helper.assertEquals(pos, 0L, cell.getAmount(0)))
                     .thenSucceed();
         });
     }

@@ -71,6 +71,8 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
     @Nullable
     private InterfaceInventory localInvHandler;
     @Nullable
+    private InterfaceInsertInventory insertInvHandler;
+    @Nullable
     private MEStorage networkStorage;
 
     protected final InterfaceLogicHost host;
@@ -259,6 +261,13 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
         return networkStorage;
     }
 
+    public MEStorage getInsertInventory() {
+        if (insertInvHandler == null) {
+            insertInvHandler = new InterfaceInsertInventory();
+        }
+        return insertInvHandler;
+    }
+
     /**
      * Returns an ME compatible monitor for the interfaces local storage.
      */
@@ -299,15 +308,14 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
         for (int x = 0; x < plannedWork.length; x++) {
             var work = plannedWork[x];
             if (work != null) {
-                var amount = (int) work.amount();
-                didSomething = this.usePlan(x, work.what(), amount) || didSomething;
+                didSomething = this.usePlan(x, work.what(), work.amount()) || didSomething;
             }
         }
 
         return didSomething;
     }
 
-    private boolean usePlan(int x, AEKey what, int amount) {
+    private boolean usePlan(int x, AEKey what, long amount) {
         boolean changed = tryUsePlan(x, what, amount);
 
         if (changed) {
@@ -408,7 +416,7 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
     /**
      * Execute on plan made in {@link #updatePlan(int)}
      */
-    private boolean tryUsePlan(int slot, AEKey what, int amount) {
+    private boolean tryUsePlan(int slot, AEKey what, long amount) {
         var grid = mainNode.getGrid();
         if (grid == null) {
             return false;
@@ -428,7 +436,7 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
                 return true; // Replan
             }
 
-            var inserted = (int) StorageHelper.poweredInsert(energySrc, networkInv, what, amount,
+            var inserted = StorageHelper.poweredInsert(energySrc, networkInv, what, amount,
                     this.interfaceRequestSource);
 
             // Remove the items we just injected somewhere else into the network.
@@ -562,6 +570,30 @@ public class InterfaceLogic implements ICraftingRequester, IUpgradeableObject, I
 
     public DimensionalBlockPos getLocation() {
         return new DimensionalBlockPos(this.host.getBlockEntity());
+    }
+
+    private class InterfaceInsertInventory implements MEStorage {
+        @Override
+        public long insert(AEKey what, long amount, Actionable mode, IActionSource source) {
+            if (amount <= 0) {
+                return 0;
+            }
+
+            long accepted = 0;
+            // Keep local-buffer behavior if a producer is exporting from this very network.
+            if (!hasConfig && mainNode.isActive() && networkStorage != null && !isSameGrid(source)) {
+                accepted = networkStorage.insert(what, amount, mode, interfaceRequestSource);
+            }
+            if (accepted < amount) {
+                accepted += getLocalInventory().insert(what, amount - accepted, mode, source);
+            }
+            return accepted;
+        }
+
+        @Override
+        public Component getDescription() {
+            return host.getMainMenuIcon().getHoverName();
+        }
     }
 
     /**

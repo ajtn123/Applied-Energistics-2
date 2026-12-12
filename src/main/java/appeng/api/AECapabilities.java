@@ -40,6 +40,13 @@ public final class AECapabilities {
     public static BlockCapability<MEStorage, @Nullable Direction> ME_STORAGE = BlockCapability
             .createSided(AppEng.makeId("me_storage"), MEStorage.class);
 
+    /**
+     * Optional sink for producers pushing items or other resources. Supports insertion and insertion simulation.
+     * Storage buses and other consumers that need inventory access should use {@link #ME_STORAGE}.
+     */
+    public static final BlockCapability<MEStorage, @Nullable Direction> ME_STORAGE_INSERT = BlockCapability
+            .createSided(AppEng.makeId("me_storage_insert"), MEStorage.class);
+
     public static BlockCapability<ICraftingMachine, @Nullable Direction> CRAFTING_MACHINE = BlockCapability
             .createSided(AppEng.makeId("crafting_machine"), ICraftingMachine.class);
 
