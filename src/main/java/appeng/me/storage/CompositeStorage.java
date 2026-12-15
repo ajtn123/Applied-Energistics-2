@@ -34,6 +34,11 @@ public class CompositeStorage implements MEStorage, ITickingMonitor {
     }
 
     @Override
+    public boolean isInfinite() {
+        return storages.values().stream().anyMatch(MEStorage::isInfinite);
+    }
+
+    @Override
     public boolean isPreferredStorageFor(AEKey what, IActionSource source) {
         var storage = storages.get(what.getType());
         return storage != null && storage.isPreferredStorageFor(what, source);

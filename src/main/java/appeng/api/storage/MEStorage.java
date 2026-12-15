@@ -50,6 +50,11 @@ import appeng.api.stacks.KeyCounter;
  * want to control their {@code MEStorage}.
  */
 public interface MEStorage {
+    /** True for inexhaustible sources or destinations, including inventories backed by creative cells. */
+    default boolean isInfinite() {
+        return false;
+    }
+
     /**
      * Returns whether this inventory is the preferred storage location for the given stack when being compared to other
      * inventories of the same overall priority.

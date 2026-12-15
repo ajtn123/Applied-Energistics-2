@@ -18,7 +18,7 @@
 
 package appeng.me.service;
 
-import java.util.HashMap;
+import java.util.List;
 import java.util.Random;
 import java.util.stream.Stream;
 
@@ -60,7 +60,7 @@ public class P2PService implements IGridService, IGridServiceProvider {
     }
 
     private final IGrid myGrid;
-    private final HashMap<Short, P2PTunnelPart<?>> inputs = new HashMap<>();
+    private final Multimap<Short, P2PTunnelPart<?>> inputs = LinkedHashMultimap.create();
     private final Multimap<Short, P2PTunnelPart<?>> outputs = LinkedHashMultimap.create();
     private final Random frequencyGenerator;
 
@@ -88,7 +88,7 @@ public class P2PService implements IGridService, IGridServiceProvider {
             if (tunnel.isOutput()) {
                 this.outputs.remove(tunnel.getFrequency(), tunnel);
             } else {
-                this.inputs.remove(tunnel.getFrequency());
+                this.inputs.remove(tunnel.getFrequency(), tunnel);
             }
 
             this.updateTunnel(tunnel.getFrequency(), !tunnel.isOutput(), false);
@@ -116,7 +116,7 @@ public class P2PService implements IGridService, IGridServiceProvider {
 
     private void updateTunnel(short freq, boolean updateOutputs, boolean configChange) {
         if (updateOutputs) {
-            for (P2PTunnelPart p : this.outputs.get(freq)) {
+            for (var p : List.copyOf(this.outputs.get(freq))) {
                 if (configChange) {
                     p.onTunnelConfigChange();
                 }
@@ -124,8 +124,7 @@ public class P2PService implements IGridService, IGridServiceProvider {
             }
         }
         if (!updateOutputs) {
-            final P2PTunnelPart in = this.inputs.get(freq);
-            if (in != null) {
+            for (var in : List.copyOf(this.inputs.get(freq))) {
                 if (configChange) {
                     in.onTunnelConfigChange();
                 }
@@ -135,15 +134,9 @@ public class P2PService implements IGridService, IGridServiceProvider {
     }
 
     public void updateFreq(P2PTunnelPart t, short newFrequency) {
-        if (this.outputs.containsValue(t)) {
-            this.outputs.remove(t.getFrequency(), t);
-        }
-
-        if (this.inputs.containsValue(t)) {
-            this.inputs.remove(t.getFrequency());
-        }
-
         var oldFrequency = t.getFrequency();
+        this.outputs.remove(oldFrequency, t);
+        this.inputs.remove(oldFrequency, t);
         t.setFrequency(newFrequency);
 
         if (t.isOutput()) {
@@ -167,7 +160,7 @@ public class P2PService implements IGridService, IGridServiceProvider {
         do {
             newFrequency = (short) this.frequencyGenerator.nextInt(1 << 16);
             cycles++;
-        } while (newFrequency == 0 || this.inputs.containsKey(newFrequency));
+        } while (newFrequency == 0 || this.inputs.containsKey(newFrequency) || this.outputs.containsKey(newFrequency));
 
         if (cycles > 25) {
             AELog.debug("Generating a new P2P frequency '%1$d' took %2$d cycles", newFrequency, cycles);
@@ -178,8 +171,7 @@ public class P2PService implements IGridService, IGridServiceProvider {
 
     public <T extends P2PTunnelPart<T>> Stream<T> getOutputs(short freq, Class<T> c) {
         // Check that a matching input exists for the requested type
-        var input = this.inputs.get(freq);
-        if (!c.isInstance(input)) {
+        if (freq == 0 || this.inputs.get(freq).stream().noneMatch(c::isInstance)) {
             return Stream.empty();
         }
 
@@ -190,6 +182,6 @@ public class P2PService implements IGridService, IGridServiceProvider {
     }
 
     public P2PTunnelPart getInput(short freq) {
-        return this.inputs.get(freq);
+        return freq == 0 ? null : this.inputs.get(freq).stream().findFirst().orElse(null);
     }
 }

@@ -14,6 +14,19 @@ import appeng.api.stacks.AEKey;
 import appeng.api.storage.MEStorage;
 
 class NetworkStorageTest {
+    @org.junit.jupiter.api.Test
+    void detectsInfiniteStorageThroughRecursiveMounts() {
+        var network = new NetworkStorage();
+        var infinite = mock(MEStorage.class);
+        when(infinite.isInfinite()).thenReturn(true);
+        network.mount(1, new DelegatingMEInventory(network));
+        assertEquals(false, network.isInfinite());
+        network.mount(0, infinite);
+        assertEquals(true, network.isInfinite());
+        network.unmount(infinite);
+        assertEquals(false, network.isInfinite());
+    }
+
     @ParameterizedTest
     @ValueSource(booleans = { true, false })
     void appliesChangesQueuedByFailedTransfer(boolean insert) {

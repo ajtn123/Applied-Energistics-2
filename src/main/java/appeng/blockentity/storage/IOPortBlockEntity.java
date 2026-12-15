@@ -324,6 +324,7 @@ public class IOPortBlockEntity extends AENetworkedInvBlockEntity
     private long transferContents(IGrid grid, StorageCell cellInv, long itemsToMove) {
 
         var networkInv = grid.getStorageService().getInventory();
+        if (cellInv.isInfinite() || networkInv.isInfinite()) return itemsToMove;
 
         KeyCounter srcList;
         MEStorage src, destination;

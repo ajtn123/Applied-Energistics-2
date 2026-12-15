@@ -199,6 +199,23 @@ public class NetworkStorage implements MEStorage {
     }
 
     @Override
+    public boolean isInfinite() {
+        if (mountsInUse) return false;
+        mountsInUse = true;
+        try {
+            for (var group : priorityInventory.values()) {
+                for (var storage : group) {
+                    if (storage.isInfinite()) return true;
+                }
+            }
+            return false;
+        } finally {
+            mountsInUse = false;
+            flushQueuedOperations();
+        }
+    }
+
+    @Override
     public void getAvailableStacks(KeyCounter out) {
         if (mountsInUse) {
             return; // Prevent recursive use

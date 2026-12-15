@@ -65,6 +65,17 @@ public abstract class ResourceHandlerP2PTunnelPart<P extends ResourceHandlerP2PT
         }
 
         @Override
+        public boolean isInfinite() {
+            for (var output : getOutputs()) {
+                try (var guard = output.getAdjacentCapability()) {
+                    var sink = output.findAdjacentInsertStorage(guard);
+                    if (sink != null && sink.isInfinite()) return true;
+                }
+            }
+            return false;
+        }
+
+        @Override
         public long insert(AEKey what, long amount, Actionable mode, IActionSource source) {
             if (amount <= 0 || isOutput() || !handlerStrategy.isSupported(what)) {
                 return 0;
