@@ -62,15 +62,14 @@ public class SetStockAmountScreen extends AEBaseScreen<SetStockAmountMenu> {
             var whatToStock = menu.getWhatToStock();
             if (whatToStock != null) {
                 this.amount.setType(NumberEntryType.of(whatToStock));
-                this.amount.setLongValue(menu.getInitialAmount());
-
-                this.amount.setMaxValue(menu.getMaxAmount());
+                this.amount.setMaxValue(menu.getMaxAmountLong());
+                this.amount.setLongValue(menu.getInitialAmountLong());
                 this.amountInitialized = true;
             }
         }
     }
 
     private void confirm() {
-        this.amount.getIntValue().ifPresent(menu::confirm);
+        this.amount.getLongValue().ifPresent(menu::confirmLong);
     }
 }

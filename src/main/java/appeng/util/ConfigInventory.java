@@ -37,6 +37,13 @@ import appeng.me.helpers.BaseActionSource;
  */
 public class ConfigInventory extends GenericStackInv {
     private final boolean allowOverstacking;
+    private long itemStackMultiplier;
+
+    /** Scale item stack limits independently of the capacity set for each key type. */
+    public void setItemStackMultiplier(long multiplier) {
+        if (multiplier < 1) throw new IllegalArgumentException("Nonpositive stack multiplier");
+        itemStackMultiplier = multiplier;
+    }
 
     /**
      * An empty config-type inventory.
@@ -223,6 +230,11 @@ public class ConfigInventory extends GenericStackInv {
 
     @Override
     public long getMaxAmount(AEKey key) {
+        if (itemStackMultiplier != 0 && key instanceof AEItemKey item) {
+            long capacity = getCapacity(key.getType());
+            int size = item.getMaxStackSize();
+            return size > 0 && itemStackMultiplier > capacity / size ? capacity : size * itemStackMultiplier;
+        }
         if (allowOverstacking)
             return getCapacity(key.getType());
         return super.getMaxAmount(key);

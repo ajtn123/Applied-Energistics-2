@@ -44,6 +44,15 @@ public interface InterfaceLogicHost extends IConfigurableObject, IUpgradeableObj
 
     InterfaceLogic getInterfaceLogic();
 
+    /** The slot range shown by the interface menu. Existing hosts expose every slot. */
+    default int getInterfaceSlotOffset() {
+        return 0;
+    }
+
+    default int getInterfaceSlotCount() {
+        return getConfig().size();
+    }
+
     @Override
     default IConfigManager getConfigManager() {
         return getInterfaceLogic().getConfigManager();

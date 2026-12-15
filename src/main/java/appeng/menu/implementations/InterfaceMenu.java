@@ -50,12 +50,14 @@ public class InterfaceMenu extends UpgradeableMenu<InterfaceLogicHost> {
         var logic = host.getInterfaceLogic();
 
         var config = logic.getConfig().createMenuWrapper();
-        for (int x = 0; x < config.size(); x++) {
+        int first = host.getInterfaceSlotOffset();
+        int end = first + host.getInterfaceSlotCount();
+        for (int x = first; x < end; x++) {
             this.addSlot(new FakeSlot(config, x), SlotSemantics.CONFIG);
         }
 
         var storage = logic.getStorage().createMenuWrapper();
-        for (int x = 0; x < storage.size(); x++) {
+        for (int x = first; x < end; x++) {
             this.addSlot(new AppEngSlot(storage, x), SlotSemantics.STORAGE);
         }
     }
@@ -74,10 +76,12 @@ public class InterfaceMenu extends UpgradeableMenu<InterfaceLogicHost> {
         if (isClientSide()) {
             sendClientAction(ACTION_OPEN_SET_AMOUNT, configSlot);
         } else {
+            if (getSlots(SlotSemantics.CONFIG).stream().noneMatch(slot -> slot.getSlotIndex() == configSlot))
+                return;
             var stack = getHost().getConfig().getStack(configSlot);
             if (stack != null) {
                 SetStockAmountMenu.open((ServerPlayer) getPlayer(), getLocator(), configSlot,
-                        stack.what(), (int) stack.amount());
+                        stack.what(), stack.amount());
             }
         }
     }
