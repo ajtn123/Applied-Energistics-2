@@ -75,8 +75,9 @@ public class BasicCellInventory implements StorageCell {
         this.cellType = cellType;
         this.maxItemTypes = this.cellType.getTotalTypes(this.i);
 
-        if (this.maxItemTypes > MAX_ITEM_TYPES) {
-            this.maxItemTypes = MAX_ITEM_TYPES;
+        int limit = cellType instanceof appeng.items.tools.powered.PortableCellItem ? 1024 : MAX_ITEM_TYPES;
+        if (this.maxItemTypes > limit) {
+            this.maxItemTypes = limit;
         }
         if (this.maxItemTypes < 1) {
             this.maxItemTypes = 1;

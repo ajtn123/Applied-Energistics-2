@@ -41,7 +41,7 @@ import appeng.me.cells.BasicCellHandler;
  * fluid cells. There is no need to register an {@link ICellHandler} for such an item. AE2 automatically handles the
  * internals and NBT data, which is both nice, and bad for you!
  * <p/>
- * The standard AE implementation also only provides 1-63 Types.
+ * The standard AE implementation also provides 1-63 types, or up to 1024 for portable cells.
  */
 public interface IBasicCellItem extends ICellWorkbenchItem {
     /**
@@ -68,7 +68,7 @@ public interface IBasicCellItem extends ICellWorkbenchItem {
     int getBytesPerType(ItemStack cellItem);
 
     /**
-     * Must be between 1 and 63, indicates how many types can be stored on this type of storage cell.
+     * Must be between 1 and 63 (1024 for portable cells), indicates how many types can be stored on this type of storage cell.
      *
      * @param cellItem item
      * @return number of types

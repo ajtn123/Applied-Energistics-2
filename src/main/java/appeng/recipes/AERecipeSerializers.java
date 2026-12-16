@@ -12,6 +12,7 @@ import appeng.recipes.game.FacadeRecipe;
 import appeng.recipes.game.RemoveItemUpgradeRecipe;
 import appeng.recipes.game.StorageCellDisassemblyRecipe;
 import appeng.recipes.game.StorageCellUpgradeRecipe;
+import appeng.recipes.game.IssueCellConversionRecipe;
 import appeng.recipes.handlers.ChargerRecipe;
 import appeng.recipes.handlers.InscriberRecipe;
 import appeng.recipes.mattercannon.MatterCannonAmmo;
@@ -32,6 +33,7 @@ public final class AERecipeSerializers {
         register("matter_cannon", MatterCannonAmmo.SERIALIZER);
         register("transform", TransformRecipe.SERIALIZER);
         register("charger", ChargerRecipe.SERIALIZER);
+        register("issue_cell_conversion", IssueCellConversionRecipe.SERIALIZER);
         register("storage_cell_upgrade", StorageCellUpgradeRecipe.SERIALIZER);
         register("add_item_upgrade", AddItemUpgradeRecipe.SERIALIZER);
         register("remove_item_upgrade", RemoveItemUpgradeRecipe.SERIALIZER);

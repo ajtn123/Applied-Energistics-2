@@ -206,6 +206,8 @@ public final class InitCapabilityProviders {
         registerPowerStorageItem(event, AEItems.PORTABLE_ITEM_CELL16K);
         registerPowerStorageItem(event, AEItems.PORTABLE_ITEM_CELL64K);
         registerPowerStorageItem(event, AEItems.PORTABLE_ITEM_CELL256K);
+        registerPowerStorageItem(event, AEItems.PORTABLE_ITEM_CELL1M);
+        registerPowerStorageItem(event, AEItems.PORTABLE_ITEM_CELL4M);
         registerPowerStorageItem(event, AEItems.PORTABLE_FLUID_CELL1K);
         registerPowerStorageItem(event, AEItems.PORTABLE_FLUID_CELL4K);
         registerPowerStorageItem(event, AEItems.PORTABLE_FLUID_CELL16K);

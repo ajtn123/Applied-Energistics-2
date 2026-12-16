@@ -523,11 +523,15 @@ public class AppEngClient extends AppEngBase {
         StorageCellModels.registerModel(AEItems.FLUID_CELL_256K, AppEngClient.MODEL_CELL_FLUIDS_256K);
         StorageCellModels.registerModel(AEItems.CREATIVE_CELL, AppEngClient.MODEL_CELL_CREATIVE);
 
+        StorageCellModels.registerModel(AEItems.ISSUE_ITEM_CELL, AppEngClient.MODEL_CELL_ITEMS_1K);
+        StorageCellModels.registerModel(AEItems.ISSUE_FLUID_CELL, AppEngClient.MODEL_CELL_FLUIDS_1K);
         StorageCellModels.registerModel(AEItems.PORTABLE_ITEM_CELL1K, AppEngClient.MODEL_CELL_ITEMS_1K);
         StorageCellModels.registerModel(AEItems.PORTABLE_ITEM_CELL4K, AppEngClient.MODEL_CELL_ITEMS_4K);
         StorageCellModels.registerModel(AEItems.PORTABLE_ITEM_CELL16K, AppEngClient.MODEL_CELL_ITEMS_16K);
         StorageCellModels.registerModel(AEItems.PORTABLE_ITEM_CELL64K, AppEngClient.MODEL_CELL_ITEMS_64K);
         StorageCellModels.registerModel(AEItems.PORTABLE_ITEM_CELL256K, AppEngClient.MODEL_CELL_ITEMS_256K);
+        StorageCellModels.registerModel(AEItems.PORTABLE_ITEM_CELL1M, AppEngClient.MODEL_CELL_ITEMS_256K);
+        StorageCellModels.registerModel(AEItems.PORTABLE_ITEM_CELL4M, AppEngClient.MODEL_CELL_ITEMS_256K);
         StorageCellModels.registerModel(AEItems.PORTABLE_FLUID_CELL1K, AppEngClient.MODEL_CELL_FLUIDS_1K);
         StorageCellModels.registerModel(AEItems.PORTABLE_FLUID_CELL4K, AppEngClient.MODEL_CELL_FLUIDS_4K);
         StorageCellModels.registerModel(AEItems.PORTABLE_FLUID_CELL16K, AppEngClient.MODEL_CELL_FLUIDS_16K);

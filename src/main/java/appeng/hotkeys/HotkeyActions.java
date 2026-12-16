@@ -31,11 +31,15 @@ public class HotkeyActions {
                 (player, locator) -> AEItems.WIRELESS_CRAFTING_TERMINAL.get().openFromInventory(player, locator),
                 WIRELESS_TERMINAL);
 
+        registerPortableCell(AEItems.ISSUE_ITEM_CELL, PORTABLE_ITEM_CELL);
+        registerPortableCell(AEItems.ISSUE_FLUID_CELL, PORTABLE_FLUID_CELL);
         registerPortableCell(AEItems.PORTABLE_ITEM_CELL1K, PORTABLE_ITEM_CELL);
         registerPortableCell(AEItems.PORTABLE_ITEM_CELL4K, PORTABLE_ITEM_CELL);
         registerPortableCell(AEItems.PORTABLE_ITEM_CELL16K, PORTABLE_ITEM_CELL);
         registerPortableCell(AEItems.PORTABLE_ITEM_CELL64K, PORTABLE_ITEM_CELL);
         registerPortableCell(AEItems.PORTABLE_ITEM_CELL256K, PORTABLE_ITEM_CELL);
+        registerPortableCell(AEItems.PORTABLE_ITEM_CELL1M, PORTABLE_ITEM_CELL);
+        registerPortableCell(AEItems.PORTABLE_ITEM_CELL4M, PORTABLE_ITEM_CELL);
 
         registerPortableCell(AEItems.PORTABLE_FLUID_CELL1K, PORTABLE_FLUID_CELL);
         registerPortableCell(AEItems.PORTABLE_FLUID_CELL4K, PORTABLE_FLUID_CELL);

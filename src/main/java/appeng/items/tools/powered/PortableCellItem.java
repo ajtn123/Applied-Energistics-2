@@ -48,10 +48,17 @@ public class PortableCellItem extends AbstractPortableCell implements IBasicCell
     private final StorageTier tier;
     private final AEKeyType keyType;
     private final int totalTypes;
+    private final boolean standardIssue;
 
     public PortableCellItem(AEKeyType keyType, int totalTypes, MenuType<?> menuType, StorageTier tier,
             Properties props, int defaultColor) {
+        this(keyType, totalTypes, menuType, tier, props, defaultColor, false);
+    }
+
+    public PortableCellItem(AEKeyType keyType, int totalTypes, MenuType<?> menuType, StorageTier tier,
+            Properties props, int defaultColor, boolean standardIssue) {
         super(menuType, props, defaultColor);
+        this.standardIssue = standardIssue;
         this.tier = tier;
         this.keyType = keyType;
         this.totalTypes = totalTypes;
@@ -59,6 +66,9 @@ public class PortableCellItem extends AbstractPortableCell implements IBasicCell
 
     @Override
     public double getChargeRate(ItemStack stack) {
+        if (standardIssue) {
+            return 0;
+        }
         return 80d + 80d * Upgrades.getEnergyCardMultiplier(getUpgrades(stack));
     }
 
@@ -71,7 +81,9 @@ public class PortableCellItem extends AbstractPortableCell implements IBasicCell
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
             Consumer<Component> lines,
             TooltipFlag tooltipFlags) {
-        super.appendHoverText(stack, context, tooltipDisplay, lines, tooltipFlags);
+        if (!standardIssue) {
+            super.appendHoverText(stack, context, tooltipDisplay, lines, tooltipFlags);
+        }
         addCellInformationToTooltip(stack, lines);
     }
 
@@ -87,7 +99,8 @@ public class PortableCellItem extends AbstractPortableCell implements IBasicCell
 
     @Override
     public int getBytesPerType(ItemStack cellItem) {
-        return this.tier.bytes() / 128;
+        // Leave room for payload even when all advertised types are in use.
+        return totalTypes <= 63 ? tier.bytes() / 128 : getBytes(cellItem) / (2 * totalTypes);
     }
 
     @Override
@@ -102,7 +115,11 @@ public class PortableCellItem extends AbstractPortableCell implements IBasicCell
 
     @Override
     public IUpgradeInventory getUpgrades(ItemStack is) {
-        return UpgradeInventories.forItem(is, this.keyType == AEKeyType.items() ? 4 : 3, super::onUpgradesChanged);
+        if (standardIssue) {
+            return UpgradeInventories.empty();
+        }
+        return UpgradeInventories.forItem(is, this.keyType == AEKeyType.items() ? tier.index() + 1 : 3,
+                super::onUpgradesChanged);
     }
 
     @Override
@@ -123,6 +140,30 @@ public class PortableCellItem extends AbstractPortableCell implements IBasicCell
     @Override
     public AEKeyType getKeyType() {
         return keyType;
+    }
+
+    public boolean isStandardIssue() {
+        return standardIssue;
+    }
+
+    @Override
+    public boolean isBarVisible(ItemStack stack) {
+        return !standardIssue;
+    }
+
+    @Override
+    public double injectAEPower(ItemStack stack, double amount, appeng.api.config.Actionable mode) {
+        return standardIssue ? amount : super.injectAEPower(stack, amount, mode);
+    }
+
+    @Override
+    public void addToMainCreativeTab(net.minecraft.world.item.CreativeModeTab.ItemDisplayParameters parameters,
+            net.minecraft.world.item.CreativeModeTab.Output output) {
+        if (standardIssue) {
+            output.accept(this);
+        } else {
+            super.addToMainCreativeTab(parameters, output);
+        }
     }
 
     public StorageTier getTier() {

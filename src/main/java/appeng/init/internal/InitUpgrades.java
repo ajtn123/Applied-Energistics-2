@@ -90,7 +90,8 @@ public final class InitUpgrades {
 
         var portableCells = List.of(
                 AEItems.PORTABLE_ITEM_CELL1K, AEItems.PORTABLE_ITEM_CELL4K, AEItems.PORTABLE_ITEM_CELL16K,
-                AEItems.PORTABLE_ITEM_CELL64K, AEItems.PORTABLE_ITEM_CELL256K);
+                AEItems.PORTABLE_ITEM_CELL64K, AEItems.PORTABLE_ITEM_CELL256K,
+                AEItems.PORTABLE_ITEM_CELL1M, AEItems.PORTABLE_ITEM_CELL4M);
         for (var portableCell : portableCells) {
             Upgrades.add(AEItems.FUZZY_CARD, portableCell, 1, portableCellGroup);
             Upgrades.add(AEItems.INVERTER_CARD, portableCell, 1, portableCellGroup);

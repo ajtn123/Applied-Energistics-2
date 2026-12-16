@@ -47,6 +47,7 @@ import appeng.api.storage.cells.IBasicCellItem;
 import appeng.api.util.IConfigManager;
 import appeng.core.localization.GuiText;
 import appeng.items.tools.powered.AbstractPortableCell;
+import appeng.items.tools.powered.PortableCellItem;
 import appeng.me.helpers.PlayerSource;
 import appeng.menu.ISubMenu;
 import appeng.menu.locator.ItemMenuHostLocator;
@@ -117,6 +118,10 @@ public class PortableCellMenuHost<T extends AbstractPortableCell> extends ItemMe
 
     @Override
     public double extractAEPower(double amt, Actionable mode, PowerMultiplier usePowerMultiplier) {
+        // Power the local screen and its transfers only. The stack cannot export energy.
+        if (item instanceof PortableCellItem portable && portable.isStandardIssue()) {
+            return amt;
+        }
         amt = usePowerMultiplier.multiply(amt);
 
         if (mode == Actionable.SIMULATE) {

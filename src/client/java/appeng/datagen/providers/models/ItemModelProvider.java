@@ -105,11 +105,15 @@ public class ItemModelProvider extends ModelSubProvider {
         flatSingleLayer(AEItems.LOGIC_PROCESSOR_PRINT, "item/printed_logic_processor");
         flatSingleLayer(AEItems.MATTER_BALL, "item/matter_ball");
         flatSingleLayer(AEItems.NAME_PRESS, "item/name_press");
+        portableCell(AEItems.ISSUE_ITEM_CELL, "item", "1k");
+        portableCell(AEItems.ISSUE_FLUID_CELL, "fluid", "1k");
         portableCell(AEItems.PORTABLE_ITEM_CELL1K, "item", "1k");
         portableCell(AEItems.PORTABLE_ITEM_CELL4K, "item", "4k");
         portableCell(AEItems.PORTABLE_ITEM_CELL16K, "item", "16k");
         portableCell(AEItems.PORTABLE_ITEM_CELL64K, "item", "64k");
         portableCell(AEItems.PORTABLE_ITEM_CELL256K, "item", "256k");
+        portableCell(AEItems.PORTABLE_ITEM_CELL1M, "item", "256k");
+        portableCell(AEItems.PORTABLE_ITEM_CELL4M, "item", "256k");
         portableCell(AEItems.PORTABLE_FLUID_CELL1K, "fluid", "1k");
         portableCell(AEItems.PORTABLE_FLUID_CELL4K, "fluid", "4k");
         portableCell(AEItems.PORTABLE_FLUID_CELL16K, "fluid", "16k");

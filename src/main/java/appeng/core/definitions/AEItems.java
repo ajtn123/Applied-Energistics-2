@@ -155,7 +155,18 @@ public final class AEItems {
     ///
     private static ItemDefinition<PortableCellItem> makePortableItemCell(Identifier id, StorageTier tier) {
         var name = tier.namePrefix() + " Portable Item Cell";
-        return item(name, id, p -> new PortableCellItem(AEKeyType.items(), 63 - tier.index() * 9, MEStorageMenu.PORTABLE_ITEM_CELL_TYPE, tier, p.stacksTo(1), 0x80caff));
+        int types = switch (tier.index()) {
+            case 1 -> 54;
+            case 2 -> 90;
+            case 3 -> 126;
+            case 4 -> 180;
+            case 5 -> 256;
+            case 6 -> 512;
+            case 7 -> 1024;
+            default -> throw new IllegalArgumentException(tier.namePrefix());
+        };
+        return item(name, id, p -> new PortableCellItem(AEKeyType.items(), types,
+                MEStorageMenu.PORTABLE_ITEM_CELL_TYPE, tier, p.stacksTo(1), 0x80caff));
     }
 
     private static ItemDefinition<PortableCellItem> makePortableFluidCell(Identifier id, StorageTier tier) {
@@ -163,11 +174,18 @@ public final class AEItems {
         return item(name, id, p -> new PortableCellItem(AEKeyType.fluids(), 18, MEStorageMenu.PORTABLE_FLUID_CELL_TYPE, tier, p.stacksTo(1), 0x80caff));
     }
 
+    public static final ItemDefinition<PortableCellItem> ISSUE_ITEM_CELL = item("GreyTech™ Standard Issue Portable Item Cell", AEItemIds.ISSUE_ITEM_CELL,
+            p -> new PortableCellItem(AEKeyType.items(), 54, MEStorageMenu.PORTABLE_ITEM_CELL_TYPE, StorageTier.SIZE_1K, p.stacksTo(1), 0xff9200, true));
+    public static final ItemDefinition<PortableCellItem> ISSUE_FLUID_CELL = item("GreyTech™ Standard Issue Portable Fluid Cell", AEItemIds.ISSUE_FLUID_CELL,
+            p -> new PortableCellItem(AEKeyType.fluids(), 18, MEStorageMenu.PORTABLE_FLUID_CELL_TYPE, StorageTier.SIZE_1K, p.stacksTo(1), 0xff9200, true));
+
     public static final ItemDefinition<PortableCellItem> PORTABLE_ITEM_CELL1K = makePortableItemCell(AEItemIds.PORTABLE_ITEM_CELL1K, StorageTier.SIZE_1K);
     public static final ItemDefinition<PortableCellItem> PORTABLE_ITEM_CELL4K = makePortableItemCell(AEItemIds.PORTABLE_ITEM_CELL4K, StorageTier.SIZE_4K);
     public static final ItemDefinition<PortableCellItem> PORTABLE_ITEM_CELL16K = makePortableItemCell(AEItemIds.PORTABLE_ITEM_CELL16K, StorageTier.SIZE_16K);
     public static final ItemDefinition<PortableCellItem> PORTABLE_ITEM_CELL64K = makePortableItemCell(AEItemIds.PORTABLE_ITEM_CELL64K, StorageTier.SIZE_64K);
     public static final ItemDefinition<PortableCellItem> PORTABLE_ITEM_CELL256K = makePortableItemCell(AEItemIds.PORTABLE_ITEM_CELL256K, StorageTier.SIZE_256K);
+    public static final ItemDefinition<PortableCellItem> PORTABLE_ITEM_CELL1M = makePortableItemCell(AEItemIds.PORTABLE_ITEM_CELL1M, StorageTier.SIZE_1M);
+    public static final ItemDefinition<PortableCellItem> PORTABLE_ITEM_CELL4M = makePortableItemCell(AEItemIds.PORTABLE_ITEM_CELL4M, StorageTier.SIZE_4M);
 
     public static final ItemDefinition<PortableCellItem> PORTABLE_FLUID_CELL1K = makePortableFluidCell(AEItemIds.PORTABLE_FLUID_CELL1K, StorageTier.SIZE_1K);
     public static final ItemDefinition<PortableCellItem> PORTABLE_FLUID_CELL4K = makePortableFluidCell(AEItemIds.PORTABLE_FLUID_CELL4K, StorageTier.SIZE_4K);
