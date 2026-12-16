@@ -23,11 +23,25 @@
 
 package appeng.api.config;
 
+import java.util.function.IntSupplier;
+
 import net.minecraft.network.chat.Component;
 
 public enum PowerUnit {
     AE("gui.ae2.units.appliedenergistics", "AE"), // Native Units - AE Energy
-    FE("gui.ae2.units.fe", "FE"); // Forge Energy
+    FE("gui.ae2.units.fe", "FE"), // Forge Energy
+    EU("gui.ae2.units.eu", "EU");
+
+    private static IntSupplier fePerEu = () -> 1;
+
+    /** GregTech integration supplies its live EU export rate without a dependency on GregTech. */
+    public static void setFePerEu(IntSupplier rate) {
+        fePerEu = rate;
+    }
+
+    private double aePerUnit() {
+        return this == EU ? FE.conversionRatio * fePerEu.getAsInt() : conversionRatio;
+    }
 
     /**
      * unlocalized name for the power unit.
@@ -51,17 +65,13 @@ public enum PowerUnit {
     /**
      * do power conversion using AE's conversion rates.
      *
-     * Example: PowerUnits.EU.convertTo( PowerUnits.AE, 32 );
-     *
-     * will normally returns 64, as it will convert the EU, to AE with AE's power settings.
-     *
      * @param target target power unit
      * @param value  value
      *
      * @return value converted to target units, from this units.
      */
     public double convertTo(PowerUnit target, double value) {
-        return value * this.conversionRatio / target.conversionRatio;
+        return value * aePerUnit() / target.aePerUnit();
     }
 
     public Component textComponent() {
