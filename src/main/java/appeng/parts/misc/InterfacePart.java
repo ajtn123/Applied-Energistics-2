@@ -53,10 +53,22 @@ public class InterfacePart extends AEBasePart implements InterfaceLogicHost {
         }
     };
 
-    private final InterfaceLogic logic = createLogic();
+    private final InterfaceLogic logic;
 
     public InterfacePart(IPartItem<?> partItem) {
         super(partItem);
+        this.logic = createLogic();
+    }
+
+    /** Creates an interface with a larger local stock inventory. */
+    public InterfacePart(IPartItem<?> partItem, int slots, long multiplier) {
+        super(partItem);
+        this.logic = new InterfaceLogic(getMainNode(), this, getPartItem().asItem(), slots);
+        for (var inventory : List.of(logic.getConfig(), logic.getStorage())) {
+            inventory.setItemStackMultiplier(multiplier);
+            appeng.api.behaviors.GenericSlotCapacities.getMap().forEach((type, base) ->
+                    inventory.setCapacity(type, base > Long.MAX_VALUE / multiplier ? Long.MAX_VALUE : base * multiplier));
+        }
     }
 
     protected InterfaceLogic createLogic() {

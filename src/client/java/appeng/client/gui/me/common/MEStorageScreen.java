@@ -199,9 +199,10 @@ public class MEStorageScreen<C extends MEStorageMenu>
         this.addToLeftToolbar(
                 new SettingToggleButton<>(Settings.TERMINAL_STYLE, terminalStyle, this::toggleTerminalStyle));
 
-        this.widgets.add("upgrades", new UpgradesPanel(
-                menu.getSlots(SlotSemantics.UPGRADE),
-                menu.getHost()));
+        var cells = menu.getSlots(SlotSemantics.STORAGE_CELL);
+        this.widgets.add("upgrades", cells.isEmpty()
+                ? new UpgradesPanel(menu.getSlots(SlotSemantics.UPGRADE), menu.getHost())
+                : new UpgradesPanel(cells));
         if (menu.getToolbox().isPresent()) {
             this.widgets.add("toolbox", new ToolboxPanel(style, menu.getToolbox().getName()));
         }

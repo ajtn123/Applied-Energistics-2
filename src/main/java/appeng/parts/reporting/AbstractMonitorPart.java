@@ -274,6 +274,10 @@ public abstract class AbstractMonitorPart extends AbstractDisplayPart
         getHost().markForUpdate();
     }
 
+    public net.minecraft.network.chat.@Nullable Component getRateText() {
+        return null;
+    }
+
     @Override
     public long getAmount() {
         return amount;

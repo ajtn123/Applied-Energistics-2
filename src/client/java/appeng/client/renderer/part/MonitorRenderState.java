@@ -10,6 +10,7 @@ public class MonitorRenderState extends PartDynamicRenderState {
     public BlockOrientation orientation;
     public final AEKeyRenderState what = new AEKeyRenderState();
     public FormattedCharSequence text;
+    public FormattedCharSequence rate;
     public int textColor;
     public int textWidth;
 }

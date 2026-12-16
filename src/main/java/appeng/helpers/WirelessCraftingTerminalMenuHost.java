@@ -44,7 +44,7 @@ public class WirelessCraftingTerminalMenuHost<T extends WirelessCraftingTerminal
         }
     }
 
-    private static InternalInventory createCraftingInv(Player player, ItemStack stack) {
+    public static InternalInventory createCraftingInv(Player player, ItemStack stack) {
         var craftingGrid = new AppEngInternalInventory(new InternalInventoryHost() {
             @Override
             public void saveChangedInventory(AppEngInternalInventory inv) {

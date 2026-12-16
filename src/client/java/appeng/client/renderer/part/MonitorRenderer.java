@@ -33,7 +33,10 @@ public class MonitorRenderer implements PartRenderer<AbstractMonitorPart, Monito
 
     @Override
     public void extract(AbstractMonitorPart part, MonitorRenderState state, float partialTicks) {
+        state.what.clear();
         if (part.isActive()) {
+            var rate = part.getRateText();
+            state.rate = rate == null ? null : rate.getVisualOrderText();
             state.orientation = BlockOrientation.get(part.getSide(), part.getSpin());
             state.textColor = part.getColor().contrastTextColor;
             state.textColor |= 0xFF000000; // ensure full visibility
@@ -84,6 +87,14 @@ public class MonitorRenderer implements PartRenderer<AbstractMonitorPart, Monito
                 nodes,
                 itemScale);
 
+        if (state.rate != null) {
+            int width = font.width(state.rate);
+            float scale = Math.min(1 / 124f, 0.68f / Math.max(1, width));
+            poseStack.translate(0, 0.225f, 0.02f);
+            poseStack.scale(scale, -scale, scale);
+            nodes.submitText(poseStack, -width / 2f, -font.lineHeight / 2f, state.rate, false,
+                    Font.DisplayMode.NORMAL, net.minecraft.util.LightCoordsUtil.FULL_BRIGHT, -1, 0, 0);
+        }
         poseStack.popPose();
     }
 }

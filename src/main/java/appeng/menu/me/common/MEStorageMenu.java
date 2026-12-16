@@ -200,6 +200,13 @@ public class MEStorageMenu extends AEBaseMenu
             this.viewCellSlots = Collections.emptyList();
         }
 
+        if (host instanceof IPortableTerminal portable) {
+            var cells = portable.getPortableCells();
+            for (int i = 0; i < cells.size(); i++) {
+                this.addSlot(new AppEngSlot(cells, i), SlotSemantics.STORAGE_CELL);
+            }
+        }
+
         this.toolboxMenu = new ToolboxMenu(this);
 
         setupUpgrades(host.getUpgrades());

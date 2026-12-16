@@ -30,5 +30,9 @@ import appeng.api.storage.ITerminalHost;
  * Obtained via {@link IMenuItem} getMenuHost
  */
 public interface IPortableTerminal extends ITerminalHost, IEnergySource {
+    /** Optional removable portable cells shown in the terminal's right panel. */
+    default appeng.api.inventories.InternalInventory getPortableCells() {
+        return appeng.api.inventories.InternalInventory.empty();
+    }
 
 }

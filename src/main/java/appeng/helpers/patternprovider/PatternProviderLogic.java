@@ -274,6 +274,9 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
         return getServerLevel() == null;
     }
 
+    /** Apply grid preferences without modifying installed pattern items. */
+    public static java.util.function.BiFunction<IGrid, ItemStack, ItemStack> patternResolver = (grid, stack) -> stack;
+
     public void updatePatterns() {
         var serverLevel = getServerLevel();
         if (serverLevel == null) {
@@ -284,7 +287,7 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
         patternInputs.clear();
 
         for (var stack : this.patternInventory) {
-            var details = PatternDetailsHelper.decodePattern(stack, serverLevel);
+            var details = PatternDetailsHelper.decodePattern(patternResolver.apply(mainNode.getGrid(), stack), serverLevel);
 
             if (details != null) {
                 patterns.add(details);
