@@ -80,8 +80,10 @@ abstract class UpgradeInventory extends AppEngInternalInventory implements Inter
     private TransferSpeed transferSpeed;
 
     TransferSpeed transferSpeed() {
-        if (installed == null) updateUpgradeInfo();
-        if (transferSpeed == null) transferSpeed = TransferSpeed.calculate(this);
+        if (installed == null)
+            updateUpgradeInfo();
+        if (transferSpeed == null)
+            transferSpeed = TransferSpeed.calculate(this);
         return transferSpeed;
     }
 
@@ -129,7 +131,8 @@ abstract class UpgradeInventory extends AppEngInternalInventory implements Inter
         public boolean allowInsert(InternalInventory inv, int slot, ItemStack itemstack) {
             var cardItem = itemstack.getItem();
             int limit = getMaxInstalled(cardItem);
-            if (limit == 0) return false;
+            if (limit == 0)
+                return false;
             return TransferSpeed.tier(cardItem) >= 0
                     ? transferSpeed().count() < limit
                     : getInstalledUpgrades(cardItem) < limit;

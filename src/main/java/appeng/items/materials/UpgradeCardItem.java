@@ -89,7 +89,8 @@ public class UpgradeCardItem extends AEBaseItem {
                 }
                 int tier = TransferSpeed.tier(heldStack.getItem());
                 if (tier >= 0 && upgrades.getMaxInstalled(heldStack.getItem()) > 0
-                        && (isFull || TransferSpeed.of(upgrades).count() >= upgrades.getMaxInstalled(heldStack.getItem()))) {
+                        && (isFull || TransferSpeed.of(upgrades).count() >= upgrades
+                                .getMaxInstalled(heldStack.getItem()))) {
                     int replace = -1;
                     for (int slot = 0; slot < upgrades.size(); slot++) {
                         int current = TransferSpeed.tier(upgrades.getStackInSlot(slot).getItem());
@@ -105,7 +106,8 @@ public class UpgradeCardItem extends AEBaseItem {
                     if (!player.level().isClientSide()) {
                         var previous = upgrades.getStackInSlot(replace).copy();
                         upgrades.setItemDirect(replace, heldStack.copyWithCount(1));
-                        if (!player.getAbilities().instabuild) heldStack.shrink(1);
+                        if (!player.getAbilities().instabuild)
+                            heldStack.shrink(1);
                         player.getInventory().placeItemBackInInventory(previous);
                     }
                     return InteractionResult.SUCCESS;

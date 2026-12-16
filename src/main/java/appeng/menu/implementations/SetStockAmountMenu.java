@@ -127,7 +127,8 @@ public class SetStockAmountMenu extends AEBaseMenu implements ISubMenu {
             sendClientAction(SET_LONG_STOCK, amount);
             return;
         }
-        if (!stillValid(getPlayer())) return;
+        if (!stillValid(getPlayer()))
+            return;
         setStock(host, slot, whatToStock, amount);
         host.returnToMainMenu(getPlayer(), this);
     }
@@ -135,7 +136,8 @@ public class SetStockAmountMenu extends AEBaseMenu implements ISubMenu {
     public static boolean setStock(InterfaceLogicHost host, int slot, AEKey key, long amount) {
         var config = host.getConfig();
         if (slot < 0 || slot >= config.size() || key == null || !Objects.equals(config.getKey(slot), key)
-                || amount < 0 || amount > config.getMaxAmount(key)) return false;
+                || amount < 0 || amount > config.getMaxAmount(key))
+            return false;
         config.setStack(slot, amount == 0 ? null : new GenericStack(key, amount));
         return true;
     }

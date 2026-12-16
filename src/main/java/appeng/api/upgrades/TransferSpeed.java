@@ -15,22 +15,26 @@ public record TransferSpeed(int count, int weight) {
     }
 
     public static int tier(Item item) {
-        if (item == AEItems.SPEED_CARD.asItem()) return 0;
+        if (item == AEItems.SPEED_CARD.asItem())
+            return 0;
         return item instanceof TieredCard card ? card.transferTier() : -1;
     }
 
     public static int multiplier(int tier) {
-        if (tier < 0 || tier > 4) throw new IllegalArgumentException("Unknown transfer tier " + tier);
+        if (tier < 0 || tier > 4)
+            throw new IllegalArgumentException("Unknown transfer tier " + tier);
         return 1 << (3 * tier);
     }
 
     static TransferSpeed calculate(IUpgradeInventory upgrades) {
         int limit = upgrades.getMaxInstalled(AEItems.SPEED_CARD);
-        if (limit == 0) return new TransferSpeed(0, 0);
+        if (limit == 0)
+            return new TransferSpeed(0, 0);
         int[] counts = new int[5];
         for (var stack : upgrades) {
             int tier = tier(stack.getItem());
-            if (tier >= 0 && tier < counts.length && upgrades.getMaxInstalled(stack.getItem()) > 0) counts[tier]++;
+            if (tier >= 0 && tier < counts.length && upgrades.getMaxInstalled(stack.getItem()) > 0)
+                counts[tier]++;
         }
         int count = 0, weight = 0;
         // A third-party inventory or direct insertion may bypass the regular slot filter.

@@ -69,7 +69,8 @@ public abstract class ResourceHandlerP2PTunnelPart<P extends ResourceHandlerP2PT
             for (var output : getOutputs()) {
                 try (var guard = output.getAdjacentCapability()) {
                     var sink = output.findAdjacentInsertStorage(guard);
-                    if (sink != null && sink.isInfinite()) return true;
+                    if (sink != null && sink.isInfinite())
+                        return true;
                 }
             }
             return false;

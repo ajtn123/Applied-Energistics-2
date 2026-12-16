@@ -372,8 +372,10 @@ public class TickManagerService implements ITickManager, IGridServiceProvider {
 
             stopWatch.stop();
             var elapsedTime = stopWatch.elapsed(TimeUnit.NANOSECONDS);
-            if (watching) watchedNanos += elapsedTime;
-            if (MONITORING_ENABLED) tt.getStatistics().accept(elapsedTime);
+            if (watching)
+                watchedNanos += elapsedTime;
+            if (MONITORING_ENABLED)
+                tt.getStatistics().accept(elapsedTime);
 
             return mod;
         } catch (Throwable t) {

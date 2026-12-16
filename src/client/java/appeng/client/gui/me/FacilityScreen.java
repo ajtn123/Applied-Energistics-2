@@ -187,7 +187,8 @@ public class FacilityScreen extends AEBaseScreen<FacilityMenu> {
         return text.isEmpty() || ExtraNameSearch.matches(device.name(), text)
                 || ExtraNameSearch.matches(device.icon().getDisplayName(), text)
                 || ExtraNameSearch.matches(location(device), text)
-                || row.resources().stream().anyMatch(r -> ExtraNameSearch.matches(r.stack().what().getDisplayName(), text));
+                || row.resources().stream()
+                        .anyMatch(r -> ExtraNameSearch.matches(r.stack().what().getDisplayName(), text));
     }
 
     private void refresh() {

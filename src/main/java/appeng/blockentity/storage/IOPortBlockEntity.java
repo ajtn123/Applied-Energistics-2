@@ -318,7 +318,8 @@ public class IOPortBlockEntity extends AENetworkedInvBlockEntity
     private long transferContents(IGrid grid, StorageCell cellInv, long itemsToMove) {
 
         var networkInv = grid.getStorageService().getInventory();
-        if (cellInv.isInfinite()) return itemsToMove;
+        if (cellInv.isInfinite())
+            return itemsToMove;
         boolean hasInfiniteSource = networkInv.isInfinite();
 
         KeyCounter srcList;
@@ -343,7 +344,8 @@ public class IOPortBlockEntity extends AENetworkedInvBlockEntity
                 var totalStackSize = srcEntry.getLongValue();
                 if (totalStackSize > 0) {
                     var what = srcEntry.getKey();
-                    if (hasInfiniteSource && networkInv.isInfinite(what)) continue;
+                    if (hasInfiniteSource && networkInv.isInfinite(what))
+                        continue;
                     var possible = destination.insert(what, totalStackSize, Actionable.SIMULATE, this.mySrc);
 
                     if (possible > 0) {

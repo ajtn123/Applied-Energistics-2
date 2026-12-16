@@ -41,7 +41,8 @@ public class ConfigInventory extends GenericStackInv {
 
     /** Scale item stack limits independently of the capacity set for each key type. */
     public void setItemStackMultiplier(long multiplier) {
-        if (multiplier < 1) throw new IllegalArgumentException("Nonpositive stack multiplier");
+        if (multiplier < 1)
+            throw new IllegalArgumentException("Nonpositive stack multiplier");
         itemStackMultiplier = multiplier;
     }
 

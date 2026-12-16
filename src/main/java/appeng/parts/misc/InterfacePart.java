@@ -66,8 +66,8 @@ public class InterfacePart extends AEBasePart implements InterfaceLogicHost {
         this.logic = new InterfaceLogic(getMainNode(), this, getPartItem().asItem(), slots);
         for (var inventory : List.of(logic.getConfig(), logic.getStorage())) {
             inventory.setItemStackMultiplier(multiplier);
-            appeng.api.behaviors.GenericSlotCapacities.getMap().forEach((type, base) ->
-                    inventory.setCapacity(type, base > Long.MAX_VALUE / multiplier ? Long.MAX_VALUE : base * multiplier));
+            appeng.api.behaviors.GenericSlotCapacities.getMap().forEach((type, base) -> inventory.setCapacity(type,
+                    base > Long.MAX_VALUE / multiplier ? Long.MAX_VALUE : base * multiplier));
         }
     }
 

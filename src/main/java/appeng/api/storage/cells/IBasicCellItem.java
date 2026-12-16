@@ -68,7 +68,8 @@ public interface IBasicCellItem extends ICellWorkbenchItem {
     int getBytesPerType(ItemStack cellItem);
 
     /**
-     * Must be between 1 and 63 (1024 for portable cells), indicates how many types can be stored on this type of storage cell.
+     * Must be between 1 and 63 (1024 for portable cells), indicates how many types can be stored on this type of
+     * storage cell.
      *
      * @param cellItem item
      * @return number of types

@@ -52,8 +52,10 @@ public class CreativeEnergyCellBlock extends AEBaseEntityBlock<CreativeEnergyCel
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         // Vanilla applies item block-state components after creating the block entity. Resolve this one earlier.
-        var properties = context.getItemInHand().getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY);
-        return super.getStateForPlacement(context).setValue(CRAFTED, "true".equals(properties.properties().get(CRAFTED.getName())));
+        var properties = context.getItemInHand().getOrDefault(DataComponents.BLOCK_STATE,
+                BlockItemStateProperties.EMPTY);
+        return super.getStateForPlacement(context).setValue(CRAFTED,
+                "true".equals(properties.properties().get(CRAFTED.getName())));
     }
 
     @Override

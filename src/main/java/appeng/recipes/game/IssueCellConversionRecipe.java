@@ -2,6 +2,7 @@
 package appeng.recipes.game;
 
 import com.mojang.serialization.MapCodec;
+
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -44,7 +45,8 @@ public final class IssueCellConversionRecipe extends CustomRecipe {
             }
         }
         var target = issued.is(AEItems.ISSUE_ITEM_CELL.asItem())
-                ? AEItems.PORTABLE_ITEM_CELL1K : AEItems.PORTABLE_FLUID_CELL1K;
+                ? AEItems.PORTABLE_ITEM_CELL1K
+                : AEItems.PORTABLE_FLUID_CELL1K;
         // Reject even a charged, named or filtered target. No destination data can be overwritten.
         if (issued.isEmpty() || !ItemStack.isSameItemSameComponents(powered, new ItemStack(target.asItem()))) {
             return ItemStack.EMPTY;

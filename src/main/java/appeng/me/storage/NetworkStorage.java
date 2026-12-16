@@ -205,12 +205,14 @@ public class NetworkStorage implements MEStorage {
 
     @Override
     public boolean isInfinite(AEKey what) {
-        if (mountsInUse) return false;
+        if (mountsInUse)
+            return false;
         mountsInUse = true;
         try {
             for (var group : priorityInventory.values()) {
                 for (var storage : group) {
-                    if (what == null ? storage.isInfinite() : storage.isInfinite(what)) return true;
+                    if (what == null ? storage.isInfinite() : storage.isInfinite(what))
+                        return true;
                 }
             }
             return false;

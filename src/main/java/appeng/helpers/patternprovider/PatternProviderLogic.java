@@ -287,7 +287,8 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
         patternInputs.clear();
 
         for (var stack : this.patternInventory) {
-            var details = PatternDetailsHelper.decodePattern(patternResolver.apply(mainNode.getGrid(), stack), serverLevel);
+            var details = PatternDetailsHelper.decodePattern(patternResolver.apply(mainNode.getGrid(), stack),
+                    serverLevel);
 
             if (details != null) {
                 patterns.add(details);
