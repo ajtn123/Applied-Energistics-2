@@ -58,6 +58,18 @@ public class TickManagerService implements ITickManager, IGridServiceProvider {
     private PriorityQueue<TickTracker> currentlyTickingQueue = null;
 
     private long currentTick = 0;
+    private long watchUntil = -1;
+    private long watchedNanos;
+
+    /**
+     * Starts or extends a short sample for this grid only. Subtract two readings to measure time spent in device
+     * callbacks between them. Player monitors do not turn on the administrator's global tick statistics.
+     */
+    public long watchTickTime() {
+        watchUntil = currentTick + 60;
+        return watchedNanos;
+    }
+
     private final Stopwatch stopWatch = Stopwatch.createUnstarted();
     @Nullable
     private IGridNode currentlyTicking;
@@ -349,7 +361,8 @@ public class TickManagerService implements ITickManager, IGridServiceProvider {
     private TickRateModulation unsafeTickingRequest(TickTracker tt, int diff) {
         try {
             // Shortcut to immediately return when monitoring is disabled.
-            if (!MONITORING_ENABLED) {
+            boolean watching = currentTick <= watchUntil;
+            if (!MONITORING_ENABLED && !watching) {
                 return tt.getGridTickable().tickingRequest(tt.getNode(), diff);
             }
 
@@ -359,7 +372,8 @@ public class TickManagerService implements ITickManager, IGridServiceProvider {
 
             stopWatch.stop();
             var elapsedTime = stopWatch.elapsed(TimeUnit.NANOSECONDS);
-            tt.getStatistics().accept(elapsedTime);
+            if (watching) watchedNanos += elapsedTime;
+            if (MONITORING_ENABLED) tt.getStatistics().accept(elapsedTime);
 
             return mod;
         } catch (Throwable t) {
