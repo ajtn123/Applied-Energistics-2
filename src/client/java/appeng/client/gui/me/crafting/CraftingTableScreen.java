@@ -11,6 +11,7 @@ import net.minecraft.world.entity.player.Inventory;
 import appeng.api.config.Settings;
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.StackWithBounds;
+import appeng.client.gui.me.search.ExtraNameSearch;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.widgets.AETextField;
 import appeng.client.gui.widgets.Scrollbar;
@@ -68,7 +69,7 @@ abstract class CraftingTableScreen<M extends AEBaseMenu, E> extends AEBaseScreen
             source = entries;
             visible = query.isEmpty() ? entries : entries.stream().filter(entry -> {
                 var key = table.getEntryStack(entry);
-                return key.getDisplayName().getString().toLowerCase(Locale.ROOT).contains(query)
+                return ExtraNameSearch.matches(key.getDisplayName(), query)
                         || key.getId().toString().contains(query);
             }).toList();
         }

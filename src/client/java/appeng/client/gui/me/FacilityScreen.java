@@ -26,6 +26,7 @@ import appeng.api.stacks.AmountFormat;
 import appeng.api.stacks.GenericStack;
 import appeng.client.api.AEKeyRendering;
 import appeng.client.gui.AEBaseScreen;
+import appeng.client.gui.me.search.ExtraNameSearch;
 import appeng.client.gui.style.PaletteColor;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.widgets.AETextField;
@@ -183,11 +184,10 @@ public class FacilityScreen extends AEBaseScreen<FacilityMenu> {
         if (resource != null && row.resources().stream().noneMatch(r -> resource.equals(r.stack().what()))) {
             return false;
         }
-        return text.isEmpty() || device.name().getString().toLowerCase(Locale.ROOT).contains(text)
-                || device.icon().getDisplayName().getString().toLowerCase(Locale.ROOT).contains(text)
-                || location(device).getString().toLowerCase(Locale.ROOT).contains(text)
-                || row.resources().stream().anyMatch(r -> r.stack().what().getDisplayName().getString()
-                        .toLowerCase(Locale.ROOT).contains(text));
+        return text.isEmpty() || ExtraNameSearch.matches(device.name(), text)
+                || ExtraNameSearch.matches(device.icon().getDisplayName(), text)
+                || ExtraNameSearch.matches(location(device), text)
+                || row.resources().stream().anyMatch(r -> ExtraNameSearch.matches(r.stack().what().getDisplayName(), text));
     }
 
     private void refresh() {

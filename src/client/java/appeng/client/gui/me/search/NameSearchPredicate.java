@@ -1,5 +1,6 @@
 package appeng.client.gui.me.search;
 
+import java.util.Locale;
 import java.util.Objects;
 import java.util.function.Predicate;
 
@@ -10,13 +11,15 @@ final class NameSearchPredicate implements Predicate<GridInventoryEntry> {
     private final String term;
 
     public NameSearchPredicate(String term) {
-        this.term = term.toLowerCase();
+        this.term = term.toLowerCase(Locale.ROOT);
     }
 
     @Override
     public boolean test(GridInventoryEntry gridInventoryEntry) {
         AEKey entryInfo = Objects.requireNonNull(gridInventoryEntry.getWhat());
         String displayName = entryInfo.getDisplayName().getString();
-        return displayName.toLowerCase().contains(term);
+        // Keep the direct contains call targeted by Just Enough Characters.
+        return displayName.toLowerCase(Locale.ROOT).contains(term)
+                || ExtraNameSearch.matchesExtra(entryInfo.getDisplayName(), term);
     }
 }
