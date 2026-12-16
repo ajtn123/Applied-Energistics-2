@@ -164,7 +164,7 @@ public class ExportBusPart extends IOBusPart implements ICraftingRequester {
 
     private void attemptCrafting(StackTransferContext context, ICraftingService cg, int slotToExport, AEKey what) {
         // don't bother crafting / checking or result, if target cannot accept at least 1 of requested item
-        var maxAmount = context.getOperationsRemaining() * what.getAmountPerOperation();
+        long maxAmount = (long) context.getOperationsRemaining() * what.getAmountPerOperation();
         var amount = getExportStrategy().push(what, maxAmount, Actionable.SIMULATE);
         if (amount > 0) {
             requestCrafting(cg, slotToExport, what, amount);

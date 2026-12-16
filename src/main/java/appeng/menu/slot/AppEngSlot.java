@@ -197,6 +197,12 @@ public class AppEngSlot extends Slot {
         return this.isSlotEnabled() && active;
     }
 
+    /** Move a client-side slot when filtering or scrolling a menu. */
+    public void setPosition(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
     public void setActive(boolean active) {
         this.active = active;
     }

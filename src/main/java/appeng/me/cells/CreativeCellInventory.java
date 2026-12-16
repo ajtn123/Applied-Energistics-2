@@ -50,6 +50,11 @@ class CreativeCellInventory implements StorageCell {
     }
 
     @Override
+    public boolean isInfinite(AEKey what) {
+        return configured.contains(what);
+    }
+
+    @Override
     public long insert(AEKey what, long amount, Actionable mode, IActionSource source) {
         return configured.contains(what) ? amount : 0;
     }

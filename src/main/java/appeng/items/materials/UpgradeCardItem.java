@@ -34,6 +34,7 @@ import appeng.api.parts.IPartHost;
 import appeng.api.parts.SelectedPart;
 import appeng.api.upgrades.IUpgradeInventory;
 import appeng.api.upgrades.IUpgradeableObject;
+import appeng.api.upgrades.TransferSpeed;
 import appeng.api.upgrades.Upgrades;
 import appeng.core.localization.ButtonToolTips;
 import appeng.core.localization.PlayerMessages;
@@ -85,6 +86,29 @@ public class UpgradeCardItem extends AEBaseItem {
                         isFull = false;
                         break;
                     }
+                }
+                int tier = TransferSpeed.tier(heldStack.getItem());
+                if (tier >= 0 && upgrades.getMaxInstalled(heldStack.getItem()) > 0
+                        && (isFull || TransferSpeed.of(upgrades).count() >= upgrades.getMaxInstalled(heldStack.getItem()))) {
+                    int replace = -1;
+                    for (int slot = 0; slot < upgrades.size(); slot++) {
+                        int current = TransferSpeed.tier(upgrades.getStackInSlot(slot).getItem());
+                        if (current >= 0 && current < tier) {
+                            tier = current;
+                            replace = slot;
+                        }
+                    }
+                    if (replace < 0) {
+                        player.sendOverlayMessage(PlayerMessages.MaxUpgradesOfTypeInstalled.text());
+                        return InteractionResult.FAIL;
+                    }
+                    if (!player.level().isClientSide()) {
+                        var previous = upgrades.getStackInSlot(replace).copy();
+                        upgrades.setItemDirect(replace, heldStack.copyWithCount(1));
+                        if (!player.getAbilities().instabuild) heldStack.shrink(1);
+                        player.getInventory().placeItemBackInInventory(previous);
+                    }
+                    return InteractionResult.SUCCESS;
                 }
                 if (isFull) {
                     player.sendOverlayMessage(PlayerMessages.MaxUpgradesInstalled.text());

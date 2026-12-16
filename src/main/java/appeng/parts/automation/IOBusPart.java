@@ -185,7 +185,14 @@ public abstract class IOBusPart extends UpgradeablePart implements IGridTickable
     }
 
     protected int getOperationsPerTick() {
-        return switch (getInstalledUpgrades(AEItems.SPEED_CARD)) {
+        long operations = appeng.api.upgrades.TransferSpeed.of(getUpgrades())
+                .operations(IOBusPart::getOperationsForSpeedCards);
+        int compensation = isInPulseMode() ? 1 : Math.max(1, tickRates.getMin() / tickRates.getDefaultMin());
+        return (int) Math.min(Integer.MAX_VALUE, operations * compensation);
+    }
+
+    public static int getOperationsForSpeedCards(int cards) {
+        return switch (cards) {
             default -> 1;
             case 1 -> 8;
             case 2 -> 32;

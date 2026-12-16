@@ -37,6 +37,11 @@ public class DelegatingMEInventory implements MEStorage {
     }
 
     @Override
+    public boolean isInfinite(AEKey what) {
+        return getDelegate().isInfinite(what);
+    }
+
+    @Override
     public boolean isPreferredStorageFor(AEKey input, IActionSource source) {
         return getDelegate().isPreferredStorageFor(input, source);
     }

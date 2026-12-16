@@ -55,6 +55,11 @@ public interface MEStorage {
         return false;
     }
 
+    /** An infinite cell for one resource must not disable finite transfers of other resources. */
+    default boolean isInfinite(AEKey what) {
+        return isInfinite();
+    }
+
     /**
      * Returns whether this inventory is the preferred storage location for the given stack when being compared to other
      * inventories of the same overall priority.

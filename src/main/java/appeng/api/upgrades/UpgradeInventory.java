@@ -76,7 +76,17 @@ abstract class UpgradeInventory extends AppEngInternalInventory implements Inter
         return installed.getOrDefault(upgradeCard.asItem(), 0);
     }
 
+    @Nullable
+    private TransferSpeed transferSpeed;
+
+    TransferSpeed transferSpeed() {
+        if (installed == null) updateUpgradeInfo();
+        if (transferSpeed == null) transferSpeed = TransferSpeed.calculate(this);
+        return transferSpeed;
+    }
+
     private void updateUpgradeInfo() {
+        transferSpeed = null;
         this.installed = new Reference2IntArrayMap<>(size());
 
         for (var is : this) {
@@ -118,7 +128,11 @@ abstract class UpgradeInventory extends AppEngInternalInventory implements Inter
         @Override
         public boolean allowInsert(InternalInventory inv, int slot, ItemStack itemstack) {
             var cardItem = itemstack.getItem();
-            return getInstalledUpgrades(cardItem) < getMaxInstalled(cardItem);
+            int limit = getMaxInstalled(cardItem);
+            if (limit == 0) return false;
+            return TransferSpeed.tier(cardItem) >= 0
+                    ? transferSpeed().count() < limit
+                    : getInstalledUpgrades(cardItem) < limit;
         }
     }
 }

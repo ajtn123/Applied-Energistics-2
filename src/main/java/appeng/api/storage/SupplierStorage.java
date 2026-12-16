@@ -34,6 +34,11 @@ public final class SupplierStorage implements MEStorage {
     }
 
     @Override
+    public boolean isInfinite(AEKey what) {
+        return getDelegate().isInfinite(what);
+    }
+
+    @Override
     public boolean isPreferredStorageFor(AEKey what, IActionSource source) {
         return getDelegate().isPreferredStorageFor(what, source);
     }

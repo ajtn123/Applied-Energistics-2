@@ -51,10 +51,8 @@ import appeng.blockentity.networking.WirelessAccessPointBlockEntity;
 import appeng.core.AEConfig;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.PlayerMessages;
-import appeng.items.contents.StackDependentSupplier;
 import appeng.items.tools.powered.WirelessTerminalItem;
 import appeng.me.helpers.PlayerSource;
-import appeng.me.storage.NullInventory;
 import appeng.menu.ISubMenu;
 import appeng.menu.locator.ItemMenuHostLocator;
 
@@ -82,8 +80,8 @@ public class WirelessTerminalMenuHost<T extends WirelessTerminalItem> extends It
         super(item, player, locator);
         this.returnToMainMenu = returnToMainMenu;
 
-        var linkedStorage = new StackDependentSupplier<>(this::getItemStack, this::getStorageFromStack);
-        this.storage = new SupplierStorage(() -> wirelessDenial == null ? linkedStorage.get() : NullInventory.of());
+        // Menus may retain the wrapper across a grid split, revocation or terminal removal.
+        this.storage = new SupplierStorage(this::currentStorage);
 
         updateConnectedAccessPoint();
         updateLinkStatus();
@@ -95,12 +93,17 @@ public class WirelessTerminalMenuHost<T extends WirelessTerminalItem> extends It
     }
 
     @Nullable
-    private MEStorage getStorageFromStack(ItemStack stack) {
-        var targetGrid = getLinkedGrid(stack);
-        if (targetGrid != null) {
-            return targetGrid.getStorageService().getInventory();
+    private MEStorage currentStorage() {
+        if (!(getPlayer() instanceof ServerPlayer player) || !isValid() || !getLinkStatus().connected()) {
+            return null;
         }
-        return NullInventory.of();
+        var node = getActionableNode();
+        var grid = getLinkedGrid(getItemStack());
+        if (node == null || grid == null || node.getGrid() != grid) {
+            return null;
+        }
+        var event = NeoForge.EVENT_BUS.post(new WirelessTerminalAccessEvent(player, grid));
+        return event.getDenialReason() == null ? grid.getStorageService().getInventory() : null;
     }
 
     @Nullable
