@@ -32,11 +32,15 @@ import appeng.blockentity.grid.AENetworkedBlockEntity;
 
 public class CreativeEnergyCellBlockEntity extends AENetworkedBlockEntity implements IAEPowerStorage {
 
+    private final boolean disabled;
+
     public CreativeEnergyCellBlockEntity(BlockEntityType<?> blockEntityType, BlockPos pos, BlockState blockState) {
         super(blockEntityType, pos, blockState);
-        this.getMainNode()
-                .setIdlePowerUsage(0)
-                .addService(IAEPowerStorage.class, this);
+        disabled = blockState.getValue(appeng.block.networking.CreativeEnergyCellBlock.CRAFTED);
+        this.getMainNode().setIdlePowerUsage(0);
+        if (!disabled) {
+            this.getMainNode().addService(IAEPowerStorage.class, this);
+        }
     }
 
     @Override
@@ -46,22 +50,22 @@ public class CreativeEnergyCellBlockEntity extends AENetworkedBlockEntity implem
 
     @Override
     public double injectAEPower(double amt, Actionable mode) {
-        return 0;
+        return disabled ? amt : 0;
     }
 
     @Override
     public double getAEMaxPower() {
-        return Long.MAX_VALUE / 10000;
+        return disabled ? 0 : Long.MAX_VALUE / 10000;
     }
 
     @Override
     public double getAECurrentPower() {
-        return Long.MAX_VALUE / 10000;
+        return disabled ? 0 : Long.MAX_VALUE / 10000;
     }
 
     @Override
     public boolean isAEPublicPowerStorage() {
-        return true;
+        return !disabled;
     }
 
     @Override
@@ -71,7 +75,7 @@ public class CreativeEnergyCellBlockEntity extends AENetworkedBlockEntity implem
 
     @Override
     public double extractAEPower(double amt, Actionable mode, PowerMultiplier pm) {
-        return amt;
+        return disabled ? 0 : amt;
     }
 
     @Override
