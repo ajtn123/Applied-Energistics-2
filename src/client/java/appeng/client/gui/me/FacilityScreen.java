@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 import org.jetbrains.annotations.Nullable;
@@ -39,6 +40,16 @@ import appeng.menu.implementations.FacilityMenu;
 import appeng.util.Icon;
 
 public class FacilityScreen extends AEBaseScreen<FacilityMenu> {
+    @Nullable
+    private static Consumer<Snapshot> waypoint;
+    private static Component waypointHint = Component.empty();
+
+    /** An optional client map integration. Only snapshots already visible in this menu are passed to it. */
+    public static void setWaypointAction(Consumer<Snapshot> handler, Component hint) {
+        waypoint = handler;
+        waypointHint = hint;
+    }
+
     private static final int HEADER = 17;
     private static final int FOOTER = 99;
     private static final int ROW = 36;
@@ -290,6 +301,9 @@ public class FacilityScreen extends AEBaseScreen<FacilityMenu> {
                     tip.add(GuiText.FacilityJobs.text(device.jobs()));
                     tip.add(GuiText.FacilityOpen.text());
                     tip.add(GuiText.FacilityLocate.text());
+                    if (waypoint != null) {
+                        tip.add(waypointHint);
+                    }
                     tip.add(GuiText.FacilityByType.text());
                 }
                 if (row.resources().size() > COLUMNS) {
@@ -347,7 +361,11 @@ public class FacilityScreen extends AEBaseScreen<FacilityMenu> {
         int y = ((int) event.y() - topPos - HEADER) % ROW;
         var selected = resourceAt(row, x, y);
         if (event.button() == 1) {
-            locate(row.snapshot());
+            if (waypoint != null && getMinecraft().hasShiftDown()) {
+                waypoint.accept(row.snapshot());
+            } else {
+                locate(row.snapshot());
+            }
         } else if (selected != null) {
             var key = selected.stack().what();
             resource = key.equals(resource) ? null : key;
