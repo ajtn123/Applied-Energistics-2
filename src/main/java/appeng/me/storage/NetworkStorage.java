@@ -50,6 +50,57 @@ public class NetworkStorage implements MEStorage {
     private final NavigableMap<Integer, List<MEStorage>> priorityInventory;
     private final List<MEStorage> secondPassInventories = new ArrayList<>();
 
+    private int mountCount;
+    @Nullable
+    private MountActivity activity;
+
+    /** Direct storage mounts on this grid. Never recurse into a storage bus or enumerate its contents. */
+    public int getMountCount() {
+        return mountCount;
+    }
+
+    /** Mounts and removals in the last 30 one-second buckets, including the current second. */
+    public long getRecentMountChanges() {
+        return activity == null ? 0 : activity.recent(System.nanoTime());
+    }
+
+    private void changed(int delta) {
+        mountCount += delta;
+        if (activity == null) activity = new MountActivity();
+        activity.record(System.nanoTime());
+    }
+
+    static final class MountActivity {
+        private final long[] buckets = new long[30];
+        private long second;
+        private long total;
+
+        void record(long now) {
+            advance(now);
+            buckets[Math.floorMod(second, buckets.length)]++;
+            total++;
+        }
+
+        long recent(long now) {
+            advance(now);
+            return total;
+        }
+
+        private void advance(long now) {
+            long next = Math.floorDiv(now, 1_000_000_000L);
+            if (next < second || next - second >= buckets.length) {
+                java.util.Arrays.fill(buckets, 0);
+                total = 0;
+                second = next;
+            }
+            while (second < next) {
+                int slot = Math.floorMod(++second, buckets.length);
+                total -= buckets[slot];
+                buckets[slot] = 0;
+            }
+        }
+    }
+
     // Mount and unmount operations requested while traversing the mounted storage.
     // Is only non-null if something is queued
     @Nullable
@@ -68,6 +119,7 @@ public class NetworkStorage implements MEStorage {
         } else {
             this.priorityInventory.computeIfAbsent(priority, k -> new ArrayList<>())
                     .add(inventory);
+            changed(1);
         }
     }
 
@@ -83,8 +135,11 @@ public class NetworkStorage implements MEStorage {
                 var prioEntry = prioIt.next();
 
                 var inventories = prioEntry.getValue();
-                if (inventories.remove(inventory) && inventories.isEmpty()) {
-                    prioIt.remove();
+                if (inventories.remove(inventory)) {
+                    changed(-1);
+                    if (inventories.isEmpty()) {
+                        prioIt.remove();
+                    }
                 }
             }
         }

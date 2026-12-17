@@ -15,6 +15,20 @@ import appeng.api.storage.MEStorage;
 
 class NetworkStorageTest {
     @org.junit.jupiter.api.Test
+    void limitsStorageActivityToThirtyBuckets() {
+        var activity = new NetworkStorage.MountActivity();
+        long second = 1_000_000_000L;
+        activity.record(0);
+        activity.record(second - 1);
+        activity.record(second);
+        assertEquals(3, activity.recent(30 * second - 1));
+        assertEquals(1, activity.recent(30 * second));
+        assertEquals(0, activity.recent(31 * second));
+        activity.record(60 * second);
+        assertEquals(0, activity.recent(90 * second));
+    }
+
+    @org.junit.jupiter.api.Test
     void detectsInfiniteStorageThroughRecursiveMounts() {
         var network = new NetworkStorage();
         var infinite = mock(MEStorage.class);
@@ -55,5 +69,12 @@ class NetworkStorageTest {
             }
         });
         assertEquals(2, network.getEstimatedStackCount());
+        assertEquals(1, network.getMountCount());
+        assertEquals(3, network.getRecentMountChanges());
+        network.unmount(failing);
+        assertEquals(3, network.getRecentMountChanges());
+        network.unmount(replacement);
+        assertEquals(0, network.getMountCount());
+        assertEquals(4, network.getRecentMountChanges());
     }
 }
