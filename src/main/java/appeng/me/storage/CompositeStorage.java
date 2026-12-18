@@ -23,14 +23,21 @@ public class CompositeStorage implements MEStorage, ITickingMonitor {
     private Map<AEKeyType, MEStorage> storages;
 
     private boolean forceCacheRebuild = true;
+    private boolean liveAvailability;
 
     public CompositeStorage(Map<AEKeyType, MEStorage> storages) {
-        this.storages = storages;
+        this.storages = Objects.requireNonNull(storages);
+        this.liveAvailability = hasLiveAvailability();
         this.cache = new InventoryCache();
     }
 
     public void setStorages(Map<AEKeyType, MEStorage> storages) {
         this.storages = Objects.requireNonNull(storages);
+        this.liveAvailability = hasLiveAvailability();
+    }
+
+    private boolean hasLiveAvailability() {
+        return storages.values().stream().anyMatch(MEStorage::requiresLiveAvailability);
     }
 
     @Override
@@ -100,6 +107,13 @@ public class CompositeStorage implements MEStorage, ITickingMonitor {
 
     @Override
     public void getAvailableStacks(KeyCounter out) {
+        if (liveAvailability) {
+            // A stale snapshot from a formerly authoritative side could duplicate a live side's balance.
+            for (var storage : storages.values()) {
+                storage.getAvailableStacks(out);
+            }
+            return;
+        }
         if (forceCacheRebuild) {
             forceCacheRebuild = false;
             cache.update();

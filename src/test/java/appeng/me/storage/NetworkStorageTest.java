@@ -2,8 +2,13 @@ package appeng.me.storage;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+
+import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -11,6 +16,8 @@ import org.junit.jupiter.params.provider.ValueSource;
 import appeng.api.config.Actionable;
 import appeng.api.networking.security.IActionSource;
 import appeng.api.stacks.AEKey;
+import appeng.api.stacks.AEKeyType;
+import appeng.api.stacks.KeyCounter;
 import appeng.api.storage.MEStorage;
 
 class NetworkStorageTest {
@@ -39,6 +46,39 @@ class NetworkStorageTest {
         assertEquals(true, network.isInfinite());
         network.unmount(infinite);
         assertEquals(false, network.isInfinite());
+    }
+
+    @org.junit.jupiter.api.Test
+    void neverCountsStaleExternalBalanceAfterAuthorityMoves() {
+        var network = new NetworkStorage();
+        var key = mock(AEKey.class);
+        var type = mock(AEKeyType.class);
+        when(key.getPrimaryKey()).thenReturn(key);
+        var face = new AtomicInteger(0);
+        var west = new CompositeStorage(Map.of(type, sharedView(key, face, 0)));
+        var east = new CompositeStorage(Map.of(type, sharedView(key, face, 1)));
+        network.mount(0, west);
+        network.mount(0, east);
+        west.onTick();
+        east.onTick();
+        assertEquals(731, network.getAvailableStacks().get(key));
+
+        face.set(1);
+        east.onTick();
+        // West's normal tick cache still holds the old 731 units.
+        assertEquals(731, network.getAvailableStacks().get(key));
+    }
+
+    private static MEStorage sharedView(AEKey key, AtomicInteger owner, int face) {
+        var delegate = mock(MEStorage.class);
+        when(delegate.requiresLiveAvailability()).thenReturn(true);
+        doAnswer(call -> {
+            if (owner.get() == face) {
+                call.<KeyCounter>getArgument(0).add(key, 731);
+            }
+            return null;
+        }).when(delegate).getAvailableStacks(any(KeyCounter.class));
+        return delegate;
     }
 
     @ParameterizedTest
