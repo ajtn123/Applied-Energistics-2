@@ -173,7 +173,7 @@ public class MEInventoryHandler extends DelegatingMEInventory {
     }
 
     // Applies the black/whitelist, but only if any item is listed at all
-    private boolean passesBlackOrWhitelist(AEKey input) {
+    protected final boolean passesBlackOrWhitelist(AEKey input) {
         return this.partitionList.matchesFilter(input, this.partitionListMode);
     }
 }
