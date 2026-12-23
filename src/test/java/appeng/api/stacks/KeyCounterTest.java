@@ -69,6 +69,21 @@ public class KeyCounterTest {
         assertThat(itemList.keySet()).containsOnly(diamondSword(100));
     }
 
+    /** Several storages can report close to the largest long for one resource. */
+    @Test
+    public void testAddSaturates() {
+        for (var key : List.of(AEItemKey.of(Items.STICK), diamondSword(100))) {
+            itemList.add(key, Long.MAX_VALUE - 1);
+            itemList.add(key, 5);
+            assertEquals(Long.MAX_VALUE, itemList.get(key));
+        }
+        itemList.add(AEItemKey.of(Items.APPLE), 1);
+        itemList.add(AEItemKey.of(Items.STICK), 5);
+        assertEquals(Long.MAX_VALUE, itemList.get(AEItemKey.of(Items.STICK)));
+        itemList.add(AEItemKey.of(Items.STICK), -5);
+        assertEquals(Long.MAX_VALUE - 5, itemList.get(AEItemKey.of(Items.STICK)));
+    }
+
     /**
      * stacks for the same item, but different damage values should not be merged
      */

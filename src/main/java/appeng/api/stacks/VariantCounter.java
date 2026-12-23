@@ -70,7 +70,21 @@ class VariantCounter implements Iterable<Object2LongMap.Entry<AEKey>> {
             case EMPTY -> addEmpty(key, amount);
             case SINGLE -> addSingle(key, amount);
             case GENERIC -> addGeneric(key, amount);
-            case FUZZY -> fuzzyRecords.addTo(key, amount);
+            case FUZZY -> addSaturated(fuzzyRecords, key, amount);
+        }
+    }
+
+    /** Several storages can each hold close to the largest long, and their sum must not turn negative. */
+    private static long saturatedAdd(long a, long b) {
+        long sum = a + b;
+        return ((a ^ sum) & (b ^ sum)) < 0 ? (a < 0 ? Long.MIN_VALUE : Long.MAX_VALUE) : sum;
+    }
+
+    private static void addSaturated(AEKey2LongMap map, AEKey key, long amount) {
+        long previous = map.addTo(key, amount);
+        long sum = saturatedAdd(previous, amount);
+        if (sum != previous + amount) {
+            map.put(key, sum);
         }
     }
 
@@ -78,9 +92,9 @@ class VariantCounter implements Iterable<Object2LongMap.Entry<AEKey>> {
     private void addGeneric(AEKey key, long amount) {
         if (key.getFuzzySearchMaxValue() > 0) {
             convertGenericToFuzzy();
-            fuzzyRecords.addTo(key, amount);
+            addSaturated(fuzzyRecords, key, amount);
         } else {
-            genericRecords.addTo(key, amount);
+            addSaturated(genericRecords, key, amount);
         }
     }
 
@@ -94,7 +108,7 @@ class VariantCounter implements Iterable<Object2LongMap.Entry<AEKey>> {
     // valid IFF state == CounterState.SINGLE
     private void addSingle(AEKey key, long amount) {
         if (this.key.equals(key)) {
-            count += amount;
+            count = saturatedAdd(count, amount);
         } else {
             addSingleDistinct(key, amount);
         }
