@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.NavigableSet;
 import java.util.Objects;
 import java.util.Set;
@@ -121,6 +122,11 @@ public class EnergyService implements IEnergyService, IGridServiceProvider {
     private int availableTicksSinceUpdate = 0;
     private double globalAvailablePower = 0;
     private double providerPowerSum;
+    /**
+     * The capacity counted in {@link #providerPowerSum} for each provider. A multiblock's storage can grow or shrink
+     * while its node stays on the grid.
+     */
+    private final Map<IAEPowerStorage, Double> providerCapacities = new IdentityHashMap<>();
 
     /**
      * idle draw.
@@ -174,7 +180,11 @@ public class EnergyService implements IEnergyService, IGridServiceProvider {
     public void storagePowerChangeHandler(GridPowerStorageStateChanged ev) {
         if (ev.storage.isAEPublicPowerStorage()) {
             switch (ev.type) {
-                case PROVIDE_POWER -> addProvider(ev.storage);
+                case PROVIDE_POWER -> {
+                    addProvider(ev.storage);
+                    if (providerCapacities.containsKey(ev.storage))
+                        updateProviderCapacity(ev.storage);
+                }
                 case RECEIVE_POWER -> addRequester(ev.storage);
             }
         } else {
@@ -497,7 +507,9 @@ public class EnergyService implements IEnergyService, IGridServiceProvider {
         if (ps != null) {
             if (ps.isAEPublicPowerStorage()) {
                 if (ps.getPowerFlow() != AccessRestriction.WRITE) {
-                    this.providerPowerSum -= ps.getAEMaxPower();
+                    Double counted = this.providerCapacities.remove(ps);
+                    if (counted != null)
+                        this.providerPowerSum -= counted;
                     this.globalAvailablePower -= ps.getAECurrentPower();
                 }
 
@@ -510,6 +522,12 @@ public class EnergyService implements IEnergyService, IGridServiceProvider {
         if (watcher != null) {
             watcher.reset();
         }
+    }
+
+    private void updateProviderCapacity(IAEPowerStorage provider) {
+        double capacity = provider.getAEMaxPower();
+        Double counted = this.providerCapacities.put(provider, capacity);
+        this.providerPowerSum += capacity - (counted == null ? 0 : counted);
     }
 
     private void addRequester(IAEPowerStorage requester) {
@@ -568,7 +586,7 @@ public class EnergyService implements IEnergyService, IGridServiceProvider {
                 var powerFlow = ps.getPowerFlow();
                 if (powerFlow.isAllowExtraction()) {
                     this.globalAvailablePower += ps.getAECurrentPower();
-                    this.providerPowerSum += ps.getAEMaxPower();
+                    updateProviderCapacity(ps);
                 }
 
                 addProvider(ps);

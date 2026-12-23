@@ -21,6 +21,7 @@ import appeng.api.config.AccessRestriction;
 import appeng.api.config.Actionable;
 import appeng.api.config.PowerMultiplier;
 import appeng.api.networking.energy.IAEPowerStorage;
+import appeng.api.networking.events.GridPowerStorageStateChanged;
 import appeng.me.AbstractGridNodeTest;
 import appeng.me.GridConnection;
 import appeng.me.InfinitePowerStorage;
@@ -123,6 +124,39 @@ class EnergyServiceTest extends AbstractGridNodeTest {
                 .isCloseTo(10, TOLERANCE);
         energyService.refreshPower();
         assertThat(energyService.getStoredPower()).isCloseTo(90, TOLERANCE);
+    }
+
+    /**
+     * A multiblock's power storage changes its capacity while its node stays on the grid.
+     */
+    @Test
+    void testProviderCapacityFollowsItsStorage() {
+        var capacity = new double[] { 100 };
+        var storage = new InfinitePowerStorage() {
+            @Override
+            public double getAEMaxPower() {
+                return capacity[0];
+            }
+
+            @Override
+            public double getAECurrentPower() {
+                return capacity[0];
+            }
+        };
+        var node = makeNode();
+        node.addService(IAEPowerStorage.class, storage);
+        var energyService = (EnergyService) node.getInternalGrid().getEnergyService();
+        var base = energyService.getMaxStoredPower() - 100;
+
+        capacity[0] = 1000;
+        energyService.storagePowerChangeHandler(
+                new GridPowerStorageStateChanged(storage, GridPowerStorageStateChanged.PowerEventType.PROVIDE_POWER));
+        assertThat(energyService.getMaxStoredPower()).isCloseTo(base + 1000, TOLERANCE);
+
+        // The amount that was counted leaves with the node, whatever the storage reports by then
+        capacity[0] = 0;
+        energyService.removeNode(node);
+        assertThat(energyService.getMaxStoredPower()).isLessThan(1000);
     }
 
     /**
