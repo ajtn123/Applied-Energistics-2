@@ -87,6 +87,9 @@ public class AETextField extends EditBox implements IResizableWidget, ITooltip {
     // the background we render.
     @Override
     public boolean isMouseOver(double mouseX, double mouseY) {
+        if (!isActive()) {
+            return false; // A hidden field must not take the clicks on what is shown in its place
+        }
         var bounds = getVisualBounds();
         return mouseX >= bounds.left && mouseX < bounds.right
                 && mouseY >= bounds.top && mouseY < bounds.bottom;
