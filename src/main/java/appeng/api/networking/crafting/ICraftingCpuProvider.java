@@ -49,6 +49,14 @@ public interface ICraftingCpuProvider extends IGridNodeService, IActionHost {
         return null;
     }
 
+    /**
+     * The co-processors of the CPU that {@link #offerCpu} would provision. Automatic selection asks the provider with
+     * the most of them first, or the one with the fewest if the request does not prefer speed.
+     */
+    default int getOfferedCoProcessors() {
+        return 0;
+    }
+
     default ManagedCpu createCpu(long storageBytes, int coProcessors, @Nullable Component name) {
         return new CraftingCPUCluster(this, storageBytes, coProcessors, name);
     }

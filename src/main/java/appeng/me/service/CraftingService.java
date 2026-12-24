@@ -433,7 +433,7 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
         }
 
         if (validCpusClusters.isEmpty()) {
-            var offered = requestMachineCpu(job, src);
+            var offered = requestMachineCpu(job, prioritizePower, src);
             if (offered != null) {
                 return offered;
             }
@@ -475,8 +475,13 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
     }
 
     @Nullable
-    private CraftingCPUCluster requestMachineCpu(ICraftingPlan job, IActionSource source) {
-        for (var entry : cpuProviders.entrySet()) {
+    private CraftingCPUCluster requestMachineCpu(ICraftingPlan job, boolean prioritizePower, IActionSource source) {
+        var providers = new ArrayList<>(cpuProviders.entrySet());
+        providers.sort((a, b) -> {
+            var order = Integer.compare(a.getValue().getOfferedCoProcessors(), b.getValue().getOfferedCoProcessors());
+            return prioritizePower ? -order : order;
+        });
+        for (var entry : providers) {
             var provider = entry.getValue();
             var node = entry.getKey();
             if (!node.isActive() || node != provider.getActionableNode()) {

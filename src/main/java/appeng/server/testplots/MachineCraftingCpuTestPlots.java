@@ -43,12 +43,18 @@ public final class MachineCraftingCpuTestPlots {
 
     private static final class Machine implements ICraftingCpuProvider {
         private final PlotTestHelper helper;
+        private final int coProcessors;
         private final LinkedHashSet<ManagedCpu> cpus = new LinkedHashSet<>();
         private IManagedGridNode node;
         private int changes;
 
         Machine(PlotTestHelper helper) {
+            this(helper, 1);
+        }
+
+        Machine(PlotTestHelper helper, int coProcessors) {
             this.helper = helper;
+            this.coProcessors = coProcessors;
         }
 
         void connect() {
@@ -88,11 +94,16 @@ public final class MachineCraftingCpuTestPlots {
         }
 
         @Override
+        public int getOfferedCoProcessors() {
+            return coProcessors;
+        }
+
+        @Override
         public ManagedCpu offerCpu(ICraftingPlan plan, IActionSource source) {
             if (!canOfferCpu(plan.bytes(), source)) {
                 return null;
             }
-            var cpu = createCpu(plan.bytes(), 1, Component.literal("On demand"));
+            var cpu = createCpu(plan.bytes(), coProcessors, Component.literal("On demand"));
             cpus.add(cpu);
             return cpu;
         }
@@ -145,6 +156,27 @@ public final class MachineCraftingCpuTestPlots {
                     })
                     .thenWaitUntil(() -> helper.check(!helper.getGrid(PROVIDER).getCraftingService()
                             .canOfferCpu(4096, source), "Disconnected machine still offering capacity"))
+                    .thenSucceed();
+        });
+    }
+
+    @TestPlot(value = "machine_crafting_cpu_prefers_co_processors", maxTicks = 400)
+    public static void preferCoProcessors(PlotBuilder plot) {
+        setup(plot);
+        plot.chest(CHEST);
+        plot.test(helper -> {
+            var machines = List.of(new Machine(helper, 2), new Machine(helper, 64), new Machine(helper, 8));
+            var job = new TestCraftingJob(helper, PROVIDER, AEItemKey.of(Items.OAK_PLANKS), 4);
+            helper.startSequence()
+                    .thenWaitUntil(() -> helper.assertGridOnline(PROVIDER))
+                    .thenExecute(() -> machines.forEach(Machine::connect))
+                    .thenWaitUntil(job::tickUntilStarted)
+                    .thenExecute(() -> {
+                        for (var machine : machines) {
+                            helper.assertEquals(PROVIDER, machine.coProcessors == 64 ? 1 : 0, machine.cpus.size());
+                            machine.node.destroy();
+                        }
+                    })
                     .thenSucceed();
         });
     }
