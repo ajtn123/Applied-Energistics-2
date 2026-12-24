@@ -40,11 +40,11 @@ class PatternProviderTargetCache {
     }
 
     @Nullable
-    PatternProviderTarget find(@Nullable MEStorage ownStorage) {
+    PatternProviderTarget find() {
         // our capability first: allows any storage channel
         var meStorage = cache.getCapability();
         if (meStorage != null) {
-            return meStorage == ownStorage ? null : new MEPatternProviderTarget(meStorage, src);
+            return new MEPatternProviderTarget(meStorage, src);
         }
 
         // otherwise fall back to the platform capability

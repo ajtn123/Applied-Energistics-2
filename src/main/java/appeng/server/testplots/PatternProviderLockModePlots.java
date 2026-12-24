@@ -271,8 +271,11 @@ public final class PatternProviderLockModePlots {
         testLockModeResult(plot);
     }
 
-    @TestPlot("pp_does_not_target_own_storage")
-    public static void testDoesNotTargetOwnStorage(PlotBuilder plot) {
+    /**
+     * An interface of the provider's own network is a target like any other, unless the two are directly connected.
+     */
+    @TestPlot("pp_targets_interface_of_own_network")
+    public static void testTargetsInterfaceOfOwnNetwork(PlotBuilder plot) {
         var origin = BlockPos.ZERO;
         var adjacentInterface = origin.east();
         plot.blockEntity(origin, AEBlocks.PATTERN_PROVIDER, host -> setupPatternProvider(host, LockCraftingMode.NONE));
@@ -293,7 +296,9 @@ public final class PatternProviderLockModePlots {
                     var node = helper.getGridNode(origin);
                     helper.check(!node.getInWorldConnections().containsKey(Direction.EAST),
                             "The fixture must reach the interface without a direct grid connection");
-                    helper.check(!pushPattern(getHost(helper)), "Provider routed a pattern back to its own storage");
+                    helper.check(pushPattern(getHost(helper)), "Provider refused an interface of its own network");
+                    var stock = helper.getGrid(origin).getStorageService().getInventory().getAvailableStacks();
+                    helper.assertEquals(adjacentInterface, 1L, stock.get(AEItemKey.of(Blocks.OAK_LOG)));
                 })
                 .thenSucceed());
     }

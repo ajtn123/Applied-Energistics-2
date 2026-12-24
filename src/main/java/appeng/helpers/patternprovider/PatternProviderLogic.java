@@ -603,16 +603,16 @@ public class PatternProviderLogic implements InternalInventoryHost, ICraftingPro
         }
 
         var cache = targetCaches[side.get3DDataValue()];
-        var grid = mainNode.getGrid();
-        var ownStorage = grid == null ? null : grid.getStorageService().getInventory();
         var destinations = cache.getDestinations();
         if (destinations == null) {
-            var adapter = cache.find(ownStorage);
+            var adapter = cache.find();
             if (adapter != null) {
                 targets.add(new PushTarget(side, adapter, Platform.getTickingBlockEntity(level, adjacent), null));
             }
             return;
         }
+        var grid = mainNode.getGrid();
+        var ownStorage = grid == null ? null : grid.getStorageService().getInventory();
         for (var destination : destinations) {
             var entity = destination.blockEntity();
             if (entity == thisBe || destination.storage() == ownStorage
