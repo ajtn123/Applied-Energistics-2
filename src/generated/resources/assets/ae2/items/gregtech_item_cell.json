@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ae2:item/greytech_fluid_cell",
+    "model": "ae2:item/gregtech_item_cell",
     "tints": [
       {
         "type": "minecraft:constant",

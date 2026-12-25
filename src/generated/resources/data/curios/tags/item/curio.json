@@ -2,8 +2,8 @@
   "values": [
     "ae2:wireless_terminal",
     "ae2:wireless_crafting_terminal",
-    "ae2:greytech_item_cell",
-    "ae2:greytech_fluid_cell",
+    "ae2:gregtech_item_cell",
+    "ae2:gregtech_fluid_cell",
     "ae2:portable_item_cell_1k",
     "ae2:portable_item_cell_4k",
     "ae2:portable_item_cell_16k",

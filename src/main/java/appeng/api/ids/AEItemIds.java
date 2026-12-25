@@ -77,8 +77,8 @@ public final class AEItemIds {
     public static final Identifier SPATIAL_CELL_16 = id("spatial_storage_cell_16");
     public static final Identifier SPATIAL_CELL_128 = id("spatial_storage_cell_128");
     public static final Identifier CREATIVE_CELL = id("creative_storage_cell");
-    public static final Identifier ISSUE_ITEM_CELL = id("greytech_item_cell");
-    public static final Identifier ISSUE_FLUID_CELL = id("greytech_fluid_cell");
+    public static final Identifier ISSUE_ITEM_CELL = id("gregtech_item_cell");
+    public static final Identifier ISSUE_FLUID_CELL = id("gregtech_fluid_cell");
     public static final Identifier PORTABLE_ITEM_CELL1K = id("portable_item_cell_1k");
     public static final Identifier PORTABLE_ITEM_CELL4K = id("portable_item_cell_4k");
     public static final Identifier PORTABLE_ITEM_CELL16K = id("portable_item_cell_16k");
