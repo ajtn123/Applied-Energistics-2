@@ -2,7 +2,7 @@
 
 [Applied Energistics 2](https://github.com/AppliedEnergistics/Applied-Energistics-2) is by AlgorithmX2, Team Applied Energistics and contributors. This fork is based on version 26.1.16-beta.
 
-GTOCEuM has modified it since December 11, 2026. The changes cover pattern providers, batch dispatch, interfaces, export buses, item and fluid P2P tunnels, storage mounts, terminals, machine-hosted crafting CPUs, brushable Sky Stone and the new ME Facility Management Terminal. They are under the licenses below. The source of a JAR is the commit it was built from in the [fork](https://github.com/ajtn123/Applied-Energistics-2).
+GTOCEuM has modified it since December 11, 2026. The changes cover pattern providers, batch dispatch, interfaces, export buses, item and fluid P2P tunnels, storage mounts, terminals, machine-hosted crafting CPUs, brushable Sky Stone, the Spatial Anchor's overlay and the new ME Facility Management Terminal. They are under the licenses below. The source of a JAR is the commit it was built from in the [fork](https://github.com/ajtn123/Applied-Energistics-2).
 
 ## Licenses
 

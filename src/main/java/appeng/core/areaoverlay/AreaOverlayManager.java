@@ -1,58 +1,38 @@
-/*
- * This file is part of Applied Energistics 2.
- * Copyright (c) 2021, TeamAppliedEnergistics, All rights reserved.
- *
- * Applied Energistics 2 is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Lesser General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * Applied Energistics 2 is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU Lesser General Public License for more details.
- *
- * You should have received a copy of the GNU Lesser General Public License
- * along with Applied Energistics 2.  If not, see <http://www.gnu.org/licenses/lgpl>.
- */
-
 package appeng.core.areaoverlay;
 
 import java.util.Collection;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 
 import appeng.api.util.DimensionalBlockPos;
 
 /**
- * This is based on the area render of https://github.com/TeamPneumatic/pnc-repressurized/
+ * Knows which areas the client shows in the level. The block entities that own the areas add and remove them.
  */
-public class AreaOverlayManager {
-    private final static AreaOverlayManager INSTANCE = new AreaOverlayManager();
+public final class AreaOverlayManager {
 
-    private final Map<DimensionalBlockPos, IAreaOverlayDataSource> visibleAreaOverlays = new HashMap<>();
+    private static final AreaOverlayManager INSTANCE = new AreaOverlayManager();
+
+    // In singleplayer, block entities also remove their areas on the server's thread
+    private final Map<DimensionalBlockPos, IAreaOverlayDataSource> areas = new ConcurrentHashMap<>();
+
+    private AreaOverlayManager() {
+    }
 
     public static AreaOverlayManager getInstance() {
         return INSTANCE;
     }
 
-    public void showArea(IAreaOverlayDataSource source) {
-        Objects.requireNonNull(source);
-
-        visibleAreaOverlays.put(source.getOverlaySourceLocation(), source);
+    public void showArea(IAreaOverlayDataSource area) {
+        areas.put(area.getOverlaySourceLocation(), area);
     }
 
-    public boolean isVisible(IAreaOverlayDataSource source) {
-        return visibleAreaOverlays.containsKey(source.getOverlaySourceLocation());
-    }
-
-    public void removeArea(IAreaOverlayDataSource source) {
-        visibleAreaOverlays.remove(source.getOverlaySourceLocation());
+    public void removeArea(IAreaOverlayDataSource area) {
+        areas.remove(area.getOverlaySourceLocation());
     }
 
     public Collection<IAreaOverlayDataSource> getVisible() {
-        return Collections.unmodifiableCollection(visibleAreaOverlays.values());
+        return Collections.unmodifiableCollection(areas.values());
     }
 }

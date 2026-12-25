@@ -37,25 +37,18 @@ public final class AERenderTypes {
                     .createRenderSetup());
 
     /**
-     * This is based on the area render of https://github.com/TeamPneumatic/pnc-repressurized/
+     * Lines along the edges of a shown area. They brighten what is behind them.
      */
-    public static final RenderType AREA_OVERLAY_FACE = RenderType.create(
-            "ae2_area_overlay_face",
-            RenderSetup.builder(AERenderPipelines.AREA_OVERLAY_FACE)
-                    .bufferSize(65535)
-                    .createRenderSetup());
+    public static final RenderType AREA_LINES = RenderType.create(
+            "ae2:area_lines",
+            RenderSetup.builder(AERenderPipelines.AREA_LINES).createRenderSetup());
 
-    public static final RenderType AREA_OVERLAY_LINE = RenderType.create(
-            "ae2_area_overlay_line",
-            RenderSetup.builder(AERenderPipelines.AREA_OVERLAY_LINE)
-                    .bufferSize(65535)
-                    .createRenderSetup());
-
-    public static final RenderType AREA_OVERLAY_LINE_OCCLUDED = RenderType.create(
-            "ae2_area_overlay_line_occluded",
-            RenderSetup.builder(AERenderPipelines.AREA_OVERLAY_LINE_OCCLUDED)
-                    .bufferSize(65535)
-                    .createRenderSetup());
+    /**
+     * The parts of {@link #AREA_LINES} that are behind blocks.
+     */
+    public static final RenderType AREA_LINES_BEHIND_BLOCK = RenderType.create(
+            "ae2:area_lines_behind_block",
+            RenderSetup.builder(AERenderPipelines.LINES_BEHIND_BLOCK).createRenderSetup());
 
     /**
      * The LEDs are only colored by their vertices, but the pipeline is based on the one of {@link RenderTypes#eyes},

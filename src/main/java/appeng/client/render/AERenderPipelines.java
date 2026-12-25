@@ -45,27 +45,12 @@ public final class AERenderPipelines {
             .withVertexFormat(DefaultVertexFormat.POSITION_COLOR, VertexFormat.Mode.QUADS)
             .build();
 
-    public static final RenderPipeline AREA_OVERLAY_FACE = RenderPipeline
-            .builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET, RenderPipelines.GLOBALS_SNIPPET)
-            .withLocation(AppEng.makeId("pipeline/area_overlay_face"))
-            .withVertexShader("core/position_color")
-            .withFragmentShader("core/position_color")
-            .withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-            .withDepthStencilState(new DepthStencilState(CompareOp.LESS_THAN_OR_EQUAL, false))
-            .withCull(false)
-            .withVertexFormat(DefaultVertexFormat.POSITION_COLOR_NORMAL, VertexFormat.Mode.QUADS)
-            .build();
-
-    public static final RenderPipeline AREA_OVERLAY_LINE = RenderPipeline.builder(RenderPipelines.LINES_SNIPPET)
-            .withLocation(AppEng.makeId("pipeline/area_overlay_line"))
-            .withDepthStencilState(DepthStencilState.DEFAULT)
+    /**
+     * Similar to {@link RenderPipelines#LINES}, but the lines add their color to what is behind them.
+     */
+    public static final RenderPipeline AREA_LINES = RenderPipelines.LINES.toBuilder()
+            .withLocation(AppEng.makeId("pipeline/area_lines"))
             .withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
-            .build();
-
-    public static final RenderPipeline AREA_OVERLAY_LINE_OCCLUDED = RenderPipeline
-            .builder(RenderPipelines.LINES_SNIPPET)
-            .withLocation(AppEng.makeId("pipeline/area_overlay_line_occluded"))
-            .withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN, false))
             .build();
 
     /**

@@ -296,8 +296,8 @@ public class AppEngClient extends AppEngBase {
 
         RenderBlockOutlineHook.install();
 
-        var areaOverlayRenderer = new AreaOverlayRenderer();
-        NeoForge.EVENT_BUS.register(areaOverlayRenderer);
+        NeoForge.EVENT_BUS.addListener(AreaOverlayRenderer::extract);
+        NeoForge.EVENT_BUS.addListener(AreaOverlayRenderer::render);
 
         modEventBus.addListener(this::registerPartRenderers);
         modEventBus.addListener(this::registerPartModelTypes);
@@ -557,6 +557,7 @@ public class AppEngClient extends AppEngBase {
 
     private void registerRenderPipelines(RegisterRenderPipelinesEvent event) {
         event.registerPipeline(AERenderPipelines.LINES_BEHIND_BLOCK);
+        event.registerPipeline(AERenderPipelines.AREA_LINES);
         event.registerPipeline(AERenderPipelines.LIGHTNING_FX);
         event.registerPipeline(AERenderPipelines.STORAGE_CELL_LEDS);
     }
