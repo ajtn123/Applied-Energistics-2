@@ -98,8 +98,8 @@ public interface MEStorage {
     }
 
     /**
-     * True if this external view's availability depends on live topology, for example when two
-     * sides share one physical inventory and only one side may advertise its contents.
+     * True if this external view's availability depends on live topology, for example when two sides share one physical
+     * inventory and only one side may advertise its contents.
      */
     default boolean requiresLiveAvailability() {
         return false;

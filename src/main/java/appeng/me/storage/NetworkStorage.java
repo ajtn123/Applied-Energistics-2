@@ -66,7 +66,8 @@ public class NetworkStorage implements MEStorage {
 
     private void changed(int delta) {
         mountCount += delta;
-        if (activity == null) activity = new MountActivity();
+        if (activity == null)
+            activity = new MountActivity();
         activity.record(System.nanoTime());
     }
 
