@@ -24,4 +24,6 @@ A Minecraft mod about Matter, Energy and using them to conquer the world...
     - [EminYILDIRIM](https://freesound.org/people/EminYILDIRIM/sounds/536108/) 
     - [![License](https://img.shields.io/badge/License-CC%20BY%204.0-yellow.svg?style=flat-square)](https://creativecommons.org/licenses/by/4.0/)
 
+The [notices](NOTICE.md) say which license a file has and what GTOCEuM changed.
+
 Thanks to all of the [contributors](https://github.com/AppliedEnergistics/Applied-Energistics-2/graphs/contributors)!
