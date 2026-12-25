@@ -254,16 +254,10 @@ neoForge.ideSyncTask generateModMetadata
 tasks.named('jar', Jar) {
     from(sourceSets.client.output)
     exclude '/.cache'
-    from('LICENSE') {
-        into 'META-INF/licenses'
-        rename { 'LGPL-3.0.txt' }
-    }
-    from('src/main/java/appeng/api/LICENSE') {
-        into 'META-INF/licenses'
-        rename { 'MIT-API.txt' }
-    }
-    from('LICENSES/GPL-3.0.txt') {
-        into 'META-INF/licenses'
+    into('META-INF/licenses') {
+        from('LICENSE') { rename { 'LGPL-3.0.txt' } }
+        from('src/main/java/appeng/api/LICENSE') { rename { 'MIT-API.txt' } }
+        from('LICENSES/GPL-3.0.txt')
     }
     from('guidebook') {
         into 'assets/ae2/ae2guide'
