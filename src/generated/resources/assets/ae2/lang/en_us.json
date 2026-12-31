@@ -357,7 +357,6 @@
   "gui.ae2.FacilityBusy": "Busy",
   "gui.ae2.FacilityConfig": "Configured",
   "gui.ae2.FacilityIdle": "Idle",
-  "gui.ae2.FacilityLocation": "%s  %s  %s",
   "gui.ae2.FacilityThaw": "Show all facilities",
   "gui.ae2.FacilityWorking": "Working",
   "gui.ae2.Fluids": "Fluids",

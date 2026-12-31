@@ -423,7 +423,6 @@
   "gui.ae2.FacilityBusy": "繁忙",
   "gui.ae2.FacilityThaw": "取消冻结并显示全部设施",
   "gui.ae2.FacilityConfig": "配置",
-  "gui.ae2.FacilityLocation": "%s  %s  %s",
   "gui.ae2.PatternEncoding": "样板编码",
   "gui.ae2.PatternEncoding.primary_processing_result_hint": "可以请求自动合成系统进行合成。",
   "gui.ae2.PatternEncoding.primary_processing_result_tooltip": "主产物",

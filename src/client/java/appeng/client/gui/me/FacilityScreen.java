@@ -18,6 +18,7 @@ import net.minecraft.gizmos.GizmoStyle;
 import net.minecraft.gizmos.Gizmos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.level.Level;
 
 import appeng.api.config.Settings;
 import appeng.api.networking.IFacility.Snapshot;
@@ -221,8 +222,13 @@ public class FacilityScreen extends AEBaseScreen<FacilityMenu> {
 
     private static Component location(Snapshot device) {
         var address = device.address();
-        return GuiText.FacilityLocation.text(address.pos().dimension().identifier().toString(),
-                address.pos().pos().toShortString(), address.side().map(side -> side.getName()).orElse(""));
+        var world = address.pos().dimension().identifier();
+        var place = GuiText.FacilityLocation.text(
+                Component.translatableWithFallback(world.toLanguageKey(Level.TRANSLATION_PREFIX), world.toString()),
+                address.pos().pos().toShortString());
+        return address.side()
+                .map(side -> GuiText.FacilitySide.text(place, Component.translatable("gui.ae2.side." + side.getName())))
+                .orElse(place);
     }
 
     private void locate(Snapshot device) {
