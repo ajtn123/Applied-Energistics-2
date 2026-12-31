@@ -179,8 +179,8 @@ public class CertusGrowthCategory extends ViewBasedCategory<CertusGrowthCategory
 
                     widgets.add(factory.unfilledArrow(centerX - 12, 30));
 
-                    var decayChancePct = 100 / BuddingCertusQuartzBlock.DECAY_CHANCE;
-                    widgets.add(factory.label(centerX, 50, ItemModText.DECAY_CHANCE.text(decayChancePct))
+                    widgets.add(factory.label(centerX, 50,
+                            ItemModText.DECAY_CHANCE.text("1/" + BuddingCertusQuartzBlock.DECAY_CHANCE))
                             .bodyText());
                 }
 
@@ -203,11 +203,11 @@ public class CertusGrowthCategory extends ViewBasedCategory<CertusGrowthCategory
             case BUDDING_QUARTZ_MOVING -> new View() {
                 @Override
                 public void buildSlots(IRecipeLayoutBuilder builder) {
-                    var slot1 = builder.addSlot(RecipeIngredientRole.INPUT, centerX - 40, 22)
+                    var slot1 = builder.addSlot(RecipeIngredientRole.INPUT, centerX - 40, 12)
                             .setBackground(slotBackground, -1, -1)
                             .addItemStacks(BUDDING_QUARTZ_VARIANTS);
 
-                    var slot2 = builder.addSlot(RecipeIngredientRole.OUTPUT, centerX + 40 - 18, 22)
+                    var slot2 = builder.addSlot(RecipeIngredientRole.OUTPUT, centerX + 40 - 18, 12)
                             .setBackground(slotBackground, -1, -1)
                             .addItemStacks(BUDDING_QUARTZ_DECAY_ORDER);
 
@@ -220,12 +220,14 @@ public class CertusGrowthCategory extends ViewBasedCategory<CertusGrowthCategory
                             .bodyText()
                             .maxWidth(getWidth()));
 
-                    widgets.add(factory.unfilledArrow(centerX - 12, 22));
+                    widgets.add(factory.unfilledArrow(centerX - 12, 12));
 
-                    widgets.add(factory.label(centerX, 42, ItemModText.SILK_TOUCH_PREVENTS_DECAY_FOR_IMPERFECT.text())
-                            .bodyText());
-                    widgets.add(factory.label(centerX, 53, ItemModText.SPATIAL_IO_NEVER_CAUSES_ANY_DECAY.text())
-                            .bodyText());
+                    widgets.add(factory.label(centerX, 31, ItemModText.SILK_TOUCH_PREVENTS_DECAY_FOR_IMPERFECT.text())
+                            .bodyText()
+                            .maxWidth(getWidth()));
+                    widgets.add(factory.label(centerX, 51, ItemModText.SPATIAL_IO_NEVER_CAUSES_ANY_DECAY.text())
+                            .bodyText()
+                            .maxWidth(getWidth()));
                 }
             };
             /*

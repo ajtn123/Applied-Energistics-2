@@ -61,7 +61,7 @@
   "ae2.rei_jei_integration.crank_description": "Подсоедините рукоятку к зарядному устройству, чтобы запитать его вручную.",
   "ae2.rei_jei_integration.crystal_growth_accelerators_effect": "Активированные ускорители роста кристаллов ускоряют рост соседних цветущих кварцев.",
   "ae2.rei_jei_integration.ctrl_click_to_craft": "CTRL + клик для создания недоступных предметов",
-  "ae2.rei_jei_integration.decay_chance": "Шанс %d%%",
+  "ae2.rei_jei_integration.decay_chance": "Шанс %s",
   "ae2.rei_jei_integration.encode_pattern": "Закодировать шаблон",
   "ae2.rei_jei_integration.entropy_manipulator_cool": "Охлаждение (%d AE)",
   "ae2.rei_jei_integration.entropy_manipulator_heat": "Нагрев (%d AE)",

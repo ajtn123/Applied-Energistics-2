@@ -76,7 +76,7 @@ public class StorageCellClientTooltipComponent implements ClientTooltipComponent
 
         var upgrades = tooltipComponent.upgrades();
         if (!upgrades.isEmpty()) {
-            guiGraphics.text(font, upgradesLabel, x, y + yoff, 0x7E7E7E, false);
+            guiGraphics.text(font, upgradesLabel, x, y + yoff, 0xFF7E7E7E, false);
         }
     }
 

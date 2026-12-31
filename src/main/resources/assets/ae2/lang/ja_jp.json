@@ -61,7 +61,7 @@
   "ae2.rei_jei_integration.crank_description": "手動で給電するにはチャージャーへクランクを接続します。",
   "ae2.rei_jei_integration.crystal_growth_accelerators_effect": "電力を供給した水晶成長加速器は、隣接する芽生えたクォーツの成長を加速させます。",
   "ae2.rei_jei_integration.ctrl_click_to_craft": "使用不可アイテムをクラフトするにはCTRLを押しながらクリック",
-  "ae2.rei_jei_integration.decay_chance": "%d%%の確率",
+  "ae2.rei_jei_integration.decay_chance": "%sの確率",
   "ae2.rei_jei_integration.encode_pattern": "エンコードパターン",
   "ae2.rei_jei_integration.entropy_manipulator_cool": "冷却 (%d AE)",
   "ae2.rei_jei_integration.entropy_manipulator_heat": "加熱 (%d AE)",

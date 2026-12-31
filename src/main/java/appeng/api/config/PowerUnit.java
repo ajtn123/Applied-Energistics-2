@@ -26,8 +26,9 @@ package appeng.api.config;
 import java.util.function.IntSupplier;
 
 import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.common.TranslatableEnum;
 
-public enum PowerUnit {
+public enum PowerUnit implements TranslatableEnum {
     AE("gui.ae2.units.appliedenergistics", "AE"), // Native Units - AE Energy
     FE("gui.ae2.units.fe", "FE"), // Forge Energy
     EU("gui.ae2.units.eu", "EU");
@@ -76,6 +77,11 @@ public enum PowerUnit {
 
     public Component textComponent() {
         return Component.translatable(unlocalizedName);
+    }
+
+    @Override
+    public Component getTranslatedName() {
+        return textComponent();
     }
 
     public String getSymbolName() {

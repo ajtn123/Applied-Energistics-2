@@ -23,17 +23,27 @@
 
 package appeng.api.config;
 
-public enum TerminalStyle {
+import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.common.TranslatableEnum;
 
-    SMALL(1),
-    MEDIUM(2),
-    TALL(3),
-    FULL(4);
+public enum TerminalStyle implements TranslatableEnum {
+
+    SMALL(1, "Small"),
+    MEDIUM(2, "Medium"),
+    TALL(3, "Tall"),
+    FULL(4, "Full");
 
     private final int multiplier;
+    private final String translationKey;
 
-    TerminalStyle(int multiplier) {
+    TerminalStyle(int multiplier, String name) {
         this.multiplier = multiplier;
+        this.translationKey = "gui.tooltips.ae2.TerminalStyle_" + name;
+    }
+
+    @Override
+    public Component getTranslatedName() {
+        return Component.translatable(translationKey);
     }
 
     public int getRows(int maxRows) {

@@ -12,6 +12,7 @@ import appeng.api.orientation.BlockOrientation;
 import appeng.api.stacks.AmountFormat;
 import appeng.client.api.renderer.parts.PartRenderer;
 import appeng.client.render.BlockEntityRenderHelper;
+import appeng.core.localization.GuiText;
 import appeng.parts.reporting.AbstractMonitorPart;
 
 public class MonitorRenderer implements PartRenderer<AbstractMonitorPart, MonitorRenderState> {
@@ -49,7 +50,7 @@ public class MonitorRenderer implements PartRenderer<AbstractMonitorPart, Monito
                 var amount = part.getAmount();
                 Component displayText;
                 if (amount == 0 && canCraft) {
-                    displayText = Component.literal("Craft");
+                    displayText = GuiText.Craft.text();
                 } else {
                     displayText = Component.literal(displayed.formatAmount(amount, AmountFormat.SLOT));
                 }

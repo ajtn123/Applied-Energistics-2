@@ -61,7 +61,7 @@
   "ae2.rei_jei_integration.crank_description": "Atașează maneta la un încărcător pentru a putea încărca manual.",
   "ae2.rei_jei_integration.crystal_growth_accelerators_effect": "Acceleratoarele de creştere a cristalelor accelerează creşterea cristalelor înfloritoare adiacente.",
   "ae2.rei_jei_integration.ctrl_click_to_craft": "CTRL + click pentru a creea obiecte indisponibile",
-  "ae2.rei_jei_integration.decay_chance": "%d%% șansă",
+  "ae2.rei_jei_integration.decay_chance": "%s șansă",
   "ae2.rei_jei_integration.encode_pattern": "Codare matriță",
   "ae2.rei_jei_integration.entropy_manipulator_cool": "Răcoare (%d AE)",
   "ae2.rei_jei_integration.entropy_manipulator_heat": "Căldură (%d AE)",

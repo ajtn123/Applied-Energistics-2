@@ -61,7 +61,7 @@
   "ae2.rei_jei_integration.crank_description": "將手搖柄安裝到充能器上即可手動供能。",
   "ae2.rei_jei_integration.crystal_growth_accelerators_effect": "通電的晶體催生器可以加速相鄰石英水晶芽床的生長。",
   "ae2.rei_jei_integration.ctrl_click_to_craft": "CTRL + 點擊 以合成缺少的物品",
-  "ae2.rei_jei_integration.decay_chance": "%d%% 機率",
+  "ae2.rei_jei_integration.decay_chance": "%s 機率",
   "ae2.rei_jei_integration.encode_pattern": "編碼樣板",
   "ae2.rei_jei_integration.entropy_manipulator_cool": "冷卻 (%d AE)",
   "ae2.rei_jei_integration.entropy_manipulator_heat": "加熱 (%d AE)",

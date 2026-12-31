@@ -61,7 +61,7 @@
   "ae2.rei_jei_integration.crank_description": "손잡이를 충전기에 부착해서 수동으로 전력을 공급할 수 있습니다.",
   "ae2.rei_jei_integration.crystal_growth_accelerators_effect": "수정 성장 가속기에 에너지를 공급해 인접한 싹 틔우는 석영의 성장을 더 빠르게 할 수 있습니다.",
   "ae2.rei_jei_integration.ctrl_click_to_craft": "현재 없는 아이템을 제작하려면 Ctrl + 클릭하세요",
-  "ae2.rei_jei_integration.decay_chance": "%d%%의 확률",
+  "ae2.rei_jei_integration.decay_chance": "%s의 확률",
   "ae2.rei_jei_integration.encode_pattern": "패턴 인코딩하기",
   "ae2.rei_jei_integration.entropy_manipulator_cool": "냉각 (%d AE)",
   "ae2.rei_jei_integration.entropy_manipulator_heat": "가열 (%d AE)",

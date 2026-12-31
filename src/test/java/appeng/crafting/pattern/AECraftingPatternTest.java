@@ -129,9 +129,9 @@ class AECraftingPatternTest {
         assertNull(decode(encodedTag));
         assertThat(getExtraTooltip(brokenPatternStack)).containsExactly(
                 "Invalid Pattern",
-                "Crafts: 1 x Stick",
-                "with: 1 x minecraft:does_not_exist",
-                " and 1 x Diamond",
+                "Crafts: 1 × Stick",
+                "with: 1 × minecraft:does_not_exist",
+                " and 1 × Diamond",
                 "Substitutes alternate items",
                 "Uses fluids directly",
                 "Recipe: ae2:test_recipe");

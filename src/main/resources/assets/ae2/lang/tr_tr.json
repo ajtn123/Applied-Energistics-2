@@ -61,7 +61,7 @@
   "ae2.rei_jei_integration.crank_description": "Crank'i bir şarj cihazına bağlayarak manuel olarak güç verin.",
   "ae2.rei_jei_integration.crystal_growth_accelerators_effect": "Güçlendirilmiş kristal büyüme hızlandırıcılar, bitişikteki tomurcuklanan kuvarsın büyümesini hızlandırır.",
   "ae2.rei_jei_integration.ctrl_click_to_craft": "CTRL + Tıkla ile mevcut olmayan öğeleri üret",
-  "ae2.rei_jei_integration.decay_chance": "%d%% şans",
+  "ae2.rei_jei_integration.decay_chance": "%s şans",
   "ae2.rei_jei_integration.encode_pattern": "Şablonu kodla",
   "ae2.rei_jei_integration.entropy_manipulator_cool": "Soğut (%d AE)",
   "ae2.rei_jei_integration.entropy_manipulator_heat": "Isıt (%d AE)",

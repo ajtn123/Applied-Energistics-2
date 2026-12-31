@@ -9,6 +9,7 @@ import appeng.api.integrations.igtooltip.TooltipBuilder;
 import appeng.api.integrations.igtooltip.TooltipContext;
 import appeng.api.integrations.igtooltip.providers.BodyProvider;
 import appeng.api.integrations.igtooltip.providers.ServerDataProvider;
+import appeng.core.localization.GuiText;
 import appeng.core.localization.InGameTooltip;
 import appeng.parts.p2p.MEP2PTunnelPart;
 import appeng.parts.p2p.P2PTunnelPart;
@@ -48,7 +49,7 @@ public final class P2PStateDataProvider implements BodyProvider<P2PTunnelPart>, 
             var freqTooltip = Platform.p2p().toColoredHexString(freq).withStyle(ChatFormatting.BOLD);
             if (serverData.contains(TAG_P2P_FREQUENCY_NAME)) {
                 var freqName = serverData.getStringOr(TAG_P2P_FREQUENCY_NAME, "");
-                freqTooltip = Component.literal(freqName).append(" (").append(freqTooltip).append(")");
+                freqTooltip = Component.literal(freqName).append(GuiText.Parentheses.text(freqTooltip));
             }
 
             tooltip.addLine(InGameTooltip.P2PFrequency.text(freqTooltip));

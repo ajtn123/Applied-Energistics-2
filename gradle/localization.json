@@ -446,8 +446,18 @@
  },
  {
   "for": "^en_us",
-  "find": "(?<=[a-z%][a-z0-9])(?<!Advanced)(?<!Attenuating)(?<!Hide)(?<! of) (?=(?:Cracked|Doped|Plated|Coated|Reinforced|Strengthened|Stabilized|Boosted|Resistant|Permeable|Based|Rich|Filled) (?:[A-Z]|%s))",
+  "find": "(?<=[a-z%][a-z0-9])(?<!Advanced)(?<!Attenuating)(?<!Hide)(?<! of) (?=(?:Cracked|Doped|Plated|Coated|Reinforced|Strengthened|Stabilized|Boosted|Resistant|Permeable|Based|Rich|Filled|Emitting|Grade|Regulated) (?:[A-Z]|%s))",
   "replace": "-"
+ },
+ {
+  "for": "^en_us",
+  "find": "(?<![A-Za-z])(Anti|Hyper|Non|Omni|Self|Semi|Ultra) (?=(?:Assembly|Entropy|Fine|Fluid|Healing|Humidifying|Lightweight|Photonic|Purpose|Reflector|Stable)(?![a-z]))",
+  "replace": "$1-"
+ },
+ {
+  "for": "^en_us",
+  "find": "(?<![A-Za-z])Nano Scale(?![a-z])",
+  "replace": "Nanoscale"
  },
  {
   "for": "^en_us",
@@ -681,12 +691,12 @@
  },
  {
   "for": "^zh_cn(?! material\\.)",
-  "find": "(?<![\\^√×*/+=A-Za-z0-9₀-₉])\\((?![^()]*(?:[×*+^=√]| / | - ))([^()]*[\\u3400-\\u9fff][^()]*)\\)(?!\\^)",
+  "find": "(?<![\\^√×*/+=A-Za-z0-9₀-₉])\\((?![^()]*(?:[×*+^=√]| / | - )|-?[\\d.]+, )([^()]*[\\u3400-\\u9fff][^()]*)\\)(?!\\^| [×/=] )",
   "replace": "（$1）"
  },
  {
   "for": "^zh_cn(?! material\\.)",
-  "find": "(?:(?<=[\\u3400-\\u9fff])|(?<=[\\u3400-\\u9fff][§&][0-9a-fk-or])|(?<=[\\u3400-\\u9fff][§&][0-9a-fk-or][§&][0-9a-fk-or])) ?\\((?![^()]*(?:[×*+^=√]| / | - ))([^()]*)\\)(?!\\^)",
+  "find": "(?:(?<=[\\u3400-\\u9fff])|(?<=[\\u3400-\\u9fff][§&][0-9a-fk-or])|(?<=[\\u3400-\\u9fff][§&][0-9a-fk-or][§&][0-9a-fk-or])) ?\\((?![^()]*(?:[×*+^=√]| / | - )|-?[\\d.]+, )([^()]*)\\)(?!\\^| [×/=] )",
   "replace": "（$1）"
  },
  {
@@ -771,12 +781,12 @@
  },
  {
   "for": "^en_us (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!quests\\.\\w+\\.\\w+\\.quest_desc|ars_nouveau\\.(?:page|\\w+_desc\\.))",
-  "find": "^(?![\\s\\S]*(?<!^\\d)(?<! [A-Z])(?<!Avg)(?<!Min)(?<!Max)(?<!e\\.g)(?<!i\\.e)(?<!vs)[.!?][\"\\')]?(?:§.)*\\s)([\\s\\S]*[^.…])\\.((?:§r)?)$",
+  "find": "^(?![\\s\\S]*(?<!^\\d)(?:(?<=%s [A-Z])|(?<![A-Za-z] [A-Z]))(?<!Avg)(?<!Min)(?<!Max)(?<!e\\.g)(?<!i\\.e)(?<!vs)[.!?][\"\\')]?(?:§.)*\\s)([\\s\\S]*[^.…])\\.((?:§r)?)$",
   "replace": "$1$2"
  },
  {
   "for": "^en_us (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!quests\\.\\w+\\.\\w+\\.quest_desc|ars_nouveau\\.(?:page|\\w+_desc\\.))(?!gtoceum_tooltips\\.story)",
-  "find": "^(?=[\\s\\S]*(?<!^\\d)(?<! [A-Z])(?<!Avg)(?<!Min)(?<!Max)(?<!e\\.g)(?<!i\\.e)(?<!vs)[.!?][\"\\')]?(?:§.)*\\s)([\\s\\S]*[\\w%])(?<!§\\w)((?:§r)?)$",
+  "find": "^(?=[\\s\\S]*(?<!^\\d)(?:(?<=%s [A-Z])|(?<![A-Za-z] [A-Z]))(?<!Avg)(?<!Min)(?<!Max)(?<!e\\.g)(?<!i\\.e)(?<!vs)[.!?][\"\\')]?(?:§.)*\\s)([\\s\\S]*[\\w%])(?<!§\\w)((?:§r)?)$",
   "replace": "$1.$2"
  },
  {

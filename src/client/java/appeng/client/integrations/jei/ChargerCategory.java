@@ -17,6 +17,7 @@ import appeng.client.integrations.jei.widgets.View;
 import appeng.client.integrations.jei.widgets.Widget;
 import appeng.client.integrations.jei.widgets.WidgetFactory;
 import appeng.core.definitions.AEBlocks;
+import appeng.core.localization.ItemModText;
 import appeng.recipes.AERecipeTypes;
 import appeng.recipes.handlers.ChargerRecipe;
 
@@ -85,8 +86,8 @@ public class ChargerCategory extends ViewBasedCategory<RecipeHolder<ChargerRecip
                         / CrankBlockEntity.POWER_PER_CRANK_TURN;
                 widgets.add(factory
                         .label(20, 35,
-                                Component.literal(
-                                        turns + " turns or " + ChargerBlockEntity.POWER_MAXIMUM_AMOUNT + " AE"))
+                                ItemModText.CHARGER_REQUIRED_POWER.text(turns,
+                                        ChargerBlockEntity.POWER_MAXIMUM_AMOUNT))
                         .bodyColor()
                         .noShadow()
                         .alignLeft());

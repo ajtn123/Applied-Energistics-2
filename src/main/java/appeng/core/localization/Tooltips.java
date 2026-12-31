@@ -224,11 +224,11 @@ public final class Tooltips {
         double fract = amount / num;
         String returned;
         if (fract < 10) {
-            returned = String.format(Locale.ROOT, "%.3f", fract);
+            returned = String.format(Locale.ROOT, "%,.3f", fract);
         } else if (fract < 100) {
-            returned = String.format(Locale.ROOT, "%.2f", fract);
+            returned = String.format(Locale.ROOT, "%,.2f", fract);
         } else {
-            returned = String.format(Locale.ROOT, "%.1f", fract);
+            returned = String.format(Locale.ROOT, "%,.1f", fract);
         }
         while (returned.endsWith("0")) {
             returned = returned.substring(0, returned.length() - 1);
@@ -278,7 +278,7 @@ public final class Tooltips {
 
     public static Amount getAmount(long amount) {
         if (amount < 10000) {
-            return new Amount(String.valueOf(amount), "");
+            return new Amount(NumberFormat.getInstance(Locale.ROOT).format(amount), "");
         } else {
             int i = 0;
             while (i < DECIMAL_NUMS.length && amount / DECIMAL_NUMS[i] >= 1000) {
@@ -290,7 +290,8 @@ public final class Tooltips {
 
     public static MaxedAmount getMaxedAmount(long amount, long max) {
         if (max < 10000) {
-            return new MaxedAmount(String.valueOf(amount), String.valueOf(max), "");
+            var format = NumberFormat.getInstance(Locale.ROOT);
+            return new MaxedAmount(format.format(amount), format.format(max), "");
         } else {
             int i = 0;
             while (max / DECIMAL_NUMS[i] >= 1000) {
@@ -366,7 +367,8 @@ public final class Tooltips {
     }
 
     public static MutableComponent ofUnformattedNumberWithRatioColor(long number, double ratio, boolean oneIsGreen) {
-        return Component.literal(NumberFormat.getInstance(Locale.ROOT).format(number)).withStyle(colorFromRatio(ratio, oneIsGreen));
+        return Component.literal(NumberFormat.getInstance(Locale.ROOT).format(number))
+                .withStyle(colorFromRatio(ratio, oneIsGreen));
     }
 
     public static MutableComponent ofBytes(long number) {
@@ -401,7 +403,7 @@ public final class Tooltips {
     private static MutableComponent ofNumber(MaxedAmount number) {
         boolean numberUnit = !number.digit().equals("0");
         return Component.literal(number.digit() + (numberUnit ? number.unit() : "")).withStyle(NUMBER_TEXT)
-                .append(Component.literal("/")
+                .append(Component.literal(" / ")
                         .withStyle(NORMAL_TOOLTIP_TEXT))
                 .append(number.maxDigit() + number.unit()).withStyle(NUMBER_TEXT);
     }
@@ -421,9 +423,7 @@ public final class Tooltips {
                 Tooltips.ofNumber(energy, max),
                 Tooltips.of(" "),
                 Tooltips.of(PowerUnit.AE),
-                Tooltips.of(" ("),
-                Tooltips.ofPercent(energy / max),
-                Tooltips.of(")"));
+                Tooltips.of(GuiText.Parentheses, Tooltips.ofPercent(energy / max)));
     }
 
     public static Component bytesUsed(long bytes, long max) {

@@ -100,9 +100,9 @@ class AEProcessingPatternTest {
         assertNull(decode(encodedTag));
         assertThat(getExtraTooltip(encodedTag)).containsExactly(
                 "Invalid Pattern",
-                "Produces: 1 x minecraft:does_not_exist",
-                "with: 1 x Torch",
-                " and 1 x Diamond");
+                "Produces: 1 × minecraft:does_not_exist",
+                "with: 1 × Torch",
+                " and 1 × Diamond");
     }
 
     /**
@@ -124,9 +124,9 @@ class AEProcessingPatternTest {
         assertNull(decode(encodedTag));
         assertThat(getExtraTooltip(encodedTag)).containsExactly(
                 "Invalid Pattern",
-                "Produces: 1 x minecraft:stick (some_mod:missing_chan)",
-                "with: 1 x minecraft:torch (some_mod:missing_chan)",
-                " and 1 x minecraft:diamond (some_mod:missing_chan)");
+                "Produces: 1 × minecraft:stick (some_mod:missing_chan)",
+                "with: 1 × minecraft:torch (some_mod:missing_chan)",
+                " and 1 × minecraft:diamond (some_mod:missing_chan)");
     }
 
     private List<String> getExtraTooltip(CompoundTag tag) {

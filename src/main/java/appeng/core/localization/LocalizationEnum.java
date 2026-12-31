@@ -18,11 +18,11 @@ public interface LocalizationEnum {
     }
 
     /**
-     * Whole numbers get thousands separators. Pass an ID as a string.
+     * Numbers get thousands separators and at most three decimals. Pass an ID as a string.
      */
     default MutableComponent text(Object... args) {
         return Component.translatable(getTranslationKey(), Arrays.stream(args)
-                .map(arg -> arg instanceof Integer || arg instanceof Long ? NumberFormat.getInstance(Locale.ROOT).format(arg) : arg)
+                .map(arg -> arg instanceof Number ? NumberFormat.getInstance(Locale.ROOT).format(arg) : arg)
                 .toArray());
     }
 

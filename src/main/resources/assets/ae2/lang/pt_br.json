@@ -61,7 +61,7 @@
   "ae2.rei_jei_integration.crank_description": "Encaixe a manivela em um carregador para alimentá-lo manualmente.",
   "ae2.rei_jei_integration.crystal_growth_accelerators_effect": "Aceleradores de Crescimento de Cristais aceleram o progresso de Drusas adjacentes.",
   "ae2.rei_jei_integration.ctrl_click_to_craft": "Ctrl + Clique para fabricar itens indisponíveis",
-  "ae2.rei_jei_integration.decay_chance": "%d%% de chance",
+  "ae2.rei_jei_integration.decay_chance": "%s de chance",
   "ae2.rei_jei_integration.encode_pattern": "Codificar Padrão",
   "ae2.rei_jei_integration.entropy_manipulator_cool": "Esfriar (%d AE)",
   "ae2.rei_jei_integration.entropy_manipulator_heat": "Esquentar (%d AE)",

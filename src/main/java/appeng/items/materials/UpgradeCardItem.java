@@ -20,6 +20,7 @@ package appeng.items.materials;
 
 import java.util.function.Consumer;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -55,7 +56,7 @@ public class UpgradeCardItem extends AEBaseItem {
 
         var supportedBy = Upgrades.getTooltipLinesForCard(this);
         if (!supportedBy.isEmpty()) {
-            lines.accept(ButtonToolTips.SupportedBy.text());
+            lines.accept(ButtonToolTips.SupportedBy.text().withStyle(ChatFormatting.GRAY));
             supportedBy.forEach(lines);
         }
     }

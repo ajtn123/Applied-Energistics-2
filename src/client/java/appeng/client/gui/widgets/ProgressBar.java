@@ -18,9 +18,11 @@
 
 package appeng.client.gui.widgets;
 
+import java.text.NumberFormat;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -104,8 +106,12 @@ public class ProgressBar extends AbstractWidget implements ITooltip {
         Component result = this.titleName != null ? this.titleName : Component.empty();
         return Arrays.asList(
                 result,
-                Component.literal(this.source.getCurrentProgress() + " ")
-                        .append(GuiText.Of.text().copy().append(" " + this.source.getMaxProgress())));
+                Component.literal(format(this.source.getCurrentProgress()) + " ")
+                        .append(GuiText.Of.text().append(" " + format(this.source.getMaxProgress()))));
+    }
+
+    private static String format(int progress) {
+        return NumberFormat.getInstance(Locale.ROOT).format(progress);
     }
 
     @Override

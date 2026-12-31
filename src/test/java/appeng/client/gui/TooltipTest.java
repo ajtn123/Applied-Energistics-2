@@ -56,8 +56,8 @@ class TooltipTest {
         assertThat(tooltip.getContent())
                 .extracting(Component::getString)
                 .containsExactly(
-                        "Condense Into Matter Balls",
-                        "256 per item");
+                        "Condense into Matter Balls",
+                        "256 items each");
     }
 
     @Test

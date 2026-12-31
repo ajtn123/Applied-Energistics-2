@@ -2,6 +2,7 @@ package appeng.items.tools.fluix;
 
 import java.util.function.Consumer;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -28,7 +29,8 @@ final class IntrinsicEnchantment {
 
         var registrylookup = registries.lookupOrThrow(Registries.ENCHANTMENT);
         registrylookup.get(enchantment).ifPresent(holder -> {
-            tooltipComponents.accept(GuiText.IntrinsicEnchant.text(Enchantment.getFullname(holder, level)));
+            tooltipComponents.accept(GuiText.IntrinsicEnchant.text(Enchantment.getFullname(holder, level))
+                    .withStyle(ChatFormatting.GRAY));
         });
     }
 

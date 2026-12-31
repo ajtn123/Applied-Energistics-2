@@ -170,7 +170,8 @@ public class SpatialStorageCommand implements ISubCommand {
             var profileId = IPlayerRegistry.getMapping(server).getProfileId(playerId);
 
             if (profileId == null) {
-                sendKeyValuePair(source, PlayerMessages.Owner.text(), PlayerMessages.UnknownAE2Player.text(String.valueOf(playerId)));
+                sendKeyValuePair(source, PlayerMessages.Owner.text(),
+                        PlayerMessages.UnknownAE2Player.text(String.valueOf(playerId)));
             } else {
                 ServerPlayer player = server.getPlayerList().getPlayer(profileId);
                 if (player != null) {

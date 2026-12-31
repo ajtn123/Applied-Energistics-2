@@ -223,9 +223,8 @@ public final class Upgrades {
                 Component main = base;
 
                 if (association.maxCount() > 1) {
-                    main = Tooltips.of(base, Tooltips.of(" ("),
-                            Tooltips.ofUnformattedNumber(association.maxCount()), Tooltips.of(")"));
-
+                    main = Tooltips.of(GuiText.CompatibleUpgrade, base,
+                            Tooltips.ofUnformattedNumber(association.maxCount()));
                 }
                 supportedTooltipLines.add(main);
             }

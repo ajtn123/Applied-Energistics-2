@@ -1,9 +1,14 @@
 package appeng.api.networking.pathing;
 
+import java.util.Locale;
+
+import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.common.TranslatableEnum;
+
 /**
  * Defines how AE2's channel capacities work.
  */
-public enum ChannelMode {
+public enum ChannelMode implements TranslatableEnum {
     /**
      * Cables carry infinite channels, effectively disabling pathfinding and channel requirements.
      */
@@ -32,6 +37,11 @@ public enum ChannelMode {
     ChannelMode(int adHocNetworkChannels, int cableCapacityFactor) {
         this.adHocNetworkChannels = adHocNetworkChannels;
         this.cableCapacityFactor = cableCapacityFactor;
+    }
+
+    @Override
+    public Component getTranslatedName() {
+        return Component.translatable("ae2.configuration.channels." + name().toLowerCase(Locale.ROOT));
     }
 
     /**

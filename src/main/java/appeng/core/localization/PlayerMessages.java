@@ -22,7 +22,7 @@ public enum PlayerMessages implements LocalizationEnum {
     AmmoDepleted("Ammo Depleted."),
     ChestCannotReadStorageCell("ME Chest cannot read the storage cell."),
     ChannelModeSet("Channel mode set to %s. Updated %d networks."),
-    ChannelModeCurrent("Current channel mode: %s"),
+    ChannelModeCurrent("Current Channel Mode: %s"),
     ClickToShowDetails("Click to show details"),
     ClickToTeleport("Click to teleport into plot"),
     CommunicationError("Error Communicating with Network."),

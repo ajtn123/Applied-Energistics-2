@@ -27,6 +27,7 @@ import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.widgets.CommonButtons;
 import appeng.client.gui.widgets.ProgressBar;
 import appeng.client.gui.widgets.ProgressBar.Direction;
+import appeng.core.localization.GuiText;
 import appeng.menu.implementations.VibrationChamberMenu;
 import appeng.util.Platform;
 
@@ -56,7 +57,8 @@ public class VibrationChamberScreen extends UpgradeableScreen<VibrationChamberMe
         var powerPerTick = this.menu.getPowerPerTick();
         var efficiency = this.menu.getFuelEfficiency();
         this.generationRateBar.setFullMsg(
-                Component.literal(Platform.formatPower(powerPerTick, true) + "\n" + "Eff: " + efficiency + "%"));
+                Component.literal(Platform.formatPower(powerPerTick, true) + "\n")
+                        .append(GuiText.Efficiency.text(efficiency)));
     }
 
     @Override

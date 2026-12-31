@@ -61,7 +61,7 @@
   "ae2.rei_jei_integration.crank_description": "Csatlakoztasd a hajtókart egy töltőhöz, hogy kézi energiát biztosíts neki.",
   "ae2.rei_jei_integration.crystal_growth_accelerators_effect": "Működő kristály növekedés gyorsítók felgyorsítják a mellettük lévő kvarc rügyek növekedését.",
   "ae2.rei_jei_integration.ctrl_click_to_craft": "CTRL + kattintás a nem elérhető tárgyak elkészítéséhez",
-  "ae2.rei_jei_integration.decay_chance": "%d%% esély",
+  "ae2.rei_jei_integration.decay_chance": "%s esély",
   "ae2.rei_jei_integration.encode_pattern": "Minta kódolása",
   "ae2.rei_jei_integration.entropy_manipulator_cool": "Hideg (%d AE)",
   "ae2.rei_jei_integration.entropy_manipulator_heat": "Meleg (%d AE)",
