@@ -174,9 +174,10 @@ public final class AEItems {
         return item(name, id, p -> new PortableCellItem(AEKeyType.fluids(), 18, MEStorageMenu.PORTABLE_FLUID_CELL_TYPE, tier, p.stacksTo(1), 0x80caff));
     }
 
-    public static final ItemDefinition<PortableCellItem> ISSUE_ITEM_CELL = item("GregTech™ Standard Issue Portable Item Cell", AEItemIds.ISSUE_ITEM_CELL,
+    // The names of the standard issue cells are in src/localization/.
+    public static final ItemDefinition<PortableCellItem> ISSUE_ITEM_CELL = item(null, AEItemIds.ISSUE_ITEM_CELL,
             p -> new PortableCellItem(AEKeyType.items(), 54, MEStorageMenu.PORTABLE_ITEM_CELL_TYPE, StorageTier.SIZE_1K, p.stacksTo(1), 0xff9200, true));
-    public static final ItemDefinition<PortableCellItem> ISSUE_FLUID_CELL = item("GregTech™ Standard Issue Portable Fluid Cell", AEItemIds.ISSUE_FLUID_CELL,
+    public static final ItemDefinition<PortableCellItem> ISSUE_FLUID_CELL = item(null, AEItemIds.ISSUE_FLUID_CELL,
             p -> new PortableCellItem(AEKeyType.fluids(), 18, MEStorageMenu.PORTABLE_FLUID_CELL_TYPE, StorageTier.SIZE_1K, p.stacksTo(1), 0xff9200, true));
 
     public static final ItemDefinition<PortableCellItem> PORTABLE_ITEM_CELL1K = makePortableItemCell(AEItemIds.PORTABLE_ITEM_CELL1K, StorageTier.SIZE_1K);

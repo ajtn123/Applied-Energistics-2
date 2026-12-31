@@ -18,6 +18,8 @@
 
 package appeng.core.localization;
 
+import org.jetbrains.annotations.Nullable;
+
 public enum ButtonToolTips implements LocalizationEnum {
     Amount("Amount: %d"),
     ActiveOnPulse("Activate once per pulse"),
@@ -97,8 +99,8 @@ public enum ButtonToolTips implements LocalizationEnum {
     InscriberSidenessSeparate(
             "Automation can access slots from specific sides. Top and bottom slots can be extracted from."),
     InterfaceBlockingMode("Blocking Mode"),
-    BlockingAnyContent("Wait until the destination inventory is empty before sending inputs."),
-    BlockingSamePattern("If the destination is occupied, only send the same pattern again."),
+    BlockingAnyContent,
+    BlockingSamePattern,
     InterfaceCraftingMode("Crafting Mode"),
     InterfaceSetStockAmount("Set amount to stock"),
     InterfaceTerminalDisplayMode("Display Mode"),
@@ -160,8 +162,8 @@ public enum ButtonToolTips implements LocalizationEnum {
     SubstitutionsOff("Substitutions Disabled"),
     SubstitutionsOn("Substitutions Enabled"),
     TerminalSettings("Terminal Settings"),
-    TerminalFreezeView("Freeze Inventory View"),
-    TerminalFreezeViewHint("Pause automatic inventory updates. Your transfers still refresh the view."),
+    TerminalFreezeView,
+    TerminalFreezeViewHint,
     TerminalStyle("Terminal Style"),
     TerminalStyle_Small("Small Centered Terminal"),
     TerminalStyle_Medium("Medium Centered Terminal"),
@@ -195,9 +197,15 @@ public enum ButtonToolTips implements LocalizationEnum {
     PlaceWirelessBooster("Increase range with Wireless Boosters"),
     ;
 
+    @Nullable
     private final String englishText;
 
-    ButtonToolTips(String englishText) {
+    /** The texts of GTOCEuM are in src/localization/, and the build adds them. */
+    ButtonToolTips() {
+        this(null);
+    }
+
+    ButtonToolTips(@Nullable String englishText) {
         this.englishText = englishText;
     }
 
@@ -206,6 +214,7 @@ public enum ButtonToolTips implements LocalizationEnum {
         return "gui.tooltips.ae2." + name();
     }
 
+    @Nullable
     @Override
     public String getEnglishText() {
         return englishText;

@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: MIT
+// Adds GTOCEuM's texts, src/localization/<mod ID>/<language>.json, to the language files of this mod.
+// GTOCEuM's `dev.ps1 port-lang` writes those files and this script. Edit the YAML in its localization/ instead.
+import groovy.json.JsonGenerator
+import groovy.json.JsonSlurper
+
+tasks.named('processResources', ProcessResources) {
+    def ours = fileTree('src/localization') { include '*/*.json' }
+    inputs.files(ours).withPropertyName('localization').withPathSensitivity(PathSensitivity.RELATIVE)
+    def output = destinationDir
+    doLast {
+        def json = new JsonGenerator.Options().disableUnicodeEscaping().build()
+        ours.each { file ->
+            def target = new File(output, "assets/${file.parentFile.name}/lang/${file.name}")
+            def texts = target.file ? new JsonSlurper().parse(target, 'UTF-8') : [:]
+            texts.putAll(new JsonSlurper().parse(file, 'UTF-8') as Map)
+            target.parentFile.mkdirs()
+            target.setText(json.toJson(texts), 'UTF-8')
+        }
+    }
+}

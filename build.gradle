@@ -489,3 +489,5 @@ tasks.named('jmh', RunJmh) {
         ]*.toString()
     } as CommandLineArgumentProvider)
 }
+
+apply from: 'gradle/localization.gradle'

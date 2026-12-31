@@ -164,33 +164,33 @@ public enum GuiText implements LocalizationEnum {
     PatternAccessTerminal("Pattern Access Terminal"),
     PatternAccessTerminalHint("Show Or Hide on Pattern Access Terminal."),
     PatternAccessTerminalShort("Pattern A. Terminal"),
-    CraftingCycle("Crafting cycle (click an ID to copy)  %s"),
-    FacilityTitle("Facilities"),
-    FacilityAll("All"),
+    CraftingCycle,
+    FacilityTitle,
+    FacilityAll,
     FacilityIdle("Idle"),
     FacilityWorking("Working"),
     FacilityBusy("Busy"),
-    FacilityActive("Working or busy"),
-    FacilityStatus("Activity · %s"),
-    FacilityJobs("Crafting jobs · %s"),
-    FacilityHasJobs("With jobs"),
-    FacilityNoJobs("Without jobs"),
-    FacilityFlow("Transfers · %s"),
-    FacilityIn("Into network"),
-    FacilityOut("Out of network"),
-    FacilityBoth("Both directions"),
-    FacilityFreeze("Save visible facilities"),
+    FacilityActive,
+    FacilityStatus,
+    FacilityJobs,
+    FacilityHasJobs,
+    FacilityNoJobs,
+    FacilityFlow,
+    FacilityIn,
+    FacilityOut,
+    FacilityBoth,
+    FacilityFreeze,
     FacilityThaw("Show all facilities"),
-    FacilityReset("Clear filters"),
+    FacilityReset,
     FacilityConfig("Configured"),
-    FacilityRate("%s in the last 10 seconds"),
-    FacilityOpen("Click to open controls"),
-    FacilityLocate("Right-click to locate"),
-    FacilityFilter("Click to filter by this resource"),
-    FacilityByType("Click the icon to filter by device type"),
-    FacilityScroll("Shift-scroll to see more resources"),
-    FacilityEmpty("No matching facilities"),
-    FacilityViewLimit("Narrow the list to %s facilities or fewer"),
+    FacilityRate,
+    FacilityOpen,
+    FacilityLocate,
+    FacilityFilter,
+    FacilityByType,
+    FacilityScroll,
+    FacilityEmpty,
+    FacilityViewLimit,
     FacilityLocation("%s  %s  %s"),
     PatternEncoding("Pattern Encoding"),
     Patterns("Patterns"),
@@ -308,6 +308,11 @@ public enum GuiText implements LocalizationEnum {
     private final String englishText;
 
     private final Component text;
+
+    /** The texts of GTOCEuM are in src/localization/, and the build adds them. */
+    GuiText() {
+        this(null);
+    }
 
     GuiText(@Nullable String englishText) {
         this.root = "gui.ae2";
