@@ -45,7 +45,7 @@ public final class AEEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<TinyTNTPrimedEntity>> TINY_TNT_PRIMED = create(
             "tiny_tnt_primed",
-            "Tiny TNT Primed",
+            "Primed Tiny TNT",
             TinyTNTPrimedEntity::new,
             MobCategory.MISC,
             builder -> builder.setTrackingRange(16).setUpdateInterval(4).setShouldReceiveVelocityUpdates(true));

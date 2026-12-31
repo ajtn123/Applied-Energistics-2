@@ -91,12 +91,12 @@ public class CraftingCPUScreen<T extends CraftingCPUMenu> extends CraftingTableS
                 final long etaInMilliseconds = TimeUnit.MILLISECONDS.convert(eta, TimeUnit.NANOSECONDS);
                 final String etaTimeText = DurationFormatUtils.formatDuration(etaInMilliseconds,
                         GuiText.ETAFormat.getLocal());
-                title = title.copy().append(" - " + etaTimeText);
+                title = title.copy().append(" · " + etaTimeText);
             }
         }
         // Mention that items can't be stored if applicable
         if (menu.isCantStoreItems()) {
-            title = title.copy().append(" - ").append(GuiText.CantStoreItems.text().withStyle(ChatFormatting.RED));
+            title = title.copy().append(" · ").append(GuiText.CantStoreItems.text().withStyle(ChatFormatting.RED));
         }
         setTextContent(TEXT_ID_DIALOG_TITLE, title);
 

@@ -42,7 +42,7 @@ public enum InGameTooltip implements LocalizationEnum {
     CraftingLockedByLackOfRedstoneSignal("Locked by lack of redstone signal"),
     CraftingLockedUntilPulse("Waiting for redstone pulse to unlock"),
     CraftingLockedUntilResult("Waiting for %s (%d) to unlock"),
-    P2PInputManyOutputs("Linked (Input Side) - %d Outputs"),
+    P2PInputManyOutputs("Linked (Input Side) · %d Outputs"),
     P2PInputOneOutput("Linked (Input Side)"),
     P2POutput("Linked (Output Side)"),
     P2PUnlinked("Unlinked"),

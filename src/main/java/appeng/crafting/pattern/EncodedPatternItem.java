@@ -148,10 +148,10 @@ public class EncodedPatternItem<T extends IPatternDetails> extends AEBaseItem {
 
         if (tooltip != null) {
             var label = Component.empty().append(tooltip.getOutputMethod())
-                    .append(": ").withStyle(ChatFormatting.GRAY);
+                    .append(GuiText.Colon.text()).withStyle(ChatFormatting.GRAY);
             var and = Component.literal(" ").append(GuiText.And.text())
                     .append(" ").withStyle(ChatFormatting.GRAY);
-            var with = GuiText.With.text().copy().append(": ").withStyle(ChatFormatting.GRAY);
+            var with = GuiText.With.text().copy().append(GuiText.Colon.text()).withStyle(ChatFormatting.GRAY);
 
             boolean first = true;
             for (var output : tooltip.getOutputs()) {
@@ -168,7 +168,7 @@ public class EncodedPatternItem<T extends IPatternDetails> extends AEBaseItem {
             for (var property : tooltip.getProperties()) {
                 if (property.value() != null) {
                     lines.accept(Component.empty().append(property.name())
-                            .append(Component.literal(": ").withStyle(ChatFormatting.GRAY))
+                            .append(GuiText.Colon.text().withStyle(ChatFormatting.GRAY))
                             .append(property.value()));
                 } else {
                     lines.accept(Component.empty().withStyle(ChatFormatting.GRAY).append(property.name()));
@@ -194,7 +194,7 @@ public class EncodedPatternItem<T extends IPatternDetails> extends AEBaseItem {
         if (amount > 0) {
             var amountInfo = Component.literal(amountType != null ? amountType.formatAmount(amount, AmountFormat.FULL)
                     : String.valueOf(amount));
-            return amountInfo.append(Component.literal(" x ").withStyle(ChatFormatting.GRAY)).append(displayName);
+            return amountInfo.append(Component.literal(" × ").withStyle(ChatFormatting.GRAY)).append(displayName);
         } else {
             return displayName;
         }

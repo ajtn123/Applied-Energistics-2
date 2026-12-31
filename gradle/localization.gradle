@@ -1,19 +1,39 @@
 // SPDX-License-Identifier: MIT
-// Adds GTOCEuM's texts, src/localization/<mod ID>/<language>.json, to the language files of this mod.
-// GTOCEuM's `dev.ps1 port-lang` writes those files and this script. Edit the YAML in its localization/ instead.
+// Adds GTOCEuM's texts, src/localization/<mod ID>/<language>.json, to the language files of this mod, and gives all
+// texts the format of localization.json. GTOCEuM's `dev.ps1 port-lang` writes those files and this script.
 import groovy.json.JsonGenerator
 import groovy.json.JsonSlurper
+import java.util.regex.Pattern
 
 tasks.named('processResources', ProcessResources) {
     def ours = fileTree('src/localization') { include '*/*.json' }
+    def format = file('gradle/localization.json')
     inputs.files(ours).withPropertyName('localization').withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file(format).withPropertyName('localizationFormat').withPathSensitivity(PathSensitivity.NONE)
     def output = destinationDir
     doLast {
         def json = new JsonGenerator.Options().disableUnicodeEscaping().build()
-        ours.each { file ->
-            def target = new File(output, "assets/${file.parentFile.name}/lang/${file.name}")
-            def texts = target.file ? new JsonSlurper().parse(target, 'UTF-8') : [:]
-            texts.putAll(new JsonSlurper().parse(file, 'UTF-8') as Map)
+        def files = new TreeSet(ours.collect { "${it.parentFile.name}/lang/${it.name}".toString() })
+        def assets = new File(output, 'assets')
+        assets.eachDir { mod ->
+            files.addAll(['en_us', 'zh_cn'].collect { "${mod.name}/lang/${it}.json".toString() })
+        }
+        def rules = new JsonSlurper().parse(format, 'UTF-8').collect {
+            [target: Pattern.compile(it.for), text: Pattern.compile(it.find), replacement: it.replace]
+        }
+        files.each { path ->
+            def target = new File(assets, path)
+            def texts = target.file ? new JsonSlurper().parse(target, 'UTF-8') as Map : [:]
+            def own = ours.find { path == "${it.parentFile.name}/lang/${it.name}" }
+            if (own) texts.putAll(new JsonSlurper().parse(own, 'UTF-8') as Map)
+            if (!texts) return
+            def language = target.name - '.json'
+            texts = texts.collectEntries { key, text ->
+                if (text instanceof String) rules.each { rule ->
+                    if (rule.target.matcher("$language $key").find()) text = rule.text.matcher(text).replaceAll(rule.replacement)
+                }
+                [key, text]
+            }
             target.parentFile.mkdirs()
             target.setText(json.toJson(texts), 'UTF-8')
         }

@@ -1,0 +1,792 @@
+[
+ {
+  "for": "",
+  "find": "(?<=\\S) {2,}(?=\\S)",
+  "replace": " "
+ },
+ {
+  "for": "",
+  "find": "(?:§r){2,}",
+  "replace": "§r"
+ },
+ {
+  "for": "",
+  "find": "(?<![A-Za-z0-9])MK-(?=[IVX]+(?![A-Za-z0-9]))",
+  "replace": "MK "
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)",
+  "find": " +(?=§r$)",
+  "replace": ""
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)",
+  "find": "^([^§]*)§r$",
+  "replace": "$1"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])ulv(?![a-z0-9])",
+  "find": "(?i)(?<![A-Za-z0-9_](?<!§.))(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?ULV(?! Voltage)(?![A-Za-z0-9_])(?:§[rf])?",
+  "replace": "§8ULV§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])ulv(?![a-z0-9])",
+  "find": "(?<![\\u3400-\\u9fff])(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?(Ultra Low Voltage|超低压)(?:§[rf])?",
+  "replace": "§8$1§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])lv(?![a-z0-9])",
+  "find": "(?i)(?<![A-Za-z0-9_](?<!§.))(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?LV(?! Voltage)(?![A-Za-z0-9_])(?:§[rf])?",
+  "replace": "§7LV§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])lv(?![a-z0-9])",
+  "find": "(?<![\\u3400-\\u9fff])(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?(Low Voltage|低压)(?:§[rf])?",
+  "replace": "§7$1§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])mv(?![a-z0-9])",
+  "find": "(?i)(?<![A-Za-z0-9_](?<!§.))(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?MV(?! Voltage)(?![A-Za-z0-9_])(?:§[rf])?",
+  "replace": "§bMV§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])mv(?![a-z0-9])",
+  "find": "(?<![\\u3400-\\u9fff])(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?(Medium Voltage|中压)(?:§[rf])?",
+  "replace": "§b$1§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])hv(?![a-z0-9])",
+  "find": "(?i)(?<![A-Za-z0-9_](?<!§.))(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?HV(?! Voltage)(?![A-Za-z0-9_])(?:§[rf])?",
+  "replace": "§6HV§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])hv(?![a-z0-9])",
+  "find": "(?<![\\u3400-\\u9fff])(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?(High Voltage|高压)(?:§[rf])?",
+  "replace": "§6$1§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])ev(?![a-z0-9])",
+  "find": "(?i)(?<![A-Za-z0-9_](?<!§.))(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?EV(?! Voltage)(?![A-Za-z0-9_])(?:§[rf])?",
+  "replace": "§5EV§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])ev(?![a-z0-9])",
+  "find": "(?<![\\u3400-\\u9fff])(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?(Extreme Voltage|超高压)(?:§[rf])?",
+  "replace": "§5$1§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])iv(?![a-z0-9])",
+  "find": "(?i)(?<![A-Za-z0-9_](?<!§.))(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?IV(?! Voltage)(?![A-Za-z0-9_])(?:§[rf])?",
+  "replace": "§9IV§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])iv(?![a-z0-9])",
+  "find": "(?<![\\u3400-\\u9fff])(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?(Insane Voltage|强导压)(?:§[rf])?",
+  "replace": "§9$1§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])luv(?![a-z0-9])",
+  "find": "(?i)(?<![A-Za-z0-9_](?<!§.))(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?LuV(?! Voltage)(?![A-Za-z0-9_])(?:§[rf])?",
+  "replace": "§dLuV§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])luv(?![a-z0-9])",
+  "find": "(?<![\\u3400-\\u9fff])(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?(Ludicrous Voltage|剧差压)(?:§[rf])?",
+  "replace": "§d$1§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])zpm(?![a-z0-9])",
+  "find": "(?i)(?<![A-Za-z0-9_](?<!§.))(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?ZPM(?! Voltage)(?![A-Za-z0-9_])(?:§[rf])?",
+  "replace": "§cZPM§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])zpm(?![a-z0-9])",
+  "find": "(?<![\\u3400-\\u9fff])(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?((?:Zero Point Module|ZPM) Voltage|零点压)(?:§[rf])?",
+  "replace": "§c$1§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])uv(?![a-z0-9])",
+  "find": "(?i)(?<![A-Za-z0-9_](?<!§.))(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?UV(?! Voltage)(?![A-Za-z0-9_])(?:§[rf])?",
+  "replace": "§3UV§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])uv(?![a-z0-9])",
+  "find": "(?<![\\u3400-\\u9fff])(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?(Ultimate Voltage|极限压)(?:§[rf])?",
+  "replace": "§3$1§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])uhv(?![a-z0-9])",
+  "find": "(?i)(?<![A-Za-z0-9_](?<!§.))(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?UHV(?! Voltage)(?![A-Za-z0-9_])(?:§[rf])?",
+  "replace": "§4UHV§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])uhv(?![a-z0-9])",
+  "find": "(?<![\\u3400-\\u9fff])(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?(Ultra High Voltage|极高压)(?:§[rf])?",
+  "replace": "§4$1§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])uev(?![a-z0-9])",
+  "find": "(?i)(?<![A-Za-z0-9_](?<!§.))(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?UEV(?! Voltage)(?![A-Za-z0-9_])(?:§[rf])?",
+  "replace": "§aUEV§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])uev(?![a-z0-9])",
+  "find": "(?<![\\u3400-\\u9fff])(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?(Ultra Excessive Voltage|极超压)(?:§[rf])?",
+  "replace": "§a$1§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])uiv(?![a-z0-9])",
+  "find": "(?i)(?<![A-Za-z0-9_](?<!§.))(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?UIV(?! Voltage)(?![A-Za-z0-9_])(?:§[rf])?",
+  "replace": "§2UIV§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])uiv(?![a-z0-9])",
+  "find": "(?<![\\u3400-\\u9fff])(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?(Ultra Immense Voltage|极巨压)(?:§[rf])?",
+  "replace": "§2$1§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])uxv(?![a-z0-9])",
+  "find": "(?i)(?<![A-Za-z0-9_](?<!§.))(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?UXV(?! Voltage)(?![A-Za-z0-9_])(?:§[rf])?",
+  "replace": "§eUXV§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])uxv(?![a-z0-9])",
+  "find": "(?<![\\u3400-\\u9fff])(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?(Ultra Extreme Voltage|极顶压)(?:§[rf])?",
+  "replace": "§e$1§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])opv(?![a-z0-9])",
+  "find": "(?i)(?<![A-Za-z0-9_](?<!§.))(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?OpV(?! Voltage)(?![A-Za-z0-9_])(?:§[rf])?",
+  "replace": "§9§lOpV§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])opv(?![a-z0-9])",
+  "find": "(?<![\\u3400-\\u9fff])(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?(Overpowered Voltage|过载压)(?:§[rf])?",
+  "replace": "§9§l$1§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])max(?![a-z0-9])",
+  "find": "(?i)(?<![A-Za-z0-9_](?<!§.))(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?MAX(?! Voltage)(?![A-Za-z0-9_])(?:§[rf])?",
+  "replace": "§c§lMAX§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)(?!\\w+\\.\\w+\\.(?:me_interface|speed_card)_)[\\w./]*(?<![a-z0-9])max(?![a-z0-9])",
+  "find": "(?<![\\u3400-\\u9fff])(?<!§[0-9a-fl])(?:§[0-9a-f](?:§l)?)?(Maximum Voltage|上限压)(?:§[rf])?",
+  "replace": "§c§l$1§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)",
+  "find": "(?<=§r) §f",
+  "replace": " "
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)",
+  "find": "(?<![A-Za-z0-9§,.-])(\\d[\\d,]*)A(?![A-Za-z0-9_])",
+  "replace": "$1§eA§r"
+ },
+ {
+  "for": "^zh_cn (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)",
+  "find": "(?<=\\d) ?安(?![全装培])(?:§r)?",
+  "replace": "§e安§r"
+ },
+ {
+  "for": " (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)",
+  "find": "(?<=\\d)(?=(?:\\d{3})+§e[A安])",
+  "replace": ","
+ },
+ {
+  "for": "^zh_cn (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)",
+  "find": "^((?:§.)+\\w+§r) ([\\d,]+)§eA§r ?",
+  "replace": "$2§e安§r$1"
+ },
+ {
+  "for": "^zh_cn (?=(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$)",
+  "find": "(?<=[A-Za-z]§r)(?=[A-Za-z])",
+  "replace": " "
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Abs(?![A-Za-z0-9])",
+  "replace": "ABS"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Atp(?![A-Za-z0-9])",
+  "replace": "ATP"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Cfc(?![A-Za-z0-9])",
+  "replace": "CFC"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Ctab(?![A-Za-z0-9])",
+  "replace": "CTAB"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Dmap(?![A-Za-z0-9])",
+  "replace": "DMAP"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Dna(?![A-Za-z0-9])",
+  "replace": "DNA"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Edta(?![A-Za-z0-9])",
+  "replace": "EDTA"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Euv(?![A-Za-z0-9])",
+  "replace": "EUV"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Fgm(?![A-Za-z0-9])",
+  "replace": "FGM"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Fpga(?![A-Za-z0-9])",
+  "replace": "FPGA"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Gui(?![A-Za-z0-9])",
+  "replace": "GUI"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Gwca(?![A-Za-z0-9])",
+  "replace": "GWCA"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Hpca(?![A-Za-z0-9])",
+  "replace": "HPCA"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Hsla(?![A-Za-z0-9])",
+  "replace": "HSLA"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Igbt(?![A-Za-z0-9])",
+  "replace": "IGBT"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Kpba(?![A-Za-z0-9])",
+  "replace": "KPBA"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Lpg(?![A-Za-z0-9])",
+  "replace": "LPG"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Mfpc(?![A-Za-z0-9])",
+  "replace": "MFPC"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Mox(?![A-Za-z0-9])",
+  "replace": "MOX"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Mui(?![A-Za-z0-9])",
+  "replace": "MUI"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Nhs(?![A-Za-z0-9])",
+  "replace": "NHS"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Nich(?![A-Za-z0-9])",
+  "replace": "NICH"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Paa(?![A-Za-z0-9])",
+  "replace": "PAA"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Pcb(?![A-Za-z0-9])",
+  "replace": "PCB"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Pcbs(?![A-Za-z0-9])",
+  "replace": "PCBS"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Peek(?![A-Za-z0-9])",
+  "replace": "PEEK"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Qd(?![A-Za-z0-9])",
+  "replace": "QD"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Ram(?![A-Za-z0-9])",
+  "replace": "RAM"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Ree(?![A-Za-z0-9])",
+  "replace": "REE"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Rf(?![A-Za-z0-9])",
+  "replace": "RF"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Rtm(?![A-Za-z0-9])",
+  "replace": "RTM"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Sdb(?![A-Za-z0-9])",
+  "replace": "SDB"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Sps(?![A-Za-z0-9])",
+  "replace": "SPS"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Uhtc(?![A-Za-z0-9])",
+  "replace": "UHTC"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Uu(?![A-Za-z0-9])",
+  "replace": "UU"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Xp(?![A-Za-z0-9])",
+  "replace": "XP"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Ybc(?![A-Za-z0-9])",
+  "replace": "YBC"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Ii(?![A-Za-z0-9])",
+  "replace": "II"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z0-9])Iii(?![A-Za-z0-9])",
+  "replace": "III"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<=\\w )And(?= )",
+  "replace": "and"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<=\\w )From(?= )",
+  "replace": "from"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<=\\w )Of(?= )",
+  "replace": "of"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<=\\w )The(?= )",
+  "replace": "the"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<=\\w )To(?= )",
+  "replace": "to"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<=\\w )With(?= )",
+  "replace": "with"
+ },
+ {
+  "for": "^en_us (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<![A-Za-z])(Calcium|Californium|Chromium|Copper|Helium|Iron|Nickel|Plutonium|Titanium|Uranium|Ytterbium|Zinc) (\\d{1,3})(?!\\d)",
+  "replace": "$1-$2"
+ },
+ {
+  "for": "^en_us",
+  "find": "(?<![A-Za-z])Ultra (?=(?:High|Low)[ -](?:Pressure|Energy|Temperature|Performance|Power|Density|Speed|Purity|Quality|Strength|Frequency|Precision|Capacity|Entropy|Octane)(?![a-z]))",
+  "replace": "Ultra-"
+ },
+ {
+  "for": "^en_us",
+  "find": "(?<![A-Za-z])(High|Low|Medium) (?=(?:Pressure|Energy|Temperature|Performance|Power|Density|Speed|Purity|Quality|Strength|Frequency|Precision|Capacity|Entropy|Octane) (?:[A-Z(]|%s))",
+  "replace": "$1-"
+ },
+ {
+  "for": "^en_us",
+  "find": "(?<=[a-z%][a-z0-9])(?<!Advanced)(?<!Attenuating)(?<!Hide)(?<! of) (?=(?:Cracked|Doped|Plated|Coated|Reinforced|Strengthened|Stabilized|Boosted|Resistant|Permeable|Based|Rich|Filled) (?:[A-Z]|%s))",
+  "replace": "-"
+ },
+ {
+  "for": "^en_us",
+  "find": "(?<![A-Za-z])([Aa])luminum(?![a-z])",
+  "replace": "$1luminium"
+ },
+ {
+  "for": "^en_us",
+  "find": "(?<![A-Za-z])([Cc])esium(?![a-z])",
+  "replace": "$1aesium"
+ },
+ {
+  "for": "^en_us",
+  "find": "(?<![A-Za-z])([Gg])rey(?![a-z])",
+  "replace": "$1ray"
+ },
+ {
+  "for": "^zh_cn",
+  "find": "(?<!鼠标)右键(?:单击|点击)",
+  "replace": "右击"
+ },
+ {
+  "for": "^zh_cn",
+  "find": "(?<!鼠标)左键(?:单击|点击)",
+  "replace": "左击"
+ },
+ {
+  "for": "^zh_cn",
+  "find": "单击",
+  "replace": "点击"
+ },
+ {
+  "for": "^zh_cn",
+  "find": "[几机]率",
+  "replace": "概率"
+ },
+ {
+  "for": "^zh_cn",
+  "find": "储存",
+  "replace": "存储"
+ },
+ {
+  "for": "",
+  "find": "(?<![A-Za-z0-9])SHIFT(?![A-Za-z0-9])",
+  "replace": "Shift"
+ },
+ {
+  "for": "",
+  "find": "(?<![A-Za-z0-9])CTRL(?![A-Za-z0-9])",
+  "replace": "Ctrl"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?:(?<=\\d)(?<![§&]\\d)|(?<=%[sd])|(?<=\\$s))(?=(?:[§&][0-9a-fk-or])*(?:mB|EU|CWU|FE|AE|RF|XP|RPM|[kMG]?eV|[kM]?W|kPa|[kn]?m|[mnµ]?s|[AV]|AU|°C|ticks?|seconds?|minutes?|blocks?)(?!\\w))",
+  "replace": " "
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!quests)",
+  "find": "(?:(?<=\\d)(?<![§&]\\d)|(?<=%[sd])|(?<=\\$s))(?=K(?!\\w))",
+  "replace": " "
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<=\\d) ?(?:℃|° ?C(?!\\w)|C(?!\\w))",
+  "replace": " °C"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<=\\d) ?mb(?!\\w)|(?:(?<=\\d)|(?<=%[sd])) ?L(?!\\w)",
+  "replace": " mB"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!gtceu\\.placeholder)(?!gtceu\\.machine\\.\\w+\\.tooltip$)",
+  "find": "(?<![§&])(?<![\\w.#,](?<![§&].))(?<![A-Za-z]-)(\\d+)(\\d{3})(?=(?:,\\d{3})*(?:x(?!\\w)|(?!\\w)))",
+  "replace": "$1,$2"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!gtceu\\.placeholder)(?!gtceu\\.machine\\.\\w+\\.tooltip$)",
+  "find": "(?<![§&])(?<![\\w.#,](?<![§&].))(?<![A-Za-z]-)(\\d+)(\\d{3})(?=(?:,\\d{3})*(?:x(?!\\w)|(?!\\w)))",
+  "replace": "$1,$2"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!gtceu\\.placeholder)(?!gtceu\\.machine\\.\\w+\\.tooltip$)",
+  "find": "(?<![§&])(?<![\\w.#,](?<![§&].))(?<![A-Za-z]-)(\\d+)(\\d{3})(?=(?:,\\d{3})*(?:x(?!\\w)|(?!\\w)))",
+  "replace": "$1,$2"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!gtceu\\.placeholder)(?!gtceu\\.machine\\.\\w+\\.tooltip$)",
+  "find": "(?<![§&])(?<![\\w.#,](?<![§&].))(?<![A-Za-z]-)(\\d+)(\\d{3})(?=(?:,\\d{3})*(?:x(?!\\w)|(?!\\w)))",
+  "replace": "$1,$2"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!gtceu\\.placeholder)(?!gtceu\\.machine\\.\\w+\\.tooltip$)",
+  "find": "(?<![§&])(?<![\\w.#,](?<![§&].))(?<![A-Za-z]-)(\\d+)(\\d{3})(?=(?:,\\d{3})*(?:x(?!\\w)|(?!\\w)))",
+  "replace": "$1,$2"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!gtceu\\.placeholder)(?!gtceu\\.machine\\.\\w+\\.tooltip$)",
+  "find": "(?<![§&])(?<![\\w.#,](?<![§&].))(?<![A-Za-z]-)(\\d+)(\\d{3})(?=(?:,\\d{3})*(?:x(?!\\w)|(?!\\w)))",
+  "replace": "$1,$2"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?:(?<=\\d)|(?<=%[sd])|(?<=\\$s))×(?=\\d|%)",
+  "replace": "x"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?:(?<=^)|(?<=[\\s（(：:，,；;]))×(?=\\d|%)",
+  "replace": "x"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?:(?<=[)）A-Za-z\\d%])|(?<=[\\u3400-\\u9fff]))×(?=\\S)|(?<=\\S)×(?=[(（A-Za-z]|[\\u3400-\\u9fff])",
+  "replace": " × "
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<=\\d)(?<!\\d-\\d)(?<![A-Z]\\d\\.\\d)-(?=\\d+(?![\\d-]))|(?<=%s)-(?=%s)|(?:(?<=\\d)|(?<=%s)) ?[~～] ?(?=\\d|%s)",
+  "replace": "–"
+ },
+ {
+  "for": "^en_us (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(-\\d+)–(?=-?\\d)",
+  "replace": "$1 to "
+ },
+ {
+  "for": "^zh_cn (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(-\\d+)–(?=-?\\d)",
+  "replace": "$1 至 "
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<=[\\s)}）])->(?=\\s)",
+  "replace": "→"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "^(?!%)(?=[^§]*[^§\\s][^§]*§[0-9a-f].*?§7)",
+  "replace": "§7"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(§[0-9a-f](?:§[k-o])*)([^§%]*(?:%%[^§%]*)*%(?:\\d\\$)?[,.\\d]*[sdf](?:%%)?)(?=[^§%]*[^§%\\s])(?!§)",
+  "replace": "$1$2$1"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(§[0-9a-f](?:§[k-o])*)([^§%]*(?:%%[^§%]*)*%(?:\\d\\$)?[,.\\d]*[sdf](?:%%)?)(?=[^§%]*[^§%\\s])(?!§)",
+  "replace": "$1$2$1"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(§[0-9a-f](?:§[k-o])*)([^§%]*(?:%%[^§%]*)*%(?:\\d\\$)?[,.\\d]*[sdf](?:%%)?)(?=[^§%]*[^§%\\s])(?!§)",
+  "replace": "$1$2$1"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(§[0-9a-f](?:§[k-o])*)([^§%]*(?:%%[^§%]*)*%(?:\\d\\$)?[,.\\d]*[sdf](?:%%)?)(?=[^§%]*[^§%\\s])(?!§)",
+  "replace": "$1$2$1"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(§[0-9a-f](?:§[k-o])*)([^§%]*(?:%%[^§%]*)*%(?:\\d\\$)?[,.\\d]*[sdf](?:%%)?)(?=[^§%]*[^§%\\s])(?!§)",
+  "replace": "$1$2$1"
+ },
+ {
+  "for": " (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(§[0-9a-f](?:§[k-o])*)([^§%]*(?:%%[^§%]*)*%(?:\\d\\$)?[,.\\d]*[sdf](?:%%)?)(?=[^§%]*[^§%\\s])(?!§)",
+  "replace": "$1$2$1"
+ },
+ {
+  "for": "^en_us",
+  "find": "[‘’]",
+  "replace": "'"
+ },
+ {
+  "for": "^en_us",
+  "find": "[“”]",
+  "replace": "\""
+ },
+ {
+  "for": "^en_us (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!gtceu\\.placeholder)",
+  "find": "(?<![A-Za-z0-9])'([^'\"\\s][^'\"\\n]*)'(?![A-Za-z])",
+  "replace": "\"$1\""
+ },
+ {
+  "for": "^en_us",
+  "find": "\\.{3}",
+  "replace": "…"
+ },
+ {
+  "for": "^en_us",
+  "find": "(?<=[\\w)%\"]) +(?=[,.;:!?](?:\\s|$))",
+  "replace": ""
+ },
+ {
+  "for": "^zh_cn",
+  "find": "\\.{3}|(?<!…)…(?!…)",
+  "replace": "……"
+ },
+ {
+  "for": "^zh_cn",
+  "find": "[「『]",
+  "replace": "“"
+ },
+ {
+  "for": "^zh_cn",
+  "find": "[」』]",
+  "replace": "”"
+ },
+ {
+  "for": "^zh_cn (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!gtceu\\.placeholder)",
+  "find": "(?<![A-Za-z0-9])'([^']*)'",
+  "replace": "“$1”"
+ },
+ {
+  "for": "^zh_cn (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!gtceu\\.placeholder)",
+  "find": "(?<!\\{)\"([^\"]*)\"(?=[^\"]*(?:\"[^\"]*\"[^\"]*)*$)",
+  "replace": "“$1”"
+ },
+ {
+  "for": "^zh_cn",
+  "find": "您",
+  "replace": "你"
+ },
+ {
+  "for": "^zh_cn",
+  "find": "(?:(?<=\\d)|(?<=%[sd])|(?<=每)) ?((?:[§&][0-9a-fk-or])*)ticks?(?!\\w)(?: +(?=(?:[§&][0-9a-fk-or])*[\\u3400-\\u9fff]))?",
+  "replace": "$1刻"
+ },
+ {
+  "for": "^zh_cn(?! material\\.)",
+  "find": "(?<![\\^√×*/+=A-Za-z0-9₀-₉])\\((?![^()]*(?:[×*+^=√]| / | - ))([^()]*[\\u3400-\\u9fff][^()]*)\\)(?!\\^)",
+  "replace": "（$1）"
+ },
+ {
+  "for": "^zh_cn(?! material\\.)",
+  "find": "(?:(?<=[\\u3400-\\u9fff])|(?<=[\\u3400-\\u9fff][§&][0-9a-fk-or])|(?<=[\\u3400-\\u9fff][§&][0-9a-fk-or][§&][0-9a-fk-or])) ?\\((?![^()]*(?:[×*+^=√]| / | - ))([^()]*)\\)(?!\\^)",
+  "replace": "（$1）"
+ },
+ {
+  "for": "^zh_cn",
+  "find": "(?:(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】])|(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】][§&][0-9a-fk-or])|(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】][§&][0-9a-fk-or][§&][0-9a-fk-or])) *, *| *, *(?=(?:[§&][0-9a-fk-or])*[\\u3400-\\u9fff])",
+  "replace": "，"
+ },
+ {
+  "for": "^zh_cn",
+  "find": "((?:min|max)\\([^()，]*)，",
+  "replace": "$1, "
+ },
+ {
+  "for": "^zh_cn",
+  "find": "((?:min|max)\\([^()，]*)，",
+  "replace": "$1, "
+ },
+ {
+  "for": "^zh_cn",
+  "find": "((?:min|max)\\([^()，]*)，",
+  "replace": "$1, "
+ },
+ {
+  "for": "^zh_cn",
+  "find": "(?:(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】])|(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】][§&][0-9a-fk-or])|(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】][§&][0-9a-fk-or][§&][0-9a-fk-or])) *; *| *; *(?=(?:[§&][0-9a-fk-or])*[\\u3400-\\u9fff])",
+  "replace": "；"
+ },
+ {
+  "for": "^zh_cn",
+  "find": "(?:(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】])|(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】][§&][0-9a-fk-or])|(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】][§&][0-9a-fk-or][§&][0-9a-fk-or])) *: *| *: *(?=(?:[§&][0-9a-fk-or])*[\\u3400-\\u9fff])",
+  "replace": "："
+ },
+ {
+  "for": "^zh_cn",
+  "find": "(?:(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】])|(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】][§&][0-9a-fk-or])|(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】][§&][0-9a-fk-or][§&][0-9a-fk-or])) *!(?!=)",
+  "replace": "！"
+ },
+ {
+  "for": "^zh_cn",
+  "find": "(?:(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】])|(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】][§&][0-9a-fk-or])|(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】][§&][0-9a-fk-or][§&][0-9a-fk-or])) *\\?",
+  "replace": "？"
+ },
+ {
+  "for": "^zh_cn",
+  "find": "(?:(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】])|(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】][§&][0-9a-fk-or])|(?<=[\\u3400-\\u9fff，。：；！？、（）“”《》【】][§&][0-9a-fk-or][§&][0-9a-fk-or]))\\.(?=\\s|$)",
+  "replace": "。"
+ },
+ {
+  "for": "^zh_cn",
+  "find": "(?<=\\S) +(?=[，。：；！？、）”])|(?<=[，。：；！？、（“]) +",
+  "replace": ""
+ },
+ {
+  "for": "^zh_cn",
+  "find": "(?<=[^\\s·|]) +(?=（)|(?<=）) +(?![·|→])",
+  "replace": ""
+ },
+ {
+  "for": "^zh_cn (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<=[\\u3400-\\u9fff])((?:[§&][0-9a-fk-or])*) +((?:[§&][0-9a-fk-or])*)(?=[A-Za-z0-9])",
+  "replace": "$1$2"
+ },
+ {
+  "for": "^zh_cn (?=(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<=[A-Za-z0-9])(?<![§&][0-9a-fk-or])((?:[§&][0-9a-fk-or])*) +((?:[§&][0-9a-fk-or])*)(?=[\\u3400-\\u9fff])",
+  "replace": "$1$2"
+ },
+ {
+  "for": "^zh_cn (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<=[\\u3400-\\u9fff])((?:[§&][0-9a-fk-or])*) *((?:[§&][0-9a-fk-or])*)(?=(?:[A-Za-z0-9]|[+±~<>≥≤]\\d|%(?:\\d\\$)?[,.\\d]*[df]|%(?:\\d\\$)?s(?:[§&][0-9a-fk-or])*(?: ?(?:mB|EU|CWU|FE|AE|RF|XP|RPM|[kMG]?eV|[kM]?W|kPa|[kn]?m|[mnµ]?s|[AV]|AU|°C|ticks?|seconds?|minutes?|blocks?|[KLt])(?!\\w)| ?%%| ?(?:微秒|毫秒|分钟|小时|字节|线程|[个秒枚份台倍座层批件题颗张支桶]|刻(?!录)|格(?!式)|级(?!联)|次(?!数)|项(?!目)|天(?!线|文)|条(?!件)|处(?!于|理)|名(?!称|字)|种(?!子|类)|关(?!闭|卡)|年(?!代)|页(?!面)|星(?!球|系)|只(?!能|有)|块(?!状)|组(?!件|合|成)|点(?!击)|分(?!解|离|配|布))| ?[/–×x] ?%)))",
+  "replace": " $1$2"
+ },
+ {
+  "for": "^zh_cn (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?<=[A-Za-z0-9%°²³⁺⁻])(?<![§&][0-9a-fk-or])(?<!%s)(?<!\\$s)((?:[§&][0-9a-fk-or])*) *((?:[§&][0-9a-fk-or])*)(?=[\\u3400-\\u9fff])",
+  "replace": "$1$2 "
+ },
+ {
+  "for": "^zh_cn (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))",
+  "find": "(?:(?<=%s)|(?<=\\$s))((?:[§&][0-9a-fk-or])*) *((?:[§&][0-9a-fk-or])*)(?=微秒|毫秒|分钟|小时|字节|线程|[个秒枚份台倍座层批件题颗张支桶]|刻(?!录)|格(?!式)|级(?!联)|次(?!数)|项(?!目)|天(?!线|文)|条(?!件)|处(?!于|理)|名(?!称|字)|种(?!子|类)|关(?!闭|卡)|年(?!代)|页(?!面)|星(?!球|系)|只(?!能|有)|块(?!状)|组(?!件|合|成)|点(?!击)|分(?!解|离|配|布))",
+  "replace": "$1$2 "
+ },
+ {
+  "for": "^en_us (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!quests\\.\\w+\\.\\w+\\.quest_desc|ars_nouveau\\.(?:page|\\w+_desc\\.))",
+  "find": "^(?![\\s\\S]*(?<!^\\d)(?<! [A-Z])(?<!Avg)(?<!Min)(?<!Max)(?<!e\\.g)(?<!i\\.e)(?<!vs)[.!?][\"\\')]?(?:§.)*\\s)([\\s\\S]*[^.…])\\.((?:§r)?)$",
+  "replace": "$1$2"
+ },
+ {
+  "for": "^en_us (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!quests\\.\\w+\\.\\w+\\.quest_desc|ars_nouveau\\.(?:page|\\w+_desc\\.))(?!gtoceum_tooltips\\.story)",
+  "find": "^(?=[\\s\\S]*(?<!^\\d)(?<! [A-Z])(?<!Avg)(?<!Min)(?<!Max)(?<!e\\.g)(?<!i\\.e)(?<!vs)[.!?][\"\\')]?(?:§.)*\\s)([\\s\\S]*[\\w%])(?<!§\\w)((?:§r)?)$",
+  "replace": "$1.$2"
+ },
+ {
+  "for": "^zh_cn (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!quests\\.\\w+\\.\\w+\\.quest_desc|ars_nouveau\\.(?:page|\\w+_desc\\.))",
+  "find": "^([^。！？]*)。((?:§r)?)$",
+  "replace": "$1$2"
+ },
+ {
+  "for": "^zh_cn (?!(?:(?:block|item)\\.(?:\\w+\\.[\\w/]+|gtceu\\.(?:tool|prospector)\\.(?!replace_tool_head|usable_as)\\w+)$|(?:enchantment|effect|dimension|biome|planet|recipe_type|recipe_category)\\.\\w+\\.\\w+$|(?:material|fluid|entity|tag_prefix|itemGroup|recipe_capability)\\.|gtceu\\.\\w+$|\\w+\\.technology\\.\\w+$|gui\\.ae2\\.(?:CraftingInterface|Drive|Interfaces?|MEChest|(?:Spatial)?IOPort|(?:Energy)?LevelEmitter|(?:Ex|Im)portBus\\w*)$))(?!quests\\.\\w+\\.\\w+\\.quest_desc|ars_nouveau\\.(?:page|\\w+_desc\\.))(?!gtoceum_tooltips\\.story)",
+  "find": "^(?=[\\s\\S]*[。！？])([\\s\\S]*[^。！？…：；，”）\\s])(?<!§\\w)((?:§r)?)$",
+  "replace": "$1。$2"
+ }
+]

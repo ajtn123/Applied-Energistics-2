@@ -20,6 +20,7 @@ package appeng.client.gui.me.crafting;
 
 import java.text.NumberFormat;
 import java.util.List;
+import java.util.Locale;
 
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.input.KeyEvent;
@@ -75,7 +76,7 @@ public class CraftConfirmScreen extends CraftingTableScreen<CraftConfirmMenu, Cr
         Component planDetails = GuiText.CalculatingWait.text();
         Component cpuDetails = Component.empty();
         if (plan != null) {
-            String byteUsed = NumberFormat.getInstance().format(plan.getUsedBytes());
+            String byteUsed = NumberFormat.getInstance(Locale.ROOT).format(plan.getUsedBytes());
             planDetails = GuiText.BytesUsed.text(byteUsed);
 
             if (plan.isSimulation()) {

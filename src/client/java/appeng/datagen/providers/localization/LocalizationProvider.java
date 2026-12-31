@@ -108,11 +108,11 @@ public class LocalizationProvider implements IAE2DataProvider {
         add("ae2.permission_denied", "You lack permission to access this.");
         add("dimension.ae2.spatial_storage", "Spatial Storage");
         add("biome.ae2.spatial_storage", "Spatial Storage");
-        add("commands.ae2.ChunkLoggerOff", "Chunk Logging is now off");
-        add("commands.ae2.ChunkLoggerOn", "Chunk Logging is now on");
+        add("commands.ae2.ChunkLoggerOff", "Chunk logging is now off");
+        add("commands.ae2.ChunkLoggerOn", "Chunk logging is now on");
         add("commands.ae2.permissions", "You do not have adequate permissions to run this command.");
         add("commands.ae2.usage",
-                "Commands provided by Applied Energistics 2 - use /ae2 list for a list, and /ae2 help _____ for help with a command.");
+                "Commands of Applied Energistics 2. Use /ae2 list for a list and /ae2 help <command> for help with one.");
         add("death.attack.matter_cannon", "%1$s was shot by %2$s");
         add("death.attack.matter_cannon.item", "%1$s was shot by %2$s using %3$s");
         add(InitVillager.NAME, "Fluix Researcher");
@@ -120,7 +120,7 @@ public class LocalizationProvider implements IAE2DataProvider {
                 "Can be requested through the automated crafting system.");
         add("gui.ae2.PatternEncoding.primary_processing_result_tooltip", "Primary Processing Result");
         add("gui.ae2.PatternEncoding.secondary_processing_result_hint",
-                "Can not be directly requested through the automated crafting system, but will be used before stored items in multi-step recipes.");
+                "Cannot be requested directly through the automated crafting system, but will be used before stored items in multi-step recipes");
         add("gui.ae2.PatternEncoding.secondary_processing_result_tooltip", "Secondary Processing Result");
         add("key.ae2.portable_fluid_cell", "Open Portable Fluid Cell");
         add("key.ae2.portable_item_cell", "Open Portable Item Cell");
@@ -142,7 +142,7 @@ public class LocalizationProvider implements IAE2DataProvider {
         add("theoneprobe.ae2.locked", "Locked");
         add("theoneprobe.ae2.nested_p2p_tunnel", "Error: Nested P2P Tunnel");
         add("theoneprobe.ae2.p2p_frequency", "Frequency: %1$s");
-        add("theoneprobe.ae2.p2p_input_many_outputs", "Linked (Input Side) - %d Outputs");
+        add("theoneprobe.ae2.p2p_input_many_outputs", "Linked (Input Side) · %d Outputs");
         add("theoneprobe.ae2.p2p_input_one_output", "Linked (Input Side)");
         add("theoneprobe.ae2.p2p_output", "Linked (Output Side)");
         add("theoneprobe.ae2.p2p_unlinked", "Unlinked");

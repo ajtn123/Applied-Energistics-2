@@ -2,8 +2,10 @@ package appeng.core.localization;
 
 import java.text.DecimalFormat;
 import java.text.MessageFormat;
+import java.text.NumberFormat;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 import com.mojang.blaze3d.platform.InputConstants;
@@ -188,22 +190,20 @@ public final class Tooltips {
             }
         }
 
-        MutableComponent durationStr = Component.literal("");
-        var hours = TimeUnit.HOURS.convert(seconds, TimeUnit.SECONDS);
-        if (hours > 0) {
-            durationStr.append(Long.toString(hours)).append("h");
-            seconds -= hours * 60 * 60;
-        }
-        var minutes = TimeUnit.MINUTES.convert(seconds, TimeUnit.SECONDS);
-        if (minutes > 0) {
-            durationStr.append(Long.toString(minutes)).append("m");
-            seconds -= minutes * 60;
-        }
-        if (seconds > 0) {
-            durationStr.append(Long.toString(seconds)).append("s");
-        }
+        var duration = Component.empty();
+        appendDuration(duration, seconds / 3600, ButtonToolTips.DurationFormatHours);
+        appendDuration(duration, seconds / 60 % 60, ButtonToolTips.DurationFormatMinutes);
+        appendDuration(duration, seconds % 60, ButtonToolTips.DurationFormatSeconds);
+        return duration.withStyle(NUMBER_TEXT);
+    }
 
-        return durationStr.withStyle(NUMBER_TEXT);
+    private static void appendDuration(MutableComponent duration, long value, ButtonToolTips unit) {
+        if (value > 0) {
+            if (!duration.getSiblings().isEmpty()) {
+                duration.append(" ");
+            }
+            duration.append(unit.text(value));
+        }
     }
 
     private static final String[] units = new String[] { "k", "M", "G", "T", "P", "E" };
@@ -224,11 +224,11 @@ public final class Tooltips {
         double fract = amount / num;
         String returned;
         if (fract < 10) {
-            returned = String.format("%.3f", fract);
+            returned = String.format(Locale.ROOT, "%.3f", fract);
         } else if (fract < 100) {
-            returned = String.format("%.2f", fract);
+            returned = String.format(Locale.ROOT, "%.2f", fract);
         } else {
-            returned = String.format("%.1f", fract);
+            returned = String.format(Locale.ROOT, "%.1f", fract);
         }
         while (returned.endsWith("0")) {
             returned = returned.substring(0, returned.length() - 1);
@@ -362,11 +362,11 @@ public final class Tooltips {
     }
 
     public static MutableComponent ofUnformattedNumber(long number) {
-        return Component.literal(String.valueOf(number)).withStyle(NUMBER_TEXT);
+        return Component.literal(NumberFormat.getInstance(Locale.ROOT).format(number)).withStyle(NUMBER_TEXT);
     }
 
     public static MutableComponent ofUnformattedNumberWithRatioColor(long number, double ratio, boolean oneIsGreen) {
-        return Component.literal(String.valueOf(number)).withStyle(colorFromRatio(ratio, oneIsGreen));
+        return Component.literal(NumberFormat.getInstance(Locale.ROOT).format(number)).withStyle(colorFromRatio(ratio, oneIsGreen));
     }
 
     public static MutableComponent ofBytes(long number) {
@@ -417,7 +417,7 @@ public final class Tooltips {
     public static Component energyStorageComponent(double energy, double max) {
         return Tooltips.of(
                 Tooltips.of(GuiText.StoredEnergy),
-                Tooltips.of(": "),
+                Tooltips.of(GuiText.Colon),
                 Tooltips.ofNumber(energy, max),
                 Tooltips.of(" "),
                 Tooltips.of(PowerUnit.AE),

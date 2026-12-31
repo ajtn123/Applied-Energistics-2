@@ -20,7 +20,9 @@
 package appeng.util;
 
 import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
@@ -131,7 +133,7 @@ public class Platform {
         var displayUnits = AEConfig.instance().getSelectedEnergyUnit();
         p = PowerUnit.AE.convertTo(displayUnits, p);
 
-        final String[] preFixes = { "k", "M", "G", "T", "P", "T", "P", "E", "Z", "Y" };
+        final String[] preFixes = { "k", "M", "G", "T", "P", "E", "Z", "Y" };
         var unitName = displayUnits.getSymbolName();
 
         String level = "";
@@ -142,7 +144,7 @@ public class Platform {
             offset++;
         }
 
-        final DecimalFormat df = new DecimalFormat("#.##");
+        final DecimalFormat df = new DecimalFormat("#.##", DecimalFormatSymbols.getInstance(Locale.ROOT));
         return df.format(p) + ' ' + level + unitName + (isRate ? "/t" : "");
     }
 
@@ -153,11 +155,11 @@ public class Platform {
             return "<1 µs";
         } else if (nanos <= 1000 * 1000) {
             final long ms = TimeUnit.MICROSECONDS.convert(nanos, TimeUnit.NANOSECONDS);
-            return ms + "µs";
+            return ms + " µs";
         }
 
         final long ms = TimeUnit.MILLISECONDS.convert(nanos, TimeUnit.NANOSECONDS);
-        return ms + "ms";
+        return ms + " ms";
     }
 
     public static Direction crossProduct(Direction forward, Direction up) {

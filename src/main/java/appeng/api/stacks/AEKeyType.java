@@ -24,6 +24,7 @@
 package appeng.api.stacks;
 
 import java.text.NumberFormat;
+import java.util.Locale;
 import java.util.stream.Stream;
 
 import com.google.common.base.Preconditions;
@@ -232,9 +233,9 @@ public abstract class AEKeyType {
 
         if (getAmountPerUnit() > 1) {
             var units = amount / (double) getAmountPerUnit();
-            result.append(NumberFormat.getNumberInstance().format(units));
+            result.append(NumberFormat.getNumberInstance(Locale.ROOT).format(units));
         } else {
-            result.append(NumberFormat.getNumberInstance().format(amount));
+            result.append(NumberFormat.getNumberInstance(Locale.ROOT).format(amount));
         }
 
         var unit = getUnitSymbol();

@@ -3,6 +3,7 @@ package appeng.integration.modules.igtooltip.parts;
 import appeng.api.integrations.igtooltip.TooltipBuilder;
 import appeng.api.integrations.igtooltip.TooltipContext;
 import appeng.api.integrations.igtooltip.providers.BodyProvider;
+import appeng.core.localization.GuiText;
 import appeng.core.localization.InGameTooltip;
 import appeng.parts.reporting.AbstractMonitorPart;
 
@@ -16,7 +17,7 @@ public final class StorageMonitorDataProvider implements BodyProvider<AbstractMo
         var isLocked = monitor.isLocked();
 
         if (displayed != null) {
-            tooltip.addLine(InGameTooltip.Showing.text().append(": ")
+            tooltip.addLine(InGameTooltip.Showing.text().append(GuiText.Colon.text())
                     .append(displayed.getDisplayName()));
         }
 

@@ -132,7 +132,7 @@ public class AdvancementGenerator implements AdvancementSubProvider {
                 .display(
                         AEItems.LOGIC_PROCESSOR_PRESS,
                         localization.component("achievement.ae2.Presses", "Unknown Technology"),
-                        localization.component("achievement.ae2.Presses.desc", "Find all Processor Presses"),
+                        localization.component("achievement.ae2.Presses.desc", "Find all Inscriber Presses"),
                         null /* background */,
                         AdvancementType.TASK,
                         true /* showToast */,
@@ -186,7 +186,7 @@ public class AdvancementGenerator implements AdvancementSubProvider {
                 .display(
                         AEBlocks.IO_PORT,
                         localization.component("achievement.ae2.IOPort", "Storage Cell Shuffle"),
-                        localization.component("achievement.ae2.IOPort.desc", "Craft an IO Port"),
+                        localization.component("achievement.ae2.IOPort.desc", "Craft an ME IO Port"),
                         null /* background */,
                         AdvancementType.TASK,
                         true /* showToast */,
@@ -298,7 +298,7 @@ public class AdvancementGenerator implements AdvancementSubProvider {
                         localization.component("achievement.ae2.CrystalGrowthAccelerator",
                                 "Accelerator is an understatement"),
                         localization.component("achievement.ae2.CrystalGrowthAccelerator.desc",
-                                "Craft a Crystal Growth Accelerator"),
+                                "Craft a Growth Accelerator"),
                         null /* background */,
                         AdvancementType.TASK,
                         true /* showToast */,
@@ -416,7 +416,7 @@ public class AdvancementGenerator implements AdvancementSubProvider {
                 .display(
                         AEBlocks.QUANTUM_LINK,
                         localization.component("achievement.ae2.QNB", "Quantum Tunneling"),
-                        localization.component("achievement.ae2.QNB.desc", "Craft a Quantum Link"),
+                        localization.component("achievement.ae2.QNB.desc", "Craft a Quantum Link Chamber"),
                         null /* background */,
                         AdvancementType.TASK,
                         true /* showToast */,

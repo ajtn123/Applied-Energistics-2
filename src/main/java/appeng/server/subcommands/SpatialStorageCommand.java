@@ -51,6 +51,7 @@ import net.minecraft.world.item.component.ResolvableProfile;
 
 import appeng.api.features.IPlayerRegistry;
 import appeng.core.definitions.AEItems;
+import appeng.core.localization.GuiText;
 import appeng.core.localization.PlayerMessages;
 import appeng.items.storage.SpatialStorageCellItem;
 import appeng.server.ISubCommand;
@@ -169,7 +170,7 @@ public class SpatialStorageCommand implements ISubCommand {
             var profileId = IPlayerRegistry.getMapping(server).getProfileId(playerId);
 
             if (profileId == null) {
-                sendKeyValuePair(source, PlayerMessages.Owner.text(), PlayerMessages.UnknownAE2Player.text(playerId));
+                sendKeyValuePair(source, PlayerMessages.Owner.text(), PlayerMessages.UnknownAE2Player.text(String.valueOf(playerId)));
             } else {
                 ServerPlayer player = server.getPlayerList().getPlayer(profileId);
                 if (player != null) {
@@ -291,11 +292,11 @@ public class SpatialStorageCommand implements ISubCommand {
 
             Component infoLink = PlayerMessages.Plot.text().append(" #" + plot.getId()).withStyle(
                     makeCommandLink("/ae2 spatial info " + plot.getId(), PlayerMessages.ClickToShowDetails.text()));
-            Component tpLink = PlayerMessages.Origin.text().append(": " + origin).withStyle(
+            Component tpLink = PlayerMessages.Origin.text().append(GuiText.Colon.text()).append(origin).withStyle(
                     makeCommandLink("/ae2 spatial tp " + plot.getId(), PlayerMessages.ClickToTeleport.text()));
 
             MutableComponent message = Component.literal("").append(infoLink).append(" ")
-                    .append(PlayerMessages.Size.text()).append(": " + size + " ").append(tpLink);
+                    .append(PlayerMessages.Size.text()).append(GuiText.Colon.text()).append(size + " ").append(tpLink);
 
             sender.sendSuccess(() -> message, true);
         }
@@ -331,7 +332,7 @@ public class SpatialStorageCommand implements ISubCommand {
     }
 
     private static void sendKeyValuePair(CommandSourceStack source, MutableComponent label, Component value) {
-        source.sendSuccess(() -> label.append(": ").withStyle(ChatFormatting.BOLD).append(value), true);
+        source.sendSuccess(() -> label.append(GuiText.Colon.text()).withStyle(ChatFormatting.BOLD).append(value), true);
     }
 
     private static void sendKeyValuePair(CommandSourceStack source, MutableComponent label, String value) {

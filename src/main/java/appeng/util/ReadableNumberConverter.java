@@ -21,6 +21,7 @@ package appeng.util;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
+import java.util.Locale;
 
 import com.google.common.base.Preconditions;
 
@@ -120,7 +121,7 @@ public final class ReadableNumberConverter {
     }
 
     private static DecimalFormat getFormat() {
-        var symbols = DecimalFormatSymbols.getInstance();
+        var symbols = DecimalFormatSymbols.getInstance(Locale.ROOT);
         var format = new DecimalFormat(".#;0.#");
         format.setDecimalSeparatorAlwaysShown(false);
         format.setDecimalFormatSymbols(symbols);
