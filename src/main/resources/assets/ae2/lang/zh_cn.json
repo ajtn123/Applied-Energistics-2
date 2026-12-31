@@ -275,9 +275,9 @@
   "entity.minecraft.villager.ae2.fluix_researcher": "福鲁伊克斯研究员",
   "exported_setting.ae2.exported_config_inv": "筛选器",
   "exported_setting.ae2.exported_custom_name": "自定义名称",
-  "exported_setting.ae2.exported_level_emitter_value": "等级发件人值",
+  "exported_setting.ae2.exported_level_emitter_value": "发信器数值",
   "exported_setting.ae2.exported_p2p_frequency": "P2P 频率",
-  "exported_setting.ae2.exported_p2p_type": "P2P Type",
+  "exported_setting.ae2.exported_p2p_type": "P2P 类型",
   "exported_setting.ae2.exported_patterns": "样板",
   "exported_setting.ae2.exported_priority": "优先级",
   "exported_setting.ae2.exported_push_direction": "推送方向",
@@ -567,6 +567,7 @@
   "gui.tooltips.ae2.CpuStatusCraftedIn": "已合成 %s 个，用时 %s",
   "gui.tooltips.ae2.CpuStatusCrafting": "正在合成 %s",
   "gui.tooltips.ae2.CpuStatusStorage": "%s 存储容量",
+  "gui.tooltips.ae2.CpuStatusSuspended": "已暂停",
   "gui.tooltips.ae2.Craft": "合成行为",
   "gui.tooltips.ae2.CraftEither": "使用已存储物品，否则在输出时合成物品。",
   "gui.tooltips.ae2.CraftOnly": "不使用已存储物品，合成此物品并输出。",
@@ -1024,5 +1025,5 @@
   "waila.ae2.Showing": "显示",
   "waila.ae2.Stored": "已存储：%s / %s",
   "waila.ae2.Suppressed": "已停止",
-  "waila.ae2.Unlocked": "未锁定  "
+  "waila.ae2.Unlocked": "未锁定"
 }
