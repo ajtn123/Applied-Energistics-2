@@ -17,7 +17,7 @@ final class NameSearchPredicate implements Predicate<GridInventoryEntry> {
     @Override
     public boolean test(GridInventoryEntry gridInventoryEntry) {
         AEKey entryInfo = Objects.requireNonNull(gridInventoryEntry.getWhat());
-        String displayName = entryInfo.getDisplayName().getString();
+        String displayName = ExtraNameSearch.plain(entryInfo.getDisplayName());
         // Keep the direct contains call targeted by Just Enough Characters.
         return displayName.toLowerCase(Locale.ROOT).contains(term)
                 || ExtraNameSearch.matchesExtra(entryInfo.getDisplayName(), term);

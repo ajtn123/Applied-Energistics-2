@@ -62,6 +62,7 @@ import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.implementations.blockentities.PatternContainerGroup;
 import appeng.api.storage.ILinkStatus;
 import appeng.client.gui.AEBaseScreen;
+import appeng.client.gui.me.search.ExtraNameSearch;
 import appeng.client.gui.style.PaletteColor;
 import appeng.client.gui.style.ScreenStyle;
 import appeng.client.gui.widgets.AETextField;
@@ -128,7 +129,7 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
     private static final Rect2i FOOTER_BBOX = new Rect2i(0, 125, GUI_WIDTH, GUI_FOOTER_HEIGHT);
 
     private static final Comparator<PatternContainerGroup> GROUP_COMPARATOR = Comparator
-            .comparing(group -> group.name().getString().toLowerCase(Locale.ROOT));
+            .comparing(group -> ExtraNameSearch.plain(group.name()).toLowerCase(Locale.ROOT));
 
     private final HashMap<Long, PatternContainerRecord> byId = new HashMap<>();
     // Used to show multiple pattern providers with the same name under a single header
@@ -572,11 +573,7 @@ public class PatternAccessTermScreen<C extends PatternAccessTermMenu> extends AE
 
         if (pattern != null) {
             for (var output : pattern.getOutputs()) {
-                output.what().getDisplayName().visit(content -> {
-                    text.append(content.toLowerCase());
-                    return Optional.empty();
-                });
-                text.append('\n');
+                text.append(ExtraNameSearch.plain(output.what().getDisplayName()).toLowerCase()).append('\n');
             }
         }
 

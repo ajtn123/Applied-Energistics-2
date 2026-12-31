@@ -23,6 +23,7 @@ import java.util.Comparator;
 import appeng.api.config.SortDir;
 import appeng.api.config.SortOrder;
 import appeng.api.stacks.AEKey;
+import appeng.client.gui.me.search.ExtraNameSearch;
 
 final class KeySorters {
 
@@ -32,7 +33,7 @@ final class KeySorters {
     // FIXME: Calling .getString() to compare two untranslated strings is a problem, we need to investigate how to do
     // this better
     public static final Comparator<AEKey> NAME_ASC = Comparator.comparing(
-            is -> is.getDisplayName().getString(),
+            is -> ExtraNameSearch.plain(is.getDisplayName()),
             String::compareToIgnoreCase);
 
     public static final Comparator<AEKey> NAME_DESC = NAME_ASC.reversed();

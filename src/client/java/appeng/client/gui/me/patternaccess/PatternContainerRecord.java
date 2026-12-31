@@ -19,6 +19,7 @@
 package appeng.client.gui.me.patternaccess;
 
 import appeng.api.implementations.blockentities.PatternContainerGroup;
+import appeng.client.gui.me.search.ExtraNameSearch;
 import appeng.helpers.patternprovider.PatternProviderLogic;
 import appeng.menu.implementations.PatternAccessTermMenu;
 import appeng.util.inv.AppEngInternalInventory;
@@ -49,7 +50,7 @@ public class PatternContainerRecord implements Comparable<PatternContainerRecord
     public PatternContainerRecord(long serverId, int slots, long order, PatternContainerGroup group) {
         this.inventory = new AppEngInternalInventory(slots);
         this.group = group;
-        this.searchName = group.name().getString().toLowerCase();
+        this.searchName = ExtraNameSearch.plain(group.name()).toLowerCase();
         this.serverId = serverId;
         this.order = order;
     }
