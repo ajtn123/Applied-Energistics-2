@@ -165,10 +165,6 @@ public class InscriberBlockEntity extends AENetworkedPoweredBlockEntity
         super.loadTag(data);
         this.upgrades.readFromNBT(data, "upgrades");
         this.configManager.readFromNBT(data);
-        // TODO 1.22: Remove compat with old format.
-        if ("NO".equals(data.getStringOr("inscriber_buffer_size", ""))) {
-            this.configManager.putSetting(Settings.INSCRIBER_INPUT_CAPACITY, InscriberInputCapacity.FOUR);
-        }
 
         // Update stack tracker
         lastStacks.put(topItemHandler, topItemHandler.getStackInSlot(0));
