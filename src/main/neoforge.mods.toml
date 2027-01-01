@@ -1,6 +1,6 @@
 modLoader="javafml"
 loaderVersion="[1,)"
-logoFile="logo.png"
+iconFile="logo.png"
 license="LGPL-3.0-or-later AND MIT AND CC-BY-NC-SA-3.0 AND CC0-1.0 AND CC-BY-4.0"
 issueTrackerURL="https://github.com/ajtn123/GTOCEuM/issues"
 
