@@ -19,6 +19,8 @@
 package appeng.client.render.model;
 
 import java.util.List;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
 import java.util.stream.IntStream;
 
 import com.google.common.base.Strings;
@@ -60,6 +62,22 @@ public class QuartzGlassModel implements DynamicBlockStateModel {
     // rendered
     public static final ModelProperty<GlassState> GLASS_STATE = new ModelProperty<>();
 
+    /** Optional pack renderer for the border layer. The glass surface and internal faces stay with AE2. */
+    @FunctionalInterface
+    public interface FrameRenderer {
+        void render(BlockAndTintGetter level, BlockPos pos, BlockState state, BakedQuad face, Consumer<BakedQuad> output);
+    }
+
+    private static Predicate<Material.Baked> handlesFrame = frame -> false;
+    private static FrameRenderer frameRenderer;
+
+    public static void setFrameRenderer(Predicate<Material.Baked> handles, FrameRenderer renderer) {
+        handlesFrame = handles;
+        frameRenderer = renderer;
+    }
+
+    private final BakedQuad[] frames = new BakedQuad[6];
+
     // Alternating textures based on position
     static final Material TEXTURE_A = new Material(Identifier.parse("ae2:block/glass/quartz_glass_a"));
     static final Material TEXTURE_B = new Material(Identifier.parse("ae2:block/glass/quartz_glass_b"));
@@ -95,12 +113,15 @@ public class QuartzGlassModel implements DynamicBlockStateModel {
             this.frameTextures[1 + i] = bakedTextureGetter.get(TEXTURES_FRAME[i], debugName);
         }
         particleMaterial = this.frameTextures[this.frameTextures.length - 1];
+        for (var side : Direction.values()) {
+            frames[side.get3DDataValue()] = createQuad(side, RenderHelper.getFaceCorners(side), particleMaterial, 0, 0);
+        }
     }
 
     @Override
     public void collectParts(BlockAndTintGetter level, BlockPos pos, BlockState state, RandomSource random,
             List<BlockStateModelPart> parts) {
-        var glassState = getGlassState(level, state, pos);
+        boolean connected = handlesFrame.test(particleMaterial);
 
         var quads = new QuadCollection.Builder();
 
@@ -120,11 +141,16 @@ public class QuartzGlassModel implements DynamicBlockStateModel {
 
             // Render the glass side
             // But skip sides that are connected to another glass block
-            if (!glassState.hasAdjacentGlassBlock(side)) {
+            if (!isGlassBlock(level, state, pos, side, side, side.getOpposite())) {
                 final List<Vector3f> corners = RenderHelper.getFaceCorners(side);
                 quads.addCulledFace(side, this.createQuad(side, corners, glassTexture, u, v));
 
-                final int edgeBitmask = glassState.getMask(side);
+                if (connected) {
+                    frameRenderer.render(level, pos, state, frames[side.get3DDataValue()],
+                            frame -> quads.addCulledFace(side, frame));
+                    continue;
+                }
+                final int edgeBitmask = makeBitmask(level, state, pos, side);
                 var sideSprite = this.frameTextures[edgeBitmask];
 
                 if (sideSprite != null) {
@@ -225,27 +251,6 @@ public class QuartzGlassModel implements DynamicBlockStateModel {
     @Override
     public Material.Baked particleMaterial() {
         return this.particleMaterial;
-    }
-
-    private static GlassState getGlassState(BlockAndTintGetter level, BlockState state, BlockPos pos) {
-        /*
-         * This needs some explanation: The bit-field contains 4-bits, one for each direction that a frame may be drawn.
-         * Converted to a number, the bit-field is then used as an index into the list of frame textures, which have
-         * been created in such a way that their filenames indicate, in which directions they contain borders. i.e.
-         * bitmask = 0101 means a border should be drawn up and down (in terms of u,v space). Converted to a number,
-         * this bitmask is 5. So the texture at index 5 is used. That texture had "0101" in its filename to indicate
-         * this.
-         */
-        int[] masks = new int[6];
-        for (Direction facing : Direction.values()) {
-            masks[facing.get3DDataValue()] = makeBitmask(level, state, pos, facing);
-        }
-        boolean[] adjacentGlassBlocks = new boolean[6];
-        for (Direction facing : Direction.values()) {
-            adjacentGlassBlocks[facing.get3DDataValue()] = isGlassBlock(level, state, pos, facing,
-                    facing, facing.getOpposite());
-        }
-        return new GlassState(masks, adjacentGlassBlocks);
     }
 
     /**
