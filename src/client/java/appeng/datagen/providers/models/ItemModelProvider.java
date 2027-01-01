@@ -122,7 +122,6 @@ public class ItemModelProvider extends ModelSubProvider {
         flatSingleLayer(AEItems.PROCESSING_PATTERN, "item/processing_pattern");
         flatSingleLayer(AEItems.QUANTUM_ENTANGLED_SINGULARITY, "item/quantum_entangled_singularity");
         flatSingleLayer(AEItems.REDSTONE_CARD, "item/card_redstone");
-        flatSingleLayer(AEItems.SILICON, "item/silicon");
         flatSingleLayer(AEItems.SILICON_PRESS, "item/silicon_press");
         flatSingleLayer(AEItems.SILICON_PRINT, "item/printed_silicon");
         flatSingleLayer(AEItems.SINGULARITY, "item/singularity");

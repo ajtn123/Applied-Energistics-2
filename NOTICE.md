@@ -4,6 +4,9 @@
 
 GTOCEuM has modified it since December 11, 2026. The changes cover pattern providers, batch dispatch, interfaces, export buses, item and fluid P2P tunnels, storage mounts, terminals, machine-hosted crafting CPUs, brushable Sky Stone, the Spatial Anchor's overlay and the new ME Facility Management Terminal. They are under the licenses below. The source of a JAR is the commit it was built from in the [fork](https://github.com/ajtn123/Applied-Energistics-2).
 
+The GTOCEuM fork uses GregTech's silicon ingot in its item definition, tags, Fluix Researcher trade
+and guide. It omits the separate AE2 silicon item and its smelting and blasting recipes.
+
 ## Licenses
 
 A file with a license in its header follows that. The others follow this table. In JARs, all texts are in `LICENSES/`.

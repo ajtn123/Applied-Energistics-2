@@ -19,6 +19,12 @@ dependencyResolutionManagement {
     repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
     rulesMode = RulesMode.FAIL_ON_PROJECT_RULES
     repositories {
+        exclusiveContent {
+            forRepository {
+                maven { url = providers.gradleProperty('workspaceMaven').getOrElse('../../local/maven') }
+            }
+            filter { includeModule 'com.gregtechceu.gtceu', "gtceu-${minecraft_version}" }
+        }
         maven {
             url = 'https://maven.shedaniel.me/'
             content {

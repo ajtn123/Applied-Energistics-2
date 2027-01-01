@@ -7,7 +7,9 @@ navigation:
 
 # Automation of Processor Production
 
-There are many ways of automating [processors](../items-blocks-machines/processors.md), and this is one of them.
+This example shows AE2's original inscriber layout. In GTOCEuM, follow the
+[processor recipes](../items-blocks-machines/processors.md) and route plates to laser engravers
+and printed components to a circuit assembler.
 
 This general layout can be done with any type of item logistics pipe or conduit or duct or whatever the mod calls it, as
 long as you can filter it.
@@ -51,7 +53,7 @@ inputs the raw resources and outputs the completed processor, and since the pres
 
   <BoxAnnotation color="#dddddd" min="4 1 0" max="4.3 2 1" thickness=".05">
         (3) Export Bus #1: Filtered to Silicon. Has 2 Acceleration Cards
-        <Row><ItemImage id="silicon" scale="2" /> <ItemImage id="speed_card" scale="2" /></Row>
+        <Row><ItemImage id="gtceu:silicon_ingot" scale="2" /> <ItemImage id="speed_card" scale="2" /></Row>
   </BoxAnnotation>
 
   <BoxAnnotation color="#dddddd" min="4 4 0" max="4.3 3 1" thickness=".05">
@@ -159,7 +161,7 @@ inputs the raw resources and outputs the completed processor, and since the pres
 * The <ItemLink id="storage_bus" />es (2, 17, 18, 20) are in their default configurations.
 * The <ItemLink id="export_bus" />es (3–7) are filtered to the relevant ingredient. They have 2 <ItemLink id="speed_card" />s.
     <Row>
-      <ItemImage id="silicon" scale="2" />
+      <ItemImage id="gtceu:silicon_ingot" scale="2" />
       <ItemImage id="minecraft:gold_ingot" scale="2" />
       <ItemImage id="certus_quartz_crystal" scale="2" />
       <ItemImage id="minecraft:diamond" scale="2" />

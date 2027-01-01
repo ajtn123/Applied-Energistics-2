@@ -1,6 +1,8 @@
 # Applied Energistics 2
 
-This is a fork by [GTOCEuM](https://github.com/ajtn123/GTOCEuM/).
+This is a fork by [GTOCEuM](https://github.com/ajtn123/GTOCEuM/). It requires GregTech Modern 8
+at runtime for the silicon ingot used by AE2 and the Fluix Researcher. The pack workspace builds
+GregTech first. For a separate checkout, point `-PworkspaceMaven` at the same local Maven repository.
 
 ## About
 

@@ -36,6 +36,13 @@ config="ae2.mixins.json"
     side="BOTH"
 
 [[dependencies.ae2]]
+    modId="gtceu"
+    type="REQUIRED"
+    versionRange="[${gtceu_version},9)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.ae2]]
     modId="emi"
     type="OPTIONAL"
     ordering="AFTER"

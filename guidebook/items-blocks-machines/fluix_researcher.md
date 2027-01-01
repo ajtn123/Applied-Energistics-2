@@ -28,7 +28,7 @@ Trades follow the vanilla structure, unlocking a random selection of 2 trades pe
 | Novice     | 2 <ItemLink id="minecraft:emerald" />             | 1 <ItemLink id="meteorite_compass" />           |
 |            |                                                   |                                                 |
 | Apprentice | 3 <ItemLink id="charged_certus_quartz_crystal" /> | 1 <ItemLink id="minecraft:emerald" />           |
-| Apprentice | 5 <ItemLink id="silicon" />                       | 1 <ItemLink id="minecraft:emerald" />           |
+| Apprentice | 5 <ItemLink id="gtceu:silicon_ingot" />           | 1 <ItemLink id="minecraft:emerald" />           |
 | Apprentice | 5 <ItemLink id="minecraft:emerald" />             | 8 <ItemLink id="sky_stone_block" />             |
 |            |                                                   |                                                 |
 | Journeyman | 2 <ItemLink id="quartz_glass" />                  | 1 <ItemLink id="minecraft:emerald" />           |

@@ -199,7 +199,7 @@ public final class AEItemIds {
     public static final Identifier CERTUS_QUARTZ_CRYSTAL = id("certus_quartz_crystal");
     public static final Identifier CERTUS_QUARTZ_CRYSTAL_CHARGED = id("charged_certus_quartz_crystal");
     public static final Identifier CERTUS_QUARTZ_DUST = id("certus_quartz_dust");
-    public static final Identifier SILICON = id("silicon");
+    public static final Identifier SILICON = Identifier.parse("gtceu:silicon_ingot");
     public static final Identifier MATTER_BALL = id("matter_ball");
     public static final Identifier FLUIX_CRYSTAL = id("fluix_crystal");
     public static final Identifier FLUIX_DUST = id("fluix_dust");

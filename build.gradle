@@ -76,6 +76,11 @@ import appengbuild.*
 import com.diffplug.gradle.spotless.JsonExtension
 
 dependencies {
+    // GT supplies silicon in game, data generation and local development runs.
+    def gtceu = "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtceu_version}"
+    localRuntimeOnly(gtceu) { transitive = false }
+    testRuntimeOnly(gtceu) { transitive = false }
+
     // Dependencies only used for the guide export, but not shipped
     localRuntimeOnly("org.bytedeco:ffmpeg-platform:${ffmpeg_version}")
 
@@ -238,6 +243,7 @@ final generateModMetadata = tasks.register('generateModMetadata', ProcessResourc
     Map<String, String> projectProperties = [
             'version',
             'minecraft_version',
+            'gtceu_version',
             'neoforge_version_range',
             'jade_version_range',
             'jei_version',

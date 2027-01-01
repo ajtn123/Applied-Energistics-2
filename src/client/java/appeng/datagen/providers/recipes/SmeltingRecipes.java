@@ -25,7 +25,6 @@ import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 
-import appeng.core.ConventionTags;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 
@@ -40,21 +39,6 @@ public class SmeltingRecipes extends AE2RecipeProvider {
 
     @Override
     public void buildRecipes() {
-
-        SimpleCookingRecipeBuilder
-                .smelting(Ingredient.of(items.getOrThrow(ConventionTags.CERTUS_QUARTZ_DUST)), RecipeCategory.MISC,
-                        CookingBookCategory.MISC,
-                        AEItems.SILICON, .35f,
-                        DEFAULT_SMELTING_TIME)
-                .unlockedBy("has_certus_quartz_dust", has(ConventionTags.CERTUS_QUARTZ_DUST))
-                .save(output, makeId("smelting/silicon_from_certus_quartz_dust"));
-        SimpleCookingRecipeBuilder
-                .blasting(Ingredient.of(items.getOrThrow(ConventionTags.CERTUS_QUARTZ_DUST)), RecipeCategory.MISC,
-                        CookingBookCategory.MISC,
-                        AEItems.SILICON, .35f,
-                        DEFAULT_SMELTING_TIME / 2)
-                .unlockedBy("has_certus_quartz_dust", has(ConventionTags.CERTUS_QUARTZ_DUST))
-                .save(output, makeId("blasting/silicon_from_certus_quartz_dust"));
 
         SimpleCookingRecipeBuilder
                 .smelting(Ingredient.of(AEBlocks.SKY_STONE_BLOCK), RecipeCategory.MISC, CookingBookCategory.BLOCKS,

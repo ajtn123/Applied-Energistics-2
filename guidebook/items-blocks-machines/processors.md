@@ -14,7 +14,7 @@ item_ids:
 - ae2:printed_logic_processor
 - ae2:printed_calculation_processor
 - ae2:printed_engineering_processor
-- ae2:silicon
+- gtceu:silicon_ingot
 ---
 
 # Processors
@@ -27,21 +27,18 @@ item_ids:
   <ItemImage id="engineering_processor" scale="4" />
 </Row>
 
-Processors are one of the primary ingredients in AE2 [devices](../ae2-mechanics/devices.md) and machines. They are also one of your first
-big automation challenges. There are three types of processor, made with gold, <ItemLink id="certus_quartz_crystal" />,
-and diamond respectively. They are made using [presses](presses.md) in an <ItemLink id="inscriber" />, in a multi-step
-process (usually achieved via a series of inscribers and filtered piping).
+Processors are one of the primary ingredients in AE2 [devices](../ae2-mechanics/devices.md) and machines.
+In GTOCEuM, the laser engraver prints both parts and the circuit assembler combines them.
 
 ## Production Steps
 
 <Column gap="5">
-  1.  Gather/make the required ingredients: silicon, redstone, gold, <ItemLink id="certus_quartz_crystal" />, diamond.
-
-  <RecipeFor id="silicon" />
+  1.  Make a <ItemLink id="gtceu:silicon_plate" /> from a <ItemLink id="gtceu:silicon_ingot" />.
+      Use a gold plate for logic, a Certus Quartz plate for calculation or a diamond plate for engineering.
 
   <br />
 
-  2.  Press the prerequisite printed circuit components
+  2.  Engrave each plate with its matching [press](presses.md). You can reuse the presses.
 
   <Row>
     <RecipeFor id="printed_silicon" />
@@ -57,7 +54,8 @@ process (usually achieved via a series of inscribers and filtered piping).
 
   <br />
 
-  3.  Final assembly
+  3.  Combine printed silicon and the printed circuit with redstone dust, a ULV circuit and
+      144 mB of molten soldering alloy in the circuit assembler.
 
   <Row>
     <RecipeFor id="logic_processor" />
