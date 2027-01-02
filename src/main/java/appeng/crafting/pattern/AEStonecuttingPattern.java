@@ -52,6 +52,7 @@ import appeng.api.stacks.KeyCounter;
 import appeng.blockentity.crafting.IMolecularAssemblerSupportedPattern;
 import appeng.core.localization.GuiText;
 import appeng.crafting.RecipeAccess;
+import appeng.util.CraftingRecipeUtil;
 
 /**
  * Encodes patterns for the {@link net.minecraft.world.level.block.StonecutterBlock}.
@@ -286,7 +287,7 @@ public class AEStonecuttingPattern implements IPatternDetails, IMolecularAssembl
             if (!canSubstitute) {
                 this.possibleInputs = new GenericStack[] { new GenericStack(input, 1) };
             } else {
-                ItemStack[] matchingStacks = getRecipeIngredient().items().map(Holder::value)
+                ItemStack[] matchingStacks = CraftingRecipeUtil.itemHolders(getRecipeIngredient()).map(Holder::value)
                         .map(Item::getDefaultInstance).toArray(ItemStack[]::new); // TODO 1.21.4 can't stay like this
                 this.possibleInputs = new GenericStack[matchingStacks.length + 1];
                 // Ensure that the stack chosen by the user gets precedence.

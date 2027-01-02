@@ -1,6 +1,9 @@
 {
   "ae2:wthit": {
-    "initializer": "appeng.integration.modules.wthit.WthitModule",
+    "entrypoints": {
+      "common": "appeng.integration.modules.wthit.WthitModule",
+      "client": "appeng.integration.modules.wthit.WthitClientModule"
+    },
     "side": "*"
   }
 }

@@ -47,15 +47,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.ComposedModelState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 
 import appeng.api.client.StorageCellModels;
 import appeng.block.storage.DriveModelData;
+import appeng.client.model.AEBlockStateModel;
 import appeng.client.model.SpinnableVariant;
 import appeng.core.AppEng;
 
-public class DriveModel implements DynamicBlockStateModel {
+public class DriveModel implements AEBlockStateModel {
     private static final Logger LOG = LoggerFactory.getLogger(DriveModel.class);
 
     private static final Identifier MODEL_BASE = Identifier.parse("ae2:block/drive_base");
@@ -130,12 +130,12 @@ public class DriveModel implements DynamicBlockStateModel {
     }
 
     @Override
-    public Material.Baked particleMaterial() {
+    public Material.Baked particleMaterial(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         return baseModel.particleMaterial();
     }
 
     @Override
-    public @BakedQuad.MaterialFlags int materialFlags() {
+    public @BakedQuad.MaterialFlags int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         return baseModel.materialFlags();
     }
 

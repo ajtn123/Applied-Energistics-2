@@ -121,10 +121,10 @@ public class WirelessTerminalItem extends PoweredContainerItem implements IMenuI
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
+    public void appendItemDetails(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
             Consumer<Component> lines,
             TooltipFlag tooltipFlags) {
-        super.appendHoverText(stack, context, tooltipDisplay, lines, tooltipFlags);
+        super.appendItemDetails(stack, context, tooltipDisplay, lines, tooltipFlags);
 
         if (getLinkedPosition(stack) == null) {
             lines.accept(Tooltips.of(GuiText.Unlinked, Tooltips.RED));

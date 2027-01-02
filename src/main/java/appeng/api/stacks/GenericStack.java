@@ -145,15 +145,12 @@ public record GenericStack(AEKey what, long amount) {
 
     @Nullable
     public static GenericStack readTag(ValueInput input) {
-        if (input.getString(AEKey.TYPE_FIELD).isEmpty()) {
-            return null;
-        }
-        return input.read(MAP_CODEC).orElse(null);
+        return input.read("stack", CODEC).orElse(null);
     }
 
     public static void writeTag(ValueOutput output, @Nullable GenericStack stack) {
         if (stack != null) {
-            output.store(MAP_CODEC, stack);
+            output.store("stack", CODEC, stack);
         }
     }
 

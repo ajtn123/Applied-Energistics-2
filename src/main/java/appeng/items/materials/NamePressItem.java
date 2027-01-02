@@ -27,18 +27,17 @@ import net.minecraft.world.item.component.TooltipDisplay;
 
 import appeng.api.ids.AEComponents;
 import appeng.items.AEBaseItem;
+import appeng.items.ItemTooltip;
 
-public class NamePressItem extends AEBaseItem {
+public class NamePressItem extends AEBaseItem implements ItemTooltip {
     public NamePressItem(Properties properties) {
         super(properties);
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
+    public void appendItemDetails(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
             Consumer<Component> lines,
             TooltipFlag tooltipFlags) {
-        super.appendHoverText(stack, context, tooltipDisplay, lines, tooltipFlags);
-
         var inscribedName = stack.get(AEComponents.NAME_PRESS_NAME);
         if (inscribedName != null) {
             lines.accept(inscribedName);

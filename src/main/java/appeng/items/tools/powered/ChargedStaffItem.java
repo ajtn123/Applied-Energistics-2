@@ -18,6 +18,7 @@
 
 package appeng.items.tools.powered;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
@@ -37,8 +38,7 @@ public class ChargedStaffItem extends AEBasePoweredItem {
     public void hurtEnemy(ItemStack item, LivingEntity target, LivingEntity hitter) {
         if (this.getAECurrentPower(item) > 300) {
             this.extractAEPower(item, 300, Actionable.MODULATE);
-            var level = target.level();
-            if (!level.isClientSide()) {
+            if (target.level() instanceof ServerLevel level) {
                 for (int x = 0; x < 2; x++) {
                     final AABB entityBoundingBox = target.getBoundingBox();
                     var dx = (float) (level.getRandom().nextFloat() * target.getBbWidth()
@@ -51,8 +51,8 @@ public class ChargedStaffItem extends AEBasePoweredItem {
                             0.0f, 0.0f,
                             0.0f);
                 }
+                target.hurtServer(level, level.damageSources().magic(), 6);
             }
-            target.hurt(level.damageSources().magic(), 6);
         }
     }
 

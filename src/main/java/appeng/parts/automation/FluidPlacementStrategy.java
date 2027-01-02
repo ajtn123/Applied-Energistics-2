@@ -17,6 +17,8 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -52,6 +54,11 @@ public class FluidPlacementStrategy implements PlacementStrategy {
         this.pos = pos;
         this.side = side;
         this.owningPlayerId = owningPlayerId;
+    }
+
+    // Waterlogged blocks still have a solid host that planes can collect or break.
+    static boolean isFluidBlock(BlockState state) {
+        return state.getBlock() instanceof LiquidBlock || state.is(Blocks.BUBBLE_COLUMN);
     }
 
     @Override
@@ -93,14 +100,14 @@ public class FluidPlacementStrategy implements PlacementStrategy {
         if (type == Actionable.MODULATE) {
             // Placing water in nether voids the fluid, but plays effects
             if (level.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos)
-                    && fluid.is(FluidTags.WATER)) {
+                    && fluid.defaultFluidState().is(FluidTags.WATER)) {
                 playEvaporationEffect(level, pos);
             } else if (state.getBlock() instanceof LiquidBlockContainer liquidBlockContainer
                     && fluid == Fluids.WATER) {
                 liquidBlockContainer.placeLiquid(level, pos, state, ((FlowingFluid) fluid).getSource(false));
                 playEmptySound(level, pos, fluid);
             } else {
-                if (state.canBeReplaced(fluid) && !state.liquid()) {
+                if (state.canBeReplaced(fluid) && !isFluidBlock(state)) {
                     level.destroyBlock(pos, true);
                 }
 
@@ -121,7 +128,7 @@ public class FluidPlacementStrategy implements PlacementStrategy {
             return;
         }
 
-        SoundEvent soundEvent = fluid.is(FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
+        SoundEvent soundEvent = fluid.defaultFluidState().is(FluidTags.LAVA) ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
         level.playSound(null, pos, soundEvent, SoundSource.BLOCKS, 1.0F, 1.0F);
         level.gameEvent(GameEvent.FLUID_PLACE, pos, GameEvent.Context.of(null, null));
     }

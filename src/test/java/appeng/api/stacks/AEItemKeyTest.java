@@ -11,7 +11,6 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
@@ -28,7 +27,6 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.TagValueInput;
-import net.neoforged.testframework.junit.EphemeralTestServerProvider;
 
 import appeng.api.config.FuzzyMode;
 import appeng.api.ids.AEComponents;
@@ -37,7 +35,6 @@ import appeng.util.BootstrapMinecraft;
 import appeng.util.Platform;
 
 @BootstrapMinecraft
-@ExtendWith(EphemeralTestServerProvider.class)
 class AEItemKeyTest {
     private RegistryAccess registries = RegistryAccess.EMPTY;
 
@@ -184,7 +181,9 @@ class AEItemKeyTest {
         }
 
         private void assertMissingContent(CompoundTag tag, String error) {
-            var decodedKey = AEKey.fromTagGeneric(TagValueInput.create(ProblemReporter.DISCARDING, registries, tag));
+            var envelope = new CompoundTag();
+            envelope.put("key", tag);
+            var decodedKey = AEKey.fromTagGeneric(TagValueInput.create(ProblemReporter.DISCARDING, registries, envelope));
             assertNotNull(decodedKey);
             assertEquals(decodedKey.dropSecondary(), AEItemKey.of(AEItems.MISSING_CONTENT));
             assertEquals(error, decodedKey.get(AEComponents.MISSING_CONTENT_ERROR));

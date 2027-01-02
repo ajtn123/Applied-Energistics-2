@@ -37,7 +37,7 @@ public final class AEItemKey extends AEKey {
     public static final MapCodec<AEItemKey> MAP_CODEC = RecordCodecBuilder.mapCodec(
             builder -> builder.group(
                     BuiltInRegistries.ITEM.holderByNameCodec().validate(
-                            item -> item.is(Items.AIR.builtInRegistryHolder())
+                            item -> item.value() == Items.AIR
                                     ? DataResult.error(() -> "Item must not be minecraft:air")
                                     : DataResult.success(item))
                             .fieldOf("id").forGetter(key -> key.stack.typeHolder()),
@@ -171,12 +171,12 @@ public final class AEItemKey extends AEKey {
 
     @Nullable
     public static AEItemKey fromTag(ValueInput input) {
-        return input.read(MAP_CODEC).orElse(null);
+        return input.read(TAG_KEY, CODEC).orElse(null);
     }
 
     @Override
     public void toTag(ValueOutput output) {
-        output.store(MAP_CODEC, this);
+        toTagGeneric(output);
     }
 
     @Override

@@ -768,7 +768,7 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
 
     @Override
     protected boolean checkHotbarKeyPressed(KeyEvent event) {
-        final Slot theSlot = this.getSlotUnderMouse();
+        final Slot theSlot = this.getHoveredSlot();
 
         if (getMenu().getCarried().isEmpty() && theSlot != null) {
             if (this.minecraft.options.keySwapOffhand.matches(event)) {
@@ -989,20 +989,8 @@ public abstract class AEBaseScreen<T extends AEBaseMenu> extends AbstractContain
         return null;
     }
 
-    public final int getGuiLeft() {
-        return this.leftPos;
-    }
-
-    public final int getGuiTop() {
-        return this.topPos;
-    }
-
     public final Minecraft getMinecraft() {
         return minecraft;
-    }
-
-    public final Slot getSlotUnderMouse() {
-        return hoveredSlot;
     }
 
     public static boolean isSameInventory(Slot a, Slot b) {

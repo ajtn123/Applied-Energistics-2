@@ -9,6 +9,7 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -216,9 +217,7 @@ public class ItemPickupStrategy implements PickupStrategy {
 
         // Note: bedrock, portals, and other unbreakable blocks have a hardness < 0, hence the >= 0 check below.
         var hardness = state.getDestroySpeed(level, pos);
-        var ignoreAirAndFluids = state.isAir() || state.liquid();
-
-        return !ignoreAirAndFluids && hardness >= 0f && level.isLoaded(pos)
+        return !FluidPlacementStrategy.isFluidBlock(state) && hardness >= 0f && level.isLoaded(pos)
                 && level.mayInteract(Platform.getFakePlayer(level, ownerUuid), pos);
     }
 
@@ -358,11 +357,11 @@ public class ItemPickupStrategy implements PickupStrategy {
     }
 
     public static boolean isBlockBlacklisted(Block b) {
-        return b.builtInRegistryHolder().is(BLOCK_BLACKLIST);
+        return BuiltInRegistries.BLOCK.wrapAsHolder(b).is(BLOCK_BLACKLIST);
     }
 
     public static boolean isItemBlacklisted(Item i) {
-        return i.builtInRegistryHolder().is(ITEM_BLACKLIST);
+        return BuiltInRegistries.ITEM.wrapAsHolder(i).is(ITEM_BLACKLIST);
     }
 
     record HarvestTool(ItemStack item, boolean fallback) {

@@ -78,11 +78,11 @@ public class PortableCellItem extends AbstractPortableCell implements IBasicCell
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
+    public void appendItemDetails(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
             Consumer<Component> lines,
             TooltipFlag tooltipFlags) {
         if (!standardIssue) {
-            super.appendHoverText(stack, context, tooltipDisplay, lines, tooltipFlags);
+            super.appendItemDetails(stack, context, tooltipDisplay, lines, tooltipFlags);
         }
         addCellInformationToTooltip(stack, lines);
     }

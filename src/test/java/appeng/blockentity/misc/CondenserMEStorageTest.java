@@ -5,7 +5,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.Map;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
@@ -14,7 +13,6 @@ import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.testframework.junit.EphemeralTestServerProvider;
 
 import appeng.api.config.Actionable;
 import appeng.api.config.CondenserOutput;
@@ -29,7 +27,6 @@ import appeng.me.helpers.BaseActionSource;
 import appeng.util.BootstrapMinecraft;
 
 @BootstrapMinecraft
-@ExtendWith(EphemeralTestServerProvider.class)
 class CondenserMEStorageTest {
     CondenserBlockEntity be = new CondenserBlockEntity(AEBlockEntities.CONDENSER.get(), BlockPos.ZERO,
             AEBlocks.CONDENSER.block().defaultBlockState());

@@ -49,6 +49,7 @@ import appeng.api.util.IConfigManager;
 import appeng.blockentity.crafting.CraftingBlockEntity;
 import appeng.blockentity.crafting.CraftingMonitorBlockEntity;
 import appeng.crafting.execution.CraftingCpuLogic;
+import appeng.crafting.execution.ElapsedTimeTracker;
 import appeng.me.cluster.IAECluster;
 import appeng.me.cluster.MBCalculator;
 import appeng.me.helpers.MachineSource;
@@ -258,13 +259,10 @@ public final class CraftingCPUCluster implements IAECluster, ICraftingCpuProvide
         var finalOutput = craftingLogic.getFinalJobOutput();
         if (finalOutput != null) {
             var elapsedTimeTracker = craftingLogic.getElapsedTimeTracker();
-            var progress = Math.max(
-                    0,
-                    elapsedTimeTracker.getStartItemCount() - elapsedTimeTracker.getRemainingItemCount());
             return new CraftingJobStatus(
                     finalOutput,
-                    elapsedTimeTracker.getStartItemCount(),
-                    progress,
+                    ElapsedTimeTracker.PROGRESS_SCALE,
+                    elapsedTimeTracker.getScaledProgress(),
                     elapsedTimeTracker.getElapsedTime(),
                     craftingLogic.isJobSuspended());
         } else {

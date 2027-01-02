@@ -32,16 +32,12 @@ import com.google.common.collect.SetMultimap;
 import com.google.common.math.StatsAccumulator;
 import com.google.gson.Gson;
 import com.google.gson.stream.JsonWriter;
-import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.JsonOps;
 
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtOps;
-import net.minecraft.util.ProblemReporter;
-import net.minecraft.world.level.storage.TagValueOutput;
 
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
 import it.unimi.dsi.fastutil.objects.Object2LongOpenHashMap;
@@ -321,14 +317,13 @@ public class StorageService implements IStorageService, IGridServiceProvider {
         JsonStreamUtil.writeProperties(Map.of(
                 "inventoryRefreshTime", JsonStreamUtil.toMap(inventoryRefreshStats)), writer);
 
+        var ops = registries.createSerializationContext(JsonOps.INSTANCE);
         writer.name("cachedAvailableStacks");
         writer.beginArray();
         for (var entry : cachedAvailableStacks) {
             writer.beginObject();
             writer.name("key");
-            var serializedKey = new CompoundTag();
-            entry.getKey().toTagGeneric(TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries));
-            var jsonKey = Dynamic.convert(NbtOps.INSTANCE, JsonOps.INSTANCE, serializedKey);
+            var jsonKey = AEKey.CODEC.encodeStart(ops, entry.getKey()).getOrThrow();
             GSON.toJson(jsonKey, writer);
             writer.name("amount");
             writer.value(entry.getLongValue());

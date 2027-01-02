@@ -39,12 +39,13 @@ import appeng.core.AELog;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.Tooltips;
 import appeng.items.AEBaseItem;
+import appeng.items.ItemTooltip;
 import appeng.spatial.SpatialStorageHelper;
 import appeng.spatial.SpatialStoragePlot;
 import appeng.spatial.SpatialStoragePlotManager;
 import appeng.spatial.TransitionInfo;
 
-public class SpatialStorageCellItem extends AEBaseItem implements ISpatialStorageCell {
+public class SpatialStorageCellItem extends AEBaseItem implements ISpatialStorageCell, ItemTooltip {
     private static final Logger LOG = LoggerFactory.getLogger(SpatialStorageCellItem.class);
 
     private final int maxRegion;
@@ -55,7 +56,7 @@ public class SpatialStorageCellItem extends AEBaseItem implements ISpatialStorag
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
+    public void appendItemDetails(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
             Consumer<Component> lines,
             TooltipFlag tooltipFlags) {
         var plotInfo = stack.get(AEComponents.SPATIAL_PLOT_INFO);

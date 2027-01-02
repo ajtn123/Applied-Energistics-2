@@ -54,7 +54,7 @@ class GenericStackListCodec implements Codec<List<@Nullable GenericStack>> {
                 } else {
                     DataResult<Pair<GenericStack, T>> element = innerCodec.decode(ops, t);
                     element.error().ifPresent(e -> failed.add(t));
-                    result.setValue(result.getValue().apply2stable((r, v) -> {
+                    result.setValue(result.get().apply2stable((r, v) -> {
                         elements.add(v.getFirst());
                         return r;
                     }, element));
@@ -65,7 +65,7 @@ class GenericStackListCodec implements Codec<List<@Nullable GenericStack>> {
 
             final Pair<List<GenericStack>, T> pair = Pair.of(Collections.unmodifiableList(elements), errors);
 
-            return result.getValue().map(unit -> pair).setPartial(pair);
+            return result.get().map(unit -> pair).setPartial(pair);
         });
     }
 

@@ -109,10 +109,10 @@ public class MatterCannonItem extends AEBasePoweredItem implements IBasicCellIte
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
+    public void appendItemDetails(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
             Consumer<Component> lines,
             TooltipFlag tooltipFlags) {
-        super.appendHoverText(stack, context, tooltipDisplay, lines, tooltipFlags);
+        super.appendItemDetails(stack, context, tooltipDisplay, lines, tooltipFlags);
         addCellInformationToTooltip(stack, lines);
     }
 
@@ -188,7 +188,7 @@ public class MatterCannonItem extends AEBasePoweredItem implements IBasicCellIte
         var penetration = getPenetration(itemKey) * shotPower; // 196.96655f;
         if (penetration <= 0) {
             if (itemKey.getItem() instanceof PaintBallItem paintBallItem) {
-                shootPaintBalls(paintBallItem.getColor(), paintBallItem.isLumen(), level, player, rayFrom, rayTo,
+                shootPaintBalls(paintBallItem.getColor(), paintBallItem.isLumen(), serverLevel, player, rayFrom, rayTo,
                         direction, x, y, z);
                 return true;
             }
@@ -199,7 +199,7 @@ public class MatterCannonItem extends AEBasePoweredItem implements IBasicCellIte
         return true;
     }
 
-    private void shootPaintBalls(AEColor color, boolean lit, Level level, @Nullable Player p, Vec3 Vector3d,
+    private void shootPaintBalls(AEColor color, boolean lit, ServerLevel level, @Nullable Player p, Vec3 Vector3d,
             Vec3 Vector3d1, Vec3 direction, double d0, double d1, double d2) {
         final AABB bb = new AABB(Math.min(Vector3d.x, Vector3d1.x), Math.min(Vector3d.y, Vector3d1.y),
                 Math.min(Vector3d.z, Vector3d1.z), Math.max(Vector3d.x, Vector3d1.x), Math.max(Vector3d.y, Vector3d1.y),
@@ -257,7 +257,7 @@ public class MatterCannonItem extends AEBasePoweredItem implements IBasicCellIte
                     sh.setColor(color.dye);
                 }
 
-                entityHit.hurt(level.damageSources().playerAttack(p), 0);
+                entityHit.hurtServer(level, level.damageSources().playerAttack(p), 0);
             } else if (pos instanceof BlockHitResult blockResult) {
                 final Direction side = blockResult.getDirection();
                 final BlockPos hitPos = blockResult.getBlockPos().relative(side);

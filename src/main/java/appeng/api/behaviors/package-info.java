@@ -24,7 +24,7 @@
  * <li>Emptying and filling container items in AE2 menus: {@link appeng.api.behaviors.ContainerItemStrategy}</li>
  * </ul>
  *
- * @apiNote These classes are experimental: we might release breaking changes to them in any release.
+ * <p>These experimental APIs may change in any release.</p>
  */
 @ApiStatus.Experimental
 package appeng.api.behaviors;

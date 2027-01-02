@@ -195,7 +195,7 @@ public class RestrictedInputSlot extends AppEngSlot {
     }
 
     public static boolean isMetalIngot(ItemStack i) {
-        return i.getItem().builtInRegistryHolder().is(AETags.METAL_INGOTS);
+        return i.is(AETags.METAL_INGOTS);
     }
 
     private boolean isAllowEdit() {

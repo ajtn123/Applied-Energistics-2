@@ -90,6 +90,7 @@ import appeng.init.internal.InitStorageCells;
 import appeng.init.internal.InitUpgrades;
 import appeng.init.worldgen.InitStructures;
 import appeng.integration.Integrations;
+import appeng.items.ItemTooltip;
 import appeng.recipes.AERecipeSerializers;
 import appeng.recipes.AERecipeTypes;
 import appeng.recipes.transform.TransformLogic;
@@ -182,6 +183,7 @@ public abstract class AppEngBase implements AppEng {
         });
 
         modEventBus.addListener(Integrations::enqueueIMC);
+        modEventBus.addListener(ItemTooltip::register);
         modEventBus.addListener(this::commonSetup);
 
         modEventBus.addListener(this::registerTests);

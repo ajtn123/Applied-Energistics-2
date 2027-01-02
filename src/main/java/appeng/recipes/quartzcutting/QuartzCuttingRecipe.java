@@ -135,7 +135,7 @@ public class QuartzCuttingRecipe extends NormalCraftingRecipe {
                         result.hurtAndBreak(1, currentServer.overworld(), null, ignored -> broken.setTrue());
                     }
                 }
-                remainingItems.set(i, broken.getValue() ? ItemStack.EMPTY : result);
+                remainingItems.set(i, broken.booleanValue() ? ItemStack.EMPTY : result);
             } else if (item.getCraftingRemainder() != null) {
                 remainingItems.set(i, item.getCraftingRemainder().create());
             }

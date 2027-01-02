@@ -15,6 +15,7 @@ import net.minecraft.world.item.crafting.Recipe;
 
 import appeng.core.definitions.AEItems;
 import appeng.util.AECodecs;
+import appeng.util.helpers.ItemComparisonHelper;
 
 public record EncodedCraftingPattern(
         List<ItemStack> inputs,
@@ -67,13 +68,13 @@ public record EncodedCraftingPattern(
         return canSubstitute == that.canSubstitute
                 && canSubstituteFluids == that.canSubstituteFluids
                 && ItemStack.matches(result, that.result)
-                && ItemStack.listMatches(inputs, that.inputs)
+                && ItemComparisonHelper.matches(inputs, that.inputs)
                 && recipeId.equals(that.recipeId);
     }
 
     @Override
     public int hashCode() {
-        int result1 = ItemStack.hashStackList(inputs);
+        int result1 = ItemComparisonHelper.hashStacks(inputs);
         result1 = 31 * result1 + ItemStack.hashItemAndComponents(result);
         result1 = 31 * result1 + recipeId.hashCode();
         result1 = 31 * result1 + Boolean.hashCode(canSubstitute);

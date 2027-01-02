@@ -40,20 +40,19 @@ import appeng.api.upgrades.Upgrades;
 import appeng.core.localization.ButtonToolTips;
 import appeng.core.localization.PlayerMessages;
 import appeng.items.AEBaseItem;
+import appeng.items.ItemTooltip;
 import appeng.util.InteractionUtil;
 
-public class UpgradeCardItem extends AEBaseItem {
+public class UpgradeCardItem extends AEBaseItem implements ItemTooltip {
 
     public UpgradeCardItem(Properties properties) {
         super(properties);
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
+    public void appendItemDetails(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
             Consumer<Component> lines,
             TooltipFlag tooltipFlags) {
-        super.appendHoverText(stack, context, tooltipDisplay, lines, tooltipFlags);
-
         var supportedBy = Upgrades.getTooltipLinesForCard(this);
         if (!supportedBy.isEmpty()) {
             lines.accept(ButtonToolTips.SupportedBy.text().withStyle(ChatFormatting.GRAY));

@@ -1,11 +1,11 @@
 package appeng.client.render;
 
+import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.OutputTarget;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 
 import appeng.core.AppEng;
 
@@ -32,7 +32,7 @@ public final class AERenderTypes {
             "ae2_lightning_fx",
             RenderSetup.builder(AERenderPipelines.LIGHTNING_FX)
                     .bufferSize(8192)
-                    .withTexture("Sampler0", TextureAtlas.LOCATION_PARTICLES)
+                    .withTexture("Sampler0", SingleQuadParticle.Layer.OPAQUE.textureAtlasLocation())
                     .useLightmap()
                     .createRenderSetup());
 

@@ -34,7 +34,7 @@ public final class AEFluidKey extends AEKey {
     public static final MapCodec<AEFluidKey> MAP_CODEC = RecordCodecBuilder.mapCodec(
             instance -> instance.group(
                     BuiltInRegistries.FLUID.holderByNameCodec().validate(
-                            holder -> holder.is(Fluids.EMPTY.builtInRegistryHolder())
+                            holder -> holder.value() == Fluids.EMPTY
                                     ? DataResult.error(() -> "Fluid must not be minecraft:empty")
                                     : DataResult.success(holder))
                             .fieldOf("id").forGetter(key -> key.stack.typeHolder()),
@@ -120,7 +120,7 @@ public final class AEFluidKey extends AEKey {
 
     public static AEFluidKey fromTag(ValueInput input) {
         try {
-            return input.read(MAP_CODEC).orElseThrow();
+            return input.read(TAG_KEY, CODEC).orElseThrow();
         } catch (Exception e) {
             AELog.debug("Tried to load an invalid fluid key from NBT: %s", input, e);
             return null;
@@ -129,7 +129,7 @@ public final class AEFluidKey extends AEKey {
 
     @Override
     public void toTag(ValueOutput output) {
-        output.store(MAP_CODEC, this);
+        toTagGeneric(output);
     }
 
     @Override

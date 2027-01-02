@@ -173,7 +173,7 @@ public class AppEngInternalInventory extends BaseInternalInventory {
             var stack = stacks.get(i);
             if (!stack.isEmpty()) {
                 var entry = list.addChild();
-                entry.store(ItemStack.MAP_CODEC, stack);
+                entry.store("Stack", ItemStack.CODEC, stack);
                 entry.putInt("Slot", i);
             }
         }
@@ -183,7 +183,7 @@ public class AppEngInternalInventory extends BaseInternalInventory {
         for (var entry : input.childrenListOrEmpty(name)) {
             int slot = entry.getIntOr("Slot", 0);
             if (slot >= 0 && slot < stacks.size()) {
-                stacks.set(slot, entry.read(ItemStack.MAP_CODEC).orElse(ItemStack.EMPTY));
+                stacks.set(slot, entry.read("Stack", ItemStack.CODEC).orElse(ItemStack.EMPTY));
             }
         }
     }

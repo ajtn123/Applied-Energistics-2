@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
 
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import net.minecraft.core.RegistryAccess;
@@ -73,7 +74,9 @@ class AEKeyTest {
         var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
         key.toTagGeneric(output);
         var tag = output.buildResult();
-        assertEquals(expected, tag);
+        var envelope = new CompoundTag();
+        envelope.put("key", expected);
+        assertEquals(envelope, tag);
 
         assertEquals(key, AEKey.fromTagGeneric(TagValueInput.create(ProblemReporter.DISCARDING, registries, tag)));
     }
@@ -88,9 +91,38 @@ class AEKeyTest {
         var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
         key.toTagGeneric(output);
         var tag = output.buildResult();
-        assertEquals(expected, tag);
+        var envelope = new CompoundTag();
+        envelope.put("key", expected);
+        assertEquals(envelope, tag);
 
         assertEquals(key, AEKey.fromTagGeneric(TagValueInput.create(ProblemReporter.DISCARDING, registries, tag)));
+    }
+
+    @Test
+    void typedKeysAndGenericStacksShareTheirParentWithOtherFields() {
+        for (var key : new AEKey[] { AEItemKey.of(Items.DIAMOND), AEFluidKey.of(Fluids.WATER) }) {
+            var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
+            var expectedStack = new GenericStack(key, Long.MAX_VALUE);
+            key.toTag(output);
+            GenericStack.writeTag(output, expectedStack);
+            output.putInt("Slot", 7);
+            var input = TagValueInput.create(ProblemReporter.DISCARDING, registries, output.buildResult());
+            assertEquals(7, input.getIntOr("Slot", -1));
+            assertEquals(key, key.getType().loadKeyFromTag(input));
+            // ExtendedAE's canner writes its empty container with toTag, then loads it with fromTagGeneric.
+            assertEquals(key, AEKey.fromTagGeneric(input));
+            assertEquals(expectedStack, GenericStack.readTag(input));
+        }
+    }
+
+    @Test
+    void emptyGenericStackLeavesOtherFieldsAlone() {
+        var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
+        output.putInt("Slot", 4);
+        GenericStack.writeTag(output, null);
+        var input = TagValueInput.create(ProblemReporter.DISCARDING, registries, output.buildResult());
+        assertEquals(4, input.getIntOr("Slot", -1));
+        Assertions.assertNull(GenericStack.readTag(input));
     }
 
     private static <T> void testKeyTypeRoundtrip(AEKey key, DynamicOps<T> ops, T encodedValue) {

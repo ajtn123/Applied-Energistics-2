@@ -50,6 +50,7 @@ import appeng.api.stacks.KeyCounter;
 import appeng.blockentity.crafting.IMolecularAssemblerSupportedPattern;
 import appeng.core.localization.GuiText;
 import appeng.crafting.RecipeAccess;
+import appeng.util.CraftingRecipeUtil;
 
 /**
  * Encodes patterns for the {@link net.minecraft.world.level.block.SmithingTableBlock}.
@@ -313,7 +314,7 @@ public class AESmithingTablePattern implements IPatternDetails, IMolecularAssemb
             if (!canSubstitute) {
                 this.possibleInputs = new GenericStack[] { new GenericStack(what, 1) };
             } else {
-                ItemStack[] matchingStacks = recipeIngredient.items().map(Holder::value).map(Item::getDefaultInstance)
+                ItemStack[] matchingStacks = CraftingRecipeUtil.itemHolders(recipeIngredient).map(Holder::value).map(Item::getDefaultInstance)
                         .toArray(ItemStack[]::new); // TODO 1.21.4 can't stay like this
                 this.possibleInputs = new GenericStack[matchingStacks.length + 1];
                 // Ensure that the stack chosen by the user gets precedence.

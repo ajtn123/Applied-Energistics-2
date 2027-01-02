@@ -44,13 +44,14 @@ import appeng.api.upgrades.UpgradeInventories;
 import appeng.core.localization.PlayerMessages;
 import appeng.hooks.AEToolItem;
 import appeng.items.AEBaseItem;
+import appeng.items.ItemTooltip;
 import appeng.items.contents.CellConfig;
 import appeng.recipes.game.StorageCellDisassemblyRecipe;
 import appeng.util.ConfigInventory;
 import appeng.util.InteractionUtil;
 import appeng.util.Platform;
 
-public class BasicStorageCell extends AEBaseItem implements IBasicCellItem, AEToolItem {
+public class BasicStorageCell extends AEBaseItem implements IBasicCellItem, AEToolItem, ItemTooltip {
     protected final double idleDrain;
     protected final int totalBytes;
     protected final int bytesPerType;
@@ -72,7 +73,7 @@ public class BasicStorageCell extends AEBaseItem implements IBasicCellItem, AETo
     }
 
     @Override
-    public void appendHoverText(ItemStack stack,
+    public void appendItemDetails(ItemStack stack,
             TooltipContext context,
             TooltipDisplay tooltipDisplay, Consumer<Component> lines,
             TooltipFlag tooltipFlags) {

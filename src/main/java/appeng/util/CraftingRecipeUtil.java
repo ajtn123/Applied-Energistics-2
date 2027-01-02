@@ -2,11 +2,14 @@ package appeng.util;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 import com.google.common.base.Preconditions;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
 import net.minecraft.util.context.ContextMap;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -15,6 +18,12 @@ import net.minecraft.world.item.crafting.SmithingRecipe;
 
 public final class CraftingRecipeUtil {
     private CraftingRecipeUtil() {
+    }
+
+    /** Matching item types, including custom ingredients that do not expose a vanilla holder set. */
+    public static Stream<Holder<Item>> itemHolders(Ingredient ingredient) {
+        var custom = ingredient.getCustomIngredient();
+        return custom == null ? ingredient.getValues().stream() : custom.items();
     }
 
     /**

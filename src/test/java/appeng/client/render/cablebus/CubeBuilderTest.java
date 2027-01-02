@@ -18,8 +18,8 @@ import org.junit.jupiter.params.provider.EnumSource;
 import org.mockito.Mockito;
 
 import net.minecraft.client.model.geom.builders.UVPair;
+import net.minecraft.client.particle.SingleQuadParticle;
 import net.minecraft.client.renderer.texture.SpriteContents;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.cuboid.FaceBakery;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
@@ -48,7 +48,7 @@ class CubeBuilderTest {
             var mockedSprite = mock(TextureAtlasSprite.class);
             var mockedSpriteContents = mock(SpriteContents.class);
             when(mockedSpriteContents.transparency()).thenReturn(Transparency.NONE);
-            when(mockedSprite.atlasLocation()).thenReturn(TextureAtlas.LOCATION_BLOCKS);
+            when(mockedSprite.atlasLocation()).thenReturn(SingleQuadParticle.Layer.OPAQUE_TERRAIN.textureAtlasLocation());
             when(mockedSprite.contents()).thenReturn(mockedSpriteContents);
             cb.setTexture(mockedSprite);
             cb.addQuad(side, 0, 0, 0, 1, 1, 1);
@@ -92,7 +92,7 @@ class CubeBuilderTest {
             var mockedSprite = mock(TextureAtlasSprite.class);
             var mockedSpriteContents = mock(SpriteContents.class);
             when(mockedSpriteContents.transparency()).thenReturn(Transparency.NONE);
-            when(mockedSprite.atlasLocation()).thenReturn(TextureAtlas.LOCATION_BLOCKS);
+            when(mockedSprite.atlasLocation()).thenReturn(SingleQuadParticle.Layer.OPAQUE_TERRAIN.textureAtlasLocation());
             when(mockedSprite.contents()).thenReturn(mockedSpriteContents);
             // Make sprite-relative UVs equal atlas UVs
             when(mockedSprite.getU(anyFloat())).thenAnswer(invocation -> invocation.getArgument(0));

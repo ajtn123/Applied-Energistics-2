@@ -391,7 +391,7 @@ public class CraftingService implements ICraftingService, IGridServiceProvider {
             var unsuitableCpusResult = new MutableObject<UnsuitableCpus>();
             cpuCluster = findSuitableCraftingCPU(job, prioritizePower, src, unsuitableCpusResult);
             if (cpuCluster == null) {
-                var unsuitableCpus = unsuitableCpusResult.getValue();
+                var unsuitableCpus = unsuitableCpusResult.get();
                 // If no CPUs were unsuitable, but we couldn't find one, that means there aren't any
                 if (unsuitableCpus == null) {
                     return CraftingSubmitResult.NO_CPU_FOUND;

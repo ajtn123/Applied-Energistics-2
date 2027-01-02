@@ -34,8 +34,9 @@ import appeng.api.ids.AEComponents;
 import appeng.api.implementations.items.IAEItemPowerStorage;
 import appeng.core.localization.Tooltips;
 import appeng.items.AEBaseItem;
+import appeng.items.ItemTooltip;
 
-public abstract class AEBasePoweredItem extends AEBaseItem implements IAEItemPowerStorage {
+public abstract class AEBasePoweredItem extends AEBaseItem implements IAEItemPowerStorage, ItemTooltip {
     // Any energy capacity below this threshold will be clamped to zero
     private static final double MIN_POWER = 0.0001;
     private final DoubleSupplier powerCapacity;
@@ -46,7 +47,7 @@ public abstract class AEBasePoweredItem extends AEBaseItem implements IAEItemPow
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
+    public void appendItemDetails(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
             Consumer<Component> lines,
             TooltipFlag tooltipFlags) {
         var storedEnergy = getAECurrentPower(stack);

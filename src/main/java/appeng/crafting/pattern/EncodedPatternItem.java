@@ -50,6 +50,7 @@ import appeng.core.AppEng;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
 import appeng.items.AEBaseItem;
+import appeng.items.ItemTooltip;
 import appeng.items.misc.MissingContentItem;
 import appeng.items.misc.WrappedGenericStack;
 import appeng.util.InteractionUtil;
@@ -59,7 +60,7 @@ import appeng.util.InteractionUtil;
  *
  * @param <T>
  */
-public class EncodedPatternItem<T extends IPatternDetails> extends AEBaseItem {
+public class EncodedPatternItem<T extends IPatternDetails> extends AEBaseItem implements ItemTooltip {
     // rather simple client side caching.
     private static final Map<ItemStack, ItemStack> SIMPLE_CACHE = new WeakHashMap<>();
 
@@ -118,7 +119,7 @@ public class EncodedPatternItem<T extends IPatternDetails> extends AEBaseItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
+    public void appendItemDetails(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
             Consumer<Component> lines,
             TooltipFlag flags) {
         var what = AEItemKey.of(stack);

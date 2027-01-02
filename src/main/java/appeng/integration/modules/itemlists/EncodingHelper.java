@@ -223,7 +223,7 @@ public final class EncodingHelper {
             Predicate<ItemStack> visiblePredicate) {
         // Return the first visible item immediately, remember the first item as a fallback if none are visible.
         ItemStack firstItem = ItemStack.EMPTY;
-        for (var iterator = ingredient.items().iterator(); iterator.hasNext();) {
+        for (var iterator = CraftingRecipeUtil.itemHolders(ingredient).iterator(); iterator.hasNext();) {
             var stack = iterator.next().value().getDefaultInstance();
             if (visiblePredicate.test(stack)) {
                 return stack;

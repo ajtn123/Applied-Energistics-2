@@ -90,6 +90,9 @@ public abstract class AEKey {
                 }
             });
 
+    // Value I/O requires a named field. The codec itself remains flat, including for missing content.
+    static final String TAG_KEY = "key";
+
     public static final Codec<AEKey> CODEC = MAP_CODEC.codec();
 
     public static final StreamCodec<RegistryFriendlyByteBuf, AEKey> STREAM_CODEC = StreamCodec.of(
@@ -147,7 +150,7 @@ public abstract class AEKey {
     @Nullable
     public static AEKey fromTagGeneric(ValueInput input) {
         try {
-            return input.read(MAP_CODEC).orElseThrow();
+            return input.read(TAG_KEY, CODEC).orElseThrow();
         } catch (Exception e) {
             LOG.warn("Cannot deserialize generic key from {}: {}", input, e);
             return null;
@@ -155,11 +158,10 @@ public abstract class AEKey {
     }
 
     /**
-     * Same as {@link #toTag(ValueOutput)}, but includes type information so that {@link #fromTagGeneric(ValueInput)}
-     * can restore this particular type of key withot knowing the actual type beforehand.
+     * Writes a self-describing key that {@link #fromTagGeneric(ValueInput)} can restore without knowing the type.
      */
     public final void toTagGeneric(ValueOutput output) {
-        output.store(MAP_CODEC, this);
+        output.store(TAG_KEY, CODEC, this);
     }
 
     /**
@@ -209,8 +211,8 @@ public abstract class AEKey {
     public abstract AEKey dropSecondary();
 
     /**
-     * Serialized keys MUST NOT contain keys that start with <code>#</code>, because this prefix can be used to add
-     * additional data into the same tag as the key.
+     * Writes a key for {@link AEKeyType#loadKeyFromTag(ValueInput)}. The built-in item and fluid channels also
+     * include the type so integrations can read the same data through {@link #fromTagGeneric(ValueInput)}.
      */
     public abstract void toTag(ValueOutput output);
 

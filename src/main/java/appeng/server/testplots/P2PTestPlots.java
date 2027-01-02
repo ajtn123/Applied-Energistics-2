@@ -123,7 +123,7 @@ public class P2PTestPlots {
                     .thenWaitUntil(() -> {
                         var cell = helper.getBlockEntity(cellPos, EnergyCellBlockEntity.class);
                         helper.check(
-                                cell.getAECurrentPower() > cellEnergy.getValue(),
+                                cell.getAECurrentPower() > cellEnergy.doubleValue(),
                                 "Cell should start charging through the P2P tunnel");
                     })
                     .thenSucceed();
@@ -181,7 +181,7 @@ public class P2PTestPlots {
                         var newLightLevel = helper.getLevel().getBrightness(LightLayer.BLOCK,
                                 helper.absolutePos(outputPos));
                         helper.check(
-                                newLightLevel > lightLevel.getValue(),
+                                newLightLevel > lightLevel.intValue(),
                                 "Light-Level didn't increase");
                     })
                     .thenExecute(() -> helper.pullLever(leverPos))
@@ -189,7 +189,7 @@ public class P2PTestPlots {
                         var newLightLevel = helper.getLevel().getBrightness(LightLayer.BLOCK,
                                 helper.absolutePos(outputPos));
                         helper.check(
-                                newLightLevel <= lightLevel.getValue(),
+                                newLightLevel <= lightLevel.intValue(),
                                 "Light-Level didn't reset");
                     })
                     .thenSucceed();
@@ -263,7 +263,7 @@ public class P2PTestPlots {
                     })
                     .thenWaitUntil(() -> {
                         helper.check(
-                                lightPanel.getValue().getMainNode().isOnline(),
+                                lightPanel.get().getMainNode().isOnline(),
                                 "The panel should initially be on");
                     })
                     // This toggles the toggle bus and will make the P2P run out of channels
@@ -275,7 +275,7 @@ public class P2PTestPlots {
                         }
                     })
                     .thenWaitUntil(() -> {
-                        if (lightPanel.getValue().getMainNode().isOnline()) {
+                        if (lightPanel.get().getMainNode().isOnline()) {
                             throw helper.assertionException(p2pOutputPos.east(), "should be offline");
                         }
                     })
@@ -288,7 +288,7 @@ public class P2PTestPlots {
                         }
                     })
                     .thenWaitUntil(() -> {
-                        if (!lightPanel.getValue().getMainNode().isOnline()) {
+                        if (!lightPanel.get().getMainNode().isOnline()) {
                             throw helper.assertionException(p2pOutputPos.east(), "should be online");
                         }
                     })

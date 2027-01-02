@@ -11,6 +11,7 @@ import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.neoforged.neoforge.network.connection.ConnectionType;
 
 public final class CodecTestUtil {
     private CodecTestUtil() {
@@ -18,7 +19,7 @@ public final class CodecTestUtil {
 
     public static <V> void testRoundtrip(StreamCodec<? super RegistryFriendlyByteBuf, V> streamCodec, V value) {
         var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(),
-                RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY));
+                RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY), ConnectionType.NEOFORGE);
         streamCodec.encode(buffer, value);
         var decoded = streamCodec.decode(buffer);
         assertEquals(value, decoded);

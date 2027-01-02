@@ -8,6 +8,7 @@ import io.netty.buffer.Unpooled;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.neoforged.neoforge.network.connection.ConnectionType;
 
 import appeng.core.network.ClientboundPacket;
 import appeng.core.network.CustomAppEngPayload;
@@ -32,7 +33,7 @@ public record GuiDataSyncPacket(int containerId, byte[] syncData) implements Cli
     }
 
     private static byte[] createSyncData(Consumer<RegistryFriendlyByteBuf> writer, RegistryAccess registryAccess) {
-        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), registryAccess);
+        var buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), registryAccess, ConnectionType.NEOFORGE);
         writer.accept(buffer);
         var result = new byte[buffer.readableBytes()];
         buffer.readBytes(result);

@@ -154,9 +154,10 @@ public class CraftingStatus {
             }
         }
 
-        long elapsedTime = logic.getElapsedTimeTracker().getElapsedTime();
-        long remainingItems = logic.getElapsedTimeTracker().getRemainingItemCount();
-        long startItems = logic.getElapsedTimeTracker().getStartItemCount();
+        var tracker = logic.getElapsedTimeTracker();
+        long elapsedTime = tracker.getElapsedTime();
+        long startItems = ElapsedTimeTracker.PROGRESS_SCALE;
+        long remainingItems = startItems - tracker.getScaledProgress();
         boolean suspended = logic.isJobSuspended();
 
         return new CraftingStatus(

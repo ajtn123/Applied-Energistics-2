@@ -34,6 +34,7 @@ import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -313,7 +314,7 @@ public class ColorApplicatorItem extends AEBasePoweredItem
             }
 
             for (var entry : TAG_TO_COLOR.entrySet()) {
-                if (item.builtInRegistryHolder().is(entry.getKey())) {
+                if (BuiltInRegistries.ITEM.wrapAsHolder(item).is(entry.getKey())) {
                     return entry.getValue();
                 }
             }
@@ -441,10 +442,10 @@ public class ColorApplicatorItem extends AEBasePoweredItem
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
+    public void appendItemDetails(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
             Consumer<Component> lines,
             TooltipFlag tooltipFlags) {
-        super.appendHoverText(stack, context, tooltipDisplay, lines, tooltipFlags);
+        super.appendItemDetails(stack, context, tooltipDisplay, lines, tooltipFlags);
         addCellInformationToTooltip(stack, lines);
     }
 

@@ -23,6 +23,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.TriState;
 import net.neoforged.neoforge.client.model.quad.QuadTransforms;
 import net.neoforged.neoforge.model.data.ModelData;
 
@@ -112,6 +113,12 @@ public final class P2PFrequencyPartModel implements PartModel {
             }
 
             @Override
+            public TriState ambientOcclusion() {
+                return TriState.FALSE;
+            }
+
+            @Override
+            @Deprecated
             public boolean useAmbientOcclusion() {
                 return false;
             }

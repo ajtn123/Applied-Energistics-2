@@ -40,7 +40,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 import net.neoforged.neoforge.model.data.ModelData;
 
@@ -50,7 +49,7 @@ import appeng.client.render.CubeBuilder;
 import appeng.core.AppEng;
 import appeng.helpers.Splotch;
 
-public class PaintSplotchesModel implements DynamicBlockStateModel {
+public class PaintSplotchesModel implements AEBlockStateModel {
     private static final Material TEXTURE_PAINT1 = new Material(AppEng.makeId("block/paint1"));
     private static final Material TEXTURE_PAINT2 = new Material(AppEng.makeId("block/paint2"));
     private static final Material TEXTURE_PAINT3 = new Material(AppEng.makeId("block/paint3"));
@@ -89,12 +88,12 @@ public class PaintSplotchesModel implements DynamicBlockStateModel {
     }
 
     @Override
-    public Material.Baked particleMaterial() {
+    public Material.Baked particleMaterial(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         return textures[0];
     }
 
     @Override
-    public @BakedQuad.MaterialFlags int materialFlags() {
+    public @BakedQuad.MaterialFlags int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         return materialFlags;
     }
 

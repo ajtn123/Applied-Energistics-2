@@ -104,7 +104,7 @@ public class FacadeItem extends AEBaseItem implements IFacadeItem {
 
         // Play a placement sound of the underlying block
         BlockState blockState = facade.getBlockState();
-        SoundType soundType = blockState.getSoundType();
+        SoundType soundType = blockState.getSoundType(level, blockPos, null);
         level.playSound(null, blockPos, soundType.getPlaceSound(), SoundSource.BLOCKS,
                 (soundType.getVolume() + 1.0F) / 2.0F,
                 soundType.getPitch() * 0.8F);
@@ -154,7 +154,7 @@ public class FacadeItem extends AEBaseItem implements IFacadeItem {
 
         BlockState blockState = block.defaultBlockState();
 
-        final boolean isWhiteListed = block.builtInRegistryHolder().is(AETags.FACADE_BLOCK_WHITELIST);
+        final boolean isWhiteListed = blockState.is(AETags.FACADE_BLOCK_WHITELIST);
         final boolean isModel = blockState.getRenderShape() == RenderShape.MODEL;
 
         final BlockState defaultState = block.defaultBlockState();

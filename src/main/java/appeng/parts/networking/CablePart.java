@@ -35,6 +35,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.network.connection.ConnectionType;
 
 import appeng.api.implementations.parts.ICablePart;
 import appeng.api.networking.GridFlags;
@@ -356,7 +357,7 @@ public abstract class CablePart extends AEBasePart implements ICablePart {
         // Hacky hacky hacky, but it works. Refreshes the client-side state even if we're on the server
         if (!isClientSide()) {
             updateConnections();
-            var packet = new RegistryFriendlyByteBuf(Unpooled.buffer(), getLevel().registryAccess());
+            var packet = new RegistryFriendlyByteBuf(Unpooled.buffer(), getLevel().registryAccess(), ConnectionType.NEOFORGE);
             writeToStream(packet);
             readFromStream(packet);
         }

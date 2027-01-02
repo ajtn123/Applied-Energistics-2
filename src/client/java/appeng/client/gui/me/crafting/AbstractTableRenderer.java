@@ -71,8 +71,8 @@ public abstract class AbstractTableRenderer<T> {
 
     public final void render(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, List<T> entries,
             int scrollOffset) {
-        int mouseXRelative = mouseX - screen.getGuiLeft();
-        int mouseYRelative = mouseY - screen.getGuiTop();
+        int mouseXRelative = mouseX - screen.getLeftPos();
+        int mouseYRelative = mouseY - screen.getTopPos();
 
         final int textColor = screen.getStyle().getColor(PaletteColor.DEFAULT_TEXT_COLOR).toARGB();
         List<Component> tooltipLines = null;
@@ -135,7 +135,7 @@ public abstract class AbstractTableRenderer<T> {
                     tooltipLines = getEntryTooltip(entry);
                     hovered = new StackWithBounds(
                             new GenericStack(entryStack, 0),
-                            new Rect2i(screen.getGuiLeft() + cellX, screen.getGuiTop() + cellY, CELL_WIDTH,
+                            new Rect2i(screen.getLeftPos() + cellX, screen.getTopPos() + cellY, CELL_WIDTH,
                                     CELL_HEIGHT));
                 }
             }

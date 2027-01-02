@@ -143,9 +143,10 @@ public final class TinyTNTPrimedEntity extends PrimedTnt implements IEntityWithC
         }
 
         // TODO 1.21.4: Can likely be rewritten to use the explosion calculator
-        var damageSource = Explosion.getDefaultDamageSource(this.level(), this);
+        ServerLevel level = (ServerLevel) this.level();
+        var damageSource = Explosion.getDefaultDamageSource(level, this);
         var ex = new ServerExplosion(
-                (ServerLevel) this.level(),
+                level,
                 this,
                 damageSource,
                 new ExplosionDamageCalculator(),
@@ -159,7 +160,7 @@ public final class TinyTNTPrimedEntity extends PrimedTnt implements IEntityWithC
         final List<Entity> list = this.level().getEntities(this, area);
 
         for (Entity e : list) {
-            e.hurt(level().damageSources().explosion(ex), 6);
+            e.hurtServer(level, level.damageSources().explosion(ex), 6);
         }
 
         var pos = new ArrayList<BlockPos>();
@@ -180,7 +181,7 @@ public final class TinyTNTPrimedEntity extends PrimedTnt implements IEntityWithC
                                             + (z + 0.5f - this.getZ()) * (z + 0.5f - this.getZ())));
 
                             final float fluidResistance = !state.getFluidState().isEmpty()
-                                    ? state.getFluidState().getExplosionResistance()
+                                    ? state.getFluidState().getExplosionResistance(level, point, ex)
                                     : 0f;
                             final float resistance = Math
                                     .max(block.getExplosionResistance(state, this.level(), point, ex), fluidResistance);
@@ -188,7 +189,7 @@ public final class TinyTNTPrimedEntity extends PrimedTnt implements IEntityWithC
 
                             if (strength > 0.01 && !state.isAir()) {
                                 level().setBlock(point, Blocks.AIR.defaultBlockState(), 3);
-                                state.onExplosionHit((ServerLevel) this.level(), point, ex, (stack, dropPoint) -> {
+                                state.onExplosionHit(level, point, ex, (stack, dropPoint) -> {
                                     Block.popResource(this.level(), dropPoint, stack);
                                 });
                                 pos.add(point);

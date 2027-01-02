@@ -38,11 +38,12 @@ import appeng.core.definitions.AEItems;
 import appeng.core.localization.GuiText;
 import appeng.core.localization.Tooltips;
 import appeng.items.AEBaseItem;
+import appeng.items.ItemTooltip;
 import appeng.items.contents.CellConfig;
 import appeng.me.cells.CreativeCellHandler;
 import appeng.util.ConfigInventory;
 
-public class CreativeCellItem extends AEBaseItem implements ICellWorkbenchItem {
+public class CreativeCellItem extends AEBaseItem implements ICellWorkbenchItem, ItemTooltip {
     public CreativeCellItem(Properties props) {
         super(props);
     }
@@ -62,7 +63,7 @@ public class CreativeCellItem extends AEBaseItem implements ICellWorkbenchItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
+    public void appendItemDetails(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
             Consumer<Component> lines,
             TooltipFlag tooltipFlags) {
         var inventory = StorageCells.getCellInventory(stack, null);

@@ -45,11 +45,11 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 import net.neoforged.neoforge.client.model.pipeline.QuadBakingVertexConsumer;
 import net.neoforged.neoforge.model.data.ModelProperty;
 
+import appeng.client.model.AEBlockStateModel;
 import appeng.core.AppEng;
 import appeng.decorative.solid.GlassState;
 import appeng.decorative.solid.QuartzGlassBlock;
@@ -57,7 +57,7 @@ import appeng.decorative.solid.QuartzGlassBlock;
 /**
  * Model class for the connected texture glass model.
  */
-public class QuartzGlassModel implements DynamicBlockStateModel {
+public class QuartzGlassModel implements AEBlockStateModel {
     // This unlisted property is used to determine the actual block that should be
     // rendered
     public static final ModelProperty<GlassState> GLASS_STATE = new ModelProperty<>();
@@ -163,7 +163,7 @@ public class QuartzGlassModel implements DynamicBlockStateModel {
     }
 
     @Override
-    public @BakedQuad.MaterialFlags int materialFlags() {
+    public @BakedQuad.MaterialFlags int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         return BakedQuad.FLAG_TRANSLUCENT;
     }
 
@@ -249,7 +249,7 @@ public class QuartzGlassModel implements DynamicBlockStateModel {
     }
 
     @Override
-    public Material.Baked particleMaterial() {
+    public Material.Baked particleMaterial(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         return this.particleMaterial;
     }
 

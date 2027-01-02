@@ -17,8 +17,9 @@ import appeng.api.stacks.AEKey;
 import appeng.api.stacks.AEKeyType;
 import appeng.api.stacks.AEKeyTypesInternal;
 import appeng.api.stacks.GenericStack;
+import appeng.items.ItemTooltip;
 
-public class MissingContentItem extends Item {
+public class MissingContentItem extends Item implements ItemTooltip {
     public MissingContentItem(Properties properties) {
         super(properties);
     }
@@ -77,10 +78,8 @@ public class MissingContentItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
+    public void appendItemDetails(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
             Consumer<Component> lines, TooltipFlag advanced) {
-        super.appendHoverText(stack, context, tooltipDisplay, lines, advanced);
-
         var error = stack.get(AEComponents.MISSING_CONTENT_ERROR);
         if (error != null) {
             lines.accept(Component.literal(error).withStyle(ChatFormatting.GRAY));

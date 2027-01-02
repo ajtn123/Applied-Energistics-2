@@ -5,14 +5,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.testframework.junit.EphemeralTestServerProvider;
 
 import appeng.util.BootstrapMinecraft;
 
@@ -21,7 +19,6 @@ import appeng.util.BootstrapMinecraft;
  * transaction commit when accessed via resource handlers (the transactional API).
  */
 @BootstrapMinecraft
-@ExtendWith(EphemeralTestServerProvider.class)
 class AppEngInternalInventoryTransactionTest {
 
     public AppEngInternalInventoryTransactionTest(MinecraftServer server) {

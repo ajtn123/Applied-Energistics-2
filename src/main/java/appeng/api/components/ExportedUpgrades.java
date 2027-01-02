@@ -1,5 +1,6 @@
 package appeng.api.components;
 
+import appeng.util.helpers.ItemComparisonHelper;
 import java.util.List;
 
 import com.mojang.serialization.Codec;
@@ -25,11 +26,11 @@ public record ExportedUpgrades(List<ItemStack> upgrades) {
             return true;
         if (!(object instanceof ExportedUpgrades that))
             return false;
-        return ItemStack.listMatches(upgrades, that.upgrades);
+        return ItemComparisonHelper.matches(upgrades, that.upgrades);
     }
 
     @Override
     public int hashCode() {
-        return ItemStack.hashStackList(upgrades);
+        return ItemComparisonHelper.hashStacks(upgrades);
     }
 }

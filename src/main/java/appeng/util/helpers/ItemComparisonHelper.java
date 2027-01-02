@@ -18,6 +18,7 @@
 
 package appeng.util.helpers;
 
+import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.nbt.CompoundTag;
@@ -32,6 +33,27 @@ import appeng.api.config.FuzzyMode;
 public final class ItemComparisonHelper {
 
     private ItemComparisonHelper() {
+    }
+
+    /** Compare stacks by slot, including their counts and components. */
+    public static boolean matches(List<ItemStack> left, List<ItemStack> right) {
+        if (left.size() != right.size()) {
+            return false;
+        }
+        for (int slot = 0; slot < left.size(); slot++) {
+            if (!ItemStack.matches(left.get(slot), right.get(slot))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static int hashStacks(List<ItemStack> items) {
+        int hash = 0;
+        for (var stack : items) {
+            hash = 31 * hash + ItemStack.hashItemAndComponents(stack);
+        }
+        return hash;
     }
 
     /**

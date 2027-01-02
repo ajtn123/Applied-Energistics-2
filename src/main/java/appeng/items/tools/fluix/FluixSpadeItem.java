@@ -14,8 +14,9 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 
 import appeng.hooks.IntrinsicEnchantItem;
+import appeng.items.ItemTooltip;
 
-public class FluixSpadeItem extends ShovelItem implements IntrinsicEnchantItem {
+public class FluixSpadeItem extends ShovelItem implements IntrinsicEnchantItem, ItemTooltip {
     private final IntrinsicEnchantment intrinsicEnchantment = new IntrinsicEnchantment(Enchantments.FORTUNE, 1);
 
     public FluixSpadeItem(Properties props) {
@@ -29,7 +30,7 @@ public class FluixSpadeItem extends ShovelItem implements IntrinsicEnchantItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
+    public void appendItemDetails(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
             Consumer<Component> tooltipComponents,
             TooltipFlag isAdvanced) {
         intrinsicEnchantment.appendHoverText(context, tooltipComponents);

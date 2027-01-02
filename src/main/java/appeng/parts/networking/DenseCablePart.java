@@ -70,7 +70,7 @@ public abstract class DenseCablePart extends CablePart {
     private boolean isDense(Direction of) {
         var adjacentPos = getBlockEntity().getBlockPos().relative(of);
 
-        if (!getLevel().hasChunkAt(adjacentPos)) {
+        if (!getLevel().isLoaded(adjacentPos)) {
             // Avoid loading chunk for this.
             return false;
         }

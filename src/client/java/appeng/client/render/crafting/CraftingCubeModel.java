@@ -38,12 +38,12 @@ import net.minecraft.core.Direction.Axis;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 import net.neoforged.neoforge.model.data.ModelData;
 
 import appeng.block.crafting.CraftingUnitType;
 import appeng.blockentity.crafting.CraftingCubeModelData;
+import appeng.client.model.AEBlockStateModel;
 import appeng.client.render.CubeBuilder;
 import appeng.client.render.MaterialUtil;
 import appeng.core.AppEng;
@@ -54,7 +54,7 @@ import appeng.util.Platform;
  * this base class handles adding the "ring" that frames the multi-block structure and delegates rendering of the
  * "inner" part of each block to the subclasses of this class.
  */
-public abstract class CraftingCubeModel implements DynamicBlockStateModel {
+public abstract class CraftingCubeModel implements AEBlockStateModel {
     private final Material.Baked ringCorner;
 
     private final Material.Baked ringHor;
@@ -250,12 +250,12 @@ public abstract class CraftingCubeModel implements DynamicBlockStateModel {
             float x1, float y1, float z1, float x2, float y2, float z2);
 
     @Override
-    public Material.Baked particleMaterial() {
+    public Material.Baked particleMaterial(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         return ringCorner;
     }
 
     @Override
-    public @BakedQuad.MaterialFlags int materialFlags() {
+    public @BakedQuad.MaterialFlags int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         return materialFlags;
     }
 

@@ -24,7 +24,6 @@
 package appeng.api.inventories;
 
 import java.util.Iterator;
-import java.util.function.Predicate;
 
 import com.google.common.base.Preconditions;
 
@@ -42,16 +41,13 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
-import appeng.api.config.FuzzyMode;
-import appeng.util.helpers.ItemComparisonHelper;
-
-public interface InternalInventory extends Iterable<ItemStack>, ItemTransfer {
+public interface InternalInventory extends Iterable<ItemStack>, SlottedItemTransfer {
 
     @Nullable
     static ItemTransfer wrapExternal(Level level, BlockPos pos, Direction side) {
         var handler = level.getCapability(Capabilities.Item.BLOCK, pos, side);
         if (handler != null) {
-            return new PlatformInventoryWrapper(handler);
+            return new PlatformItemTransfer(handler);
         }
         return null;
     }
@@ -76,13 +72,9 @@ public interface InternalInventory extends Iterable<ItemStack>, ItemTransfer {
         return new ContainerAdapter(this);
     }
 
-    int size();
-
     default int getSlotLimit(int slot) {
         return Item.ABSOLUTE_MAX_STACK_SIZE;
     }
-
-    ItemStack getStackInSlot(int slotIndex);
 
     /**
      * Puts the given stack in the given slot and circumvents any potential filters.
@@ -116,213 +108,9 @@ public interface InternalInventory extends Iterable<ItemStack>, ItemTransfer {
     }
 
     /**
-     * Attempts to insert as much of the given item into this inventory as possible.
-     *
-     * @param stack The stack to insert. Will not be mutated.
-     * @return The overflow, which can be the same object as stack.
-     */
-    default ItemStack addItems(ItemStack stack) {
-        return addItems(stack, false);
-    }
-
-    default ItemStack simulateAdd(ItemStack stack) {
-        return addItems(stack, true);
-    }
-
-    /**
-     * Attempts to insert as much of the given item into this inventory as possible.
-     *
-     * @param stack The stack to insert. Will not be mutated.
-     * @return The overflow, which can be the same object as stack.
-     */
-
-    default ItemStack addItems(ItemStack stack, boolean simulate) {
-        if (stack.isEmpty()) {
-            return ItemStack.EMPTY;
-        }
-
-        // Heuristically use a faster one-pass approach to fill inventories that we consider "large",
-        // i.e. external storage drawer inventories that might be exposed as hundreds of slots.
-        // 54 is the size of a double chest and will include the player inventory as well as our sky chest
-        if (size() <= 54) {
-            return addItemSlow(stack, simulate);
-        } else {
-            return addItemFast(stack, simulate);
-        }
-    }
-
-    /**
-     * This version of {@link #addItems} will try to stack items before adding them to empty slots.
-     */
-    private ItemStack addItemSlow(ItemStack stack, boolean simulate) {
-        var remainder = stack.copy();
-
-        for (int pass = 0; pass < 2; pass++) {
-            boolean fillEmptySlots = pass == 1;
-
-            for (int slot = 0; slot < size(); slot++) {
-                if (getStackInSlot(slot).isEmpty() == fillEmptySlots) {
-                    remainder = insertItem(slot, remainder, simulate);
-                }
-                if (remainder.isEmpty()) {
-                    return ItemStack.EMPTY;
-                }
-            }
-        }
-
-        return remainder;
-    }
-
-    /**
-     * This version of {@link #addItems} will try to add items to the first suitable slots in the inventory.
-     */
-    private ItemStack addItemFast(ItemStack stack, boolean simulate) {
-        var remainder = stack.copy();
-
-        for (int slot = 0; slot < size(); slot++) {
-            remainder = insertItem(slot, remainder, simulate);
-            if (remainder.isEmpty()) {
-                return ItemStack.EMPTY;
-            }
-        }
-
-        return remainder;
-    }
-
-    default ItemStack removeItems(int amount, ItemStack filter, @Nullable Predicate<ItemStack> destination) {
-        int slots = size();
-        ItemStack rv = ItemStack.EMPTY;
-
-        for (int slot = 0; slot < slots && amount > 0; slot++) {
-            final ItemStack is = getStackInSlot(slot);
-            if (is.isEmpty() || !filter.isEmpty() && !ItemStack.isSameItemSameComponents(is, filter)) {
-                continue;
-            }
-
-            if (destination != null) {
-                ItemStack extracted = extractItem(slot, amount, true);
-                if (extracted.isEmpty()) {
-                    continue;
-                }
-
-                if (!destination.test(extracted)) {
-                    continue;
-                }
-            }
-
-            // Attempt extracting it
-            ItemStack extracted = extractItem(slot, amount, false);
-
-            if (extracted.isEmpty()) {
-                continue;
-            }
-
-            if (rv.isEmpty()) {
-                // Use the first stack as a template for the result
-                rv = extracted;
-                filter = extracted;
-            } else {
-                // Subsequent stacks will just increase the extracted size
-                rv.grow(extracted.getCount());
-            }
-            amount -= extracted.getCount();
-        }
-
-        return rv;
-    }
-
-    default ItemStack simulateRemove(int amount, ItemStack filter, Predicate<ItemStack> destination) {
-        int slots = size();
-        ItemStack rv = ItemStack.EMPTY;
-
-        for (int slot = 0; slot < slots && amount > 0; slot++) {
-            final ItemStack is = getStackInSlot(slot);
-            if (!is.isEmpty() && (filter.isEmpty() || ItemStack.isSameItemSameComponents(is, filter))) {
-                ItemStack extracted = extractItem(slot, amount, true);
-
-                if (extracted.isEmpty()) {
-                    continue;
-                }
-
-                if (destination != null && !destination.test(extracted)) {
-                    continue;
-                }
-
-                if (rv.isEmpty()) {
-                    // Use the first stack as a template for the result
-                    rv = extracted.copy();
-                    filter = extracted;
-                } else {
-                    // Subsequent stacks will just increase the extracted size
-                    rv.grow(extracted.getCount());
-                }
-                amount -= extracted.getCount();
-            }
-        }
-
-        return rv;
-    }
-
-    /**
-     * For fuzzy extract, we will only ever extract one slot, since we're afraid of merging two item stacks with
-     * different damage values.
-     */
-    default ItemStack removeSimilarItems(int amount, ItemStack filter, FuzzyMode fuzzyMode,
-            Predicate<ItemStack> destination) {
-        int slots = size();
-        ItemStack extracted = ItemStack.EMPTY;
-
-        for (int slot = 0; slot < slots && extracted.isEmpty(); slot++) {
-            final ItemStack is = getStackInSlot(slot);
-            if (is.isEmpty() || !filter.isEmpty() && !ItemComparisonHelper.isFuzzyEqualItem(is, filter, fuzzyMode)) {
-                continue;
-            }
-
-            if (destination != null) {
-                ItemStack simulated = extractItem(slot, amount, true);
-                if (simulated.isEmpty()) {
-                    continue;
-                }
-
-                if (!destination.test(simulated)) {
-                    continue;
-                }
-            }
-
-            // Attempt extracting it
-            extracted = extractItem(slot, amount, false);
-        }
-
-        return extracted;
-    }
-
-    default ItemStack simulateSimilarRemove(int amount, ItemStack filter,
-            FuzzyMode fuzzyMode,
-            Predicate<ItemStack> destination) {
-        int slots = size();
-        ItemStack extracted = ItemStack.EMPTY;
-
-        for (int slot = 0; slot < slots && extracted.isEmpty(); slot++) {
-            final ItemStack is = getStackInSlot(slot);
-            if (is.isEmpty() || !filter.isEmpty() && !ItemComparisonHelper.isFuzzyEqualItem(is, filter, fuzzyMode)) {
-                continue;
-            }
-
-            // Attempt extracting it
-            extracted = extractItem(slot, amount, true);
-
-            if (!extracted.isEmpty() && destination != null && !destination.test(extracted)) {
-                extracted = ItemStack.EMPTY; // Keep on looking...
-            }
-        }
-
-        return extracted;
-    }
-
-    /**
      * @return The overflow
      */
-
+    @Override
     default ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
         Preconditions.checkArgument(slot >= 0 && slot < size(), "slot out of range");
 
@@ -362,6 +150,7 @@ public interface InternalInventory extends Iterable<ItemStack>, ItemTransfer {
         }
     }
 
+    @Override
     default ItemStack extractItem(int slot, int amount, boolean simulate) {
         var item = getStackInSlot(slot);
         if (item.isEmpty()) {

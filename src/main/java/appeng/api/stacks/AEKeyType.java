@@ -153,7 +153,7 @@ public abstract class AEKeyType {
     @Nullable
     public AEKey loadKeyFromTag(ValueInput input) {
         try {
-            return input.read(codec()).orElseThrow();
+            return input.read(AEKey.TAG_KEY, codec().codec()).orElseThrow();
         } catch (Exception e) {
             AELog.debug("Tried to load an invalid item key from NBT: %s", input, e);
             return null;

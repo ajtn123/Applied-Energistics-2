@@ -106,7 +106,7 @@ public class FluidPickupStrategy implements PickupStrategy {
     }
 
     private boolean isFluidBlacklisted(Fluid fluid) {
-        return fluid.builtInRegistryHolder().is(AETags.ANNIHILATION_PLANE_FLUID_BLACKLIST);
+        return fluid.defaultFluidState().is(AETags.ANNIHILATION_PLANE_FLUID_BLACKLIST);
     }
 
     /**

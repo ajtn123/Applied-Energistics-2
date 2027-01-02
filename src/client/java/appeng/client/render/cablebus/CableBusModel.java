@@ -48,7 +48,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 
 import appeng.api.parts.IPart;
@@ -59,13 +58,14 @@ import appeng.block.networking.CableBusRenderState;
 import appeng.block.networking.CableCoreType;
 import appeng.client.AppEngClient;
 import appeng.client.api.model.parts.PartModel;
+import appeng.client.model.AEBlockStateModel;
 import appeng.client.model.FacingModelState;
 import appeng.core.AppEng;
 
 /**
  * The built-in model for the cable bus block.
  */
-public class CableBusModel implements DynamicBlockStateModel {
+public class CableBusModel implements AEBlockStateModel {
 
     // The number of quads overall that will be cached
     private static final int CACHE_QUAD_COUNT = 5000;
@@ -149,27 +149,15 @@ public class CableBusModel implements DynamicBlockStateModel {
     }
 
     @Override
-    public Material.Baked particleMaterial() {
+    public Material.Baked particleMaterial(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         return particleTexture;
     }
 
     @Override
-    public @BakedQuad.MaterialFlags int materialFlags() {
+    public @BakedQuad.MaterialFlags int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         // Since we can attach practically any other model via a facade,
         // we can only return the worst-case flags here
         return BakedQuad.FLAG_TRANSLUCENT | BakedQuad.FLAG_ANIMATED;
-    }
-
-    @Override
-    public @BakedQuad.MaterialFlags int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state) {
-        // TODO 26.1: Determine flags based on attached part models
-        return materialFlags();
-    }
-
-    @Override
-    public Material.Baked particleMaterial(BlockAndTintGetter level, BlockPos pos, BlockState state) {
-        // TODO 26.1: Determine dynamic particle icon based on attached parts
-        return DynamicBlockStateModel.super.particleMaterial(level, pos, state);
     }
 
     // Determines whether a cable is connected to exactly two sides that are

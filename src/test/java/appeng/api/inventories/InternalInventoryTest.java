@@ -19,7 +19,6 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.junit.jupiter.MockitoSettings;
@@ -27,22 +26,67 @@ import org.mockito.junit.jupiter.MockitoSettings;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.TagValueInput;
+import net.minecraft.world.level.storage.TagValueOutput;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
-import net.neoforged.testframework.junit.EphemeralTestServerProvider;
 
 import appeng.util.BootstrapMinecraft;
 import appeng.util.inv.AppEngInternalInventory;
 import appeng.util.inv.filter.IAEItemFilter;
 
 @BootstrapMinecraft
-@ExtendWith(EphemeralTestServerProvider.class)
 class InternalInventoryTest {
 
+    private final MinecraftServer server;
+
     public InternalInventoryTest(MinecraftServer server) {
+        this.server = server;
+    }
+
+    @Test
+    void sparseInventoryPreservesSlotIndexAndComponents() {
+        var stack = new ItemStack(Items.DIAMOND, 3);
+        stack.set(DataComponents.CUSTOM_NAME, Component.literal("test"));
+        var inventory = new AppEngInternalInventory(3);
+        inventory.setItemDirect(2, stack);
+        var output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, server.registryAccess());
+        inventory.writeToNBT(output, "Items");
+        var restored = new AppEngInternalInventory(3);
+        restored.readFromNBT(TagValueInput.create(ProblemReporter.DISCARDING, server.registryAccess(), output.buildResult()),
+                "Items");
+        assertTrue(restored.getStackInSlot(0).isEmpty());
+        assertTrue(restored.getStackInSlot(1).isEmpty());
+        assertTrue(ItemStack.matches(stack, restored.getStackInSlot(2)));
+    }
+
+    @Test
+    void externalTransferUsesSnapshotsAndHonorsSimulation() {
+        var inventory = new AppEngInternalInventory(3);
+        inventory.setItemDirect(1, new ItemStack(Items.DIAMOND, 62));
+        var transfer = new PlatformItemTransfer(inventory.toResourceHandler());
+        var offered = new ItemStack(Items.DIAMOND, 3);
+        assertTrue(transfer.simulateAdd(offered).isEmpty());
+        assertEquals(62, inventory.getStackInSlot(1).getCount());
+        assertTrue(inventory.getStackInSlot(0).isEmpty());
+
+        assertTrue(transfer.addItems(offered).isEmpty());
+        assertEquals(3, offered.getCount());
+        assertEquals(64, inventory.getStackInSlot(1).getCount());
+        assertEquals(1, inventory.getStackInSlot(0).getCount());
+        transfer.getStackInSlot(1).shrink(3);
+        assertEquals(64, inventory.getStackInSlot(1).getCount());
+
+        assertEquals(5, transfer.simulateRemove(5, offered, stack -> true).getCount());
+        assertEquals(64, inventory.getStackInSlot(1).getCount());
+        assertTrue(transfer.removeItems(5, offered, stack -> false).isEmpty());
+        assertEquals(5, transfer.removeItems(5, offered, null).getCount());
+        assertTrue(inventory.getStackInSlot(0).isEmpty());
+        assertEquals(60, inventory.getStackInSlot(1).getCount());
     }
 
     @Nested
@@ -145,7 +189,7 @@ class InternalInventoryTest {
         void testSubInventoryOfSubInventoryDoesntChain() {
             var subSubInv = subInv.getSubInventory(7, 8);
             assertThat(subSubInv)
-                    .usingFieldByFieldElementComparator()
+                    .usingRecursiveComparison().withStrictTypeChecking()
                     .isEqualTo(inv.getSubInventory(8, 9));
         }
 
@@ -157,7 +201,7 @@ class InternalInventoryTest {
         void testSlotInventoryOfSubInventoryDoesntChain() {
             var slotInv = subInv.getSlotInv(7);
             assertThat(slotInv)
-                    .usingFieldByFieldElementComparator()
+                    .usingRecursiveComparison().withStrictTypeChecking()
                     .isEqualTo(inv.getSlotInv(8));
         }
     }
@@ -191,7 +235,7 @@ class InternalInventoryTest {
         void testSubInventoryDoesntChain() {
             var subSubInv = slotInv.getSubInventory(0, 1);
             assertThat(subSubInv)
-                    .usingFieldByFieldElementComparator()
+                    .usingRecursiveComparison().withStrictTypeChecking()
                     .isEqualTo(slotInv);
         }
 
@@ -199,7 +243,7 @@ class InternalInventoryTest {
         void testSlotInventoryDoesntChain() {
             var subSubInv = slotInv.getSlotInv(0);
             assertThat(subSubInv)
-                    .usingFieldByFieldElementComparator()
+                    .usingRecursiveComparison().withStrictTypeChecking()
                     .isEqualTo(slotInv);
         }
     }

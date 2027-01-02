@@ -18,7 +18,7 @@ public record StackWithBounds(GenericStack stack, Rect2i bounds) {
         if (stack != null) {
             return new StackWithBounds(
                     stack,
-                    new Rect2i(screen.getGuiLeft() + slot.x, screen.getGuiTop() + slot.y, 16, 16));
+                    new Rect2i(screen.getLeftPos() + slot.x, screen.getTopPos() + slot.y, 16, 16));
         }
         return null;
     }

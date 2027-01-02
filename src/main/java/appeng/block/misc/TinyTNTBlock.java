@@ -140,7 +140,7 @@ public class TinyTNTBlock extends AEBaseBlock {
     }
 
     @Override
-    public boolean dropFromExplosion(Explosion exp) {
+    public boolean canDropFromExplosion(BlockState state, BlockGetter level, BlockPos pos, Explosion exp) {
         return false;
     }
 

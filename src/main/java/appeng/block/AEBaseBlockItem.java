@@ -18,6 +18,7 @@
 
 package appeng.block;
 
+import appeng.items.ItemTooltip;
 import java.util.function.Consumer;
 
 import net.minecraft.network.chat.Component;
@@ -28,7 +29,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.Block;
 
-public class AEBaseBlockItem extends BlockItem {
+public class AEBaseBlockItem extends BlockItem implements ItemTooltip {
     private final AEBaseBlock blockType;
 
     public AEBaseBlockItem(Block id, Properties props) {
@@ -37,7 +38,7 @@ public class AEBaseBlockItem extends BlockItem {
     }
 
     @Override
-    public final void appendHoverText(ItemStack itemStack, Item.TooltipContext context, TooltipDisplay tooltipDisplay,
+    public final void appendItemDetails(ItemStack itemStack, Item.TooltipContext context, TooltipDisplay tooltipDisplay,
             Consumer<Component> toolTip,
             TooltipFlag tooltipFlags) {
         this.addCheckedInformation(itemStack, context, toolTip, tooltipFlags);

@@ -743,7 +743,7 @@ public final class TestPlots {
                                 if (i.isEmpty()) {
                                     return ItemStack.EMPTY;
                                 } else {
-                                    return i.get().items().map(Holder::value).map(Item::getDefaultInstance).findFirst()
+                                    return CraftingRecipeUtil.itemHolders(i.get()).map(Holder::value).map(Item::getDefaultInstance).findFirst()
                                             .orElse(ItemStack.EMPTY);
                                 }
                             }).toArray(ItemStack[]::new);

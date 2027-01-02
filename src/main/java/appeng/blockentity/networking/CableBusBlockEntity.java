@@ -274,7 +274,7 @@ public class CableBusBlockEntity extends AEBaseBlockEntity implements AEMultiBlo
 
     @Override
     public void notifyNeighbors() {
-        if (this.level != null && this.level.hasChunkAt(this.worldPosition) && !CableBusContainer.isLoading()) {
+        if (this.level != null && this.level.isLoaded(this.worldPosition) && !CableBusContainer.isLoading()) {
             Platform.notifyBlocksOfNeighbors(this.level, this.worldPosition);
         }
     }
@@ -282,7 +282,7 @@ public class CableBusBlockEntity extends AEBaseBlockEntity implements AEMultiBlo
     @Override
     public void notifyNeighborNow(Direction side) {
         var targetPos = getBlockPos().relative(side);
-        if (this.level != null && this.level.hasChunkAt(targetPos) && !CableBusContainer.isLoading()) {
+        if (this.level != null && this.level.isLoaded(targetPos) && !CableBusContainer.isLoading()) {
             var targetState = this.level.getBlockState(targetPos);
             if (!targetState.isAir()) {
                 NeighborUpdater.executeUpdate(level, targetState, targetPos,

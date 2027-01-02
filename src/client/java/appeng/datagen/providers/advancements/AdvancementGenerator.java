@@ -45,6 +45,7 @@ import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.criterion.InventoryChangeTrigger;
 import net.minecraft.advancements.criterion.ItemPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.advancements.AdvancementSubProvider;
 import net.minecraft.world.item.Items;
@@ -279,7 +280,7 @@ public class AdvancementGenerator implements AdvancementSubProvider {
 
         var facade = Advancement.Builder.advancement()
                 .display(
-                        AEItems.FACADE.get().createFacadeTemplate(Items.STONE.builtInRegistryHolder()),
+                        AEItems.FACADE.get().createFacadeTemplate(BuiltInRegistries.ITEM.wrapAsHolder(Items.STONE)),
                         localization.component("achievement.ae2.Facade", "Network Aesthetics"),
                         localization.component("achievement.ae2.Facade.desc", "Craft a Cable Facade"),
                         null /* background */,

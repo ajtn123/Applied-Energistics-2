@@ -13,7 +13,6 @@ import static org.mockito.Mockito.when;
 import java.nio.file.Path;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.io.TempDir;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoSettings;
@@ -25,9 +24,10 @@ import net.minecraft.util.datafix.DataFixers;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.storage.SavedDataStorage;
-import net.neoforged.testframework.junit.EphemeralTestServerProvider;
 
-@ExtendWith(EphemeralTestServerProvider.class)
+import appeng.util.BootstrapMinecraft;
+
+@BootstrapMinecraft
 @MockitoSettings
 class ServerCompassServiceTest {
     @Mock

@@ -33,6 +33,7 @@ import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.GenericStack;
 import appeng.core.AppEng;
+import appeng.items.ItemTooltip;
 import appeng.util.BootstrapMinecraft;
 import appeng.util.LoadTranslations;
 import appeng.util.RecursiveTagReplace;
@@ -133,8 +134,8 @@ class AEProcessingPatternTest {
         var stack = StackUtil.fromTag(registryAccess, tag);
 
         var lines = new ArrayList<Component>();
-        stack.getItem().appendHoverText(stack, Item.TooltipContext.EMPTY, TooltipDisplay.DEFAULT, lines::add,
-                TooltipFlag.ADVANCED);
+        ((ItemTooltip) stack.getItem()).appendItemDetails(stack, Item.TooltipContext.EMPTY, TooltipDisplay.DEFAULT,
+                lines::add, TooltipFlag.ADVANCED);
         return lines.stream().map(Component::getString).toList();
     }
 

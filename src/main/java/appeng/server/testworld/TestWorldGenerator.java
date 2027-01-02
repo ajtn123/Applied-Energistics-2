@@ -118,7 +118,7 @@ public class TestWorldGenerator {
                 origin.getY(),
                 positionedPlot.bounds.minZ() - 2);
         level.setBlock(signPos,
-                Blocks.OAK_SIGN.defaultBlockState().rotate(Rotation.CLOCKWISE_180),
+                Blocks.OAK_SIGN.defaultBlockState().rotate(level, signPos, Rotation.CLOCKWISE_180),
                 Block.UPDATE_ALL);
         level.getBlockEntity(signPos, BlockEntityType.SIGN).ifPresent(sign -> {
             var signText = sign.getText(true);

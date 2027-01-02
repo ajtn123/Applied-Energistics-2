@@ -31,7 +31,7 @@ public class BlockUpdate implements ILevelRunnable {
 
     @Override
     public void call(Level level) throws Exception {
-        if (level.hasChunkAt(this.pos)) {
+        if (level.isLoaded(this.pos)) {
             level.updateNeighborsAt(this.pos, Blocks.AIR);
         }
     }

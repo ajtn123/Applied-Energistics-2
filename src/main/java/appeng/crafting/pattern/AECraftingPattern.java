@@ -60,6 +60,7 @@ import appeng.api.stacks.KeyCounter;
 import appeng.blockentity.crafting.IMolecularAssemblerSupportedPattern;
 import appeng.core.localization.GuiText;
 import appeng.crafting.RecipeAccess;
+import appeng.util.CraftingRecipeUtil;
 
 public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSupportedPattern {
     public static final int CRAFTING_GRID_DIMENSION = 3;
@@ -610,7 +611,7 @@ public class AECraftingPattern implements IPatternDetails, IMolecularAssemblerSu
                 if (recipeIngredient == null) {
                     matchingStacks = new ItemStack[0];
                 } else {
-                    matchingStacks = recipeIngredient.items().map(Holder::value).map(Item::getDefaultInstance)
+                    matchingStacks = CraftingRecipeUtil.itemHolders(recipeIngredient).map(Holder::value).map(Item::getDefaultInstance)
                             .toArray(ItemStack[]::new); // TODO 1.21.4 can't stay like this
                 }
                 this.possibleInputs = new GenericStack[matchingStacks.length + 1];

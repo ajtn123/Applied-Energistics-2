@@ -291,11 +291,11 @@ public final class AEComponents {
 
     public static final DataComponentType<CustomData> MISSING_CONTENT_ITEMSTACK_DATA = register(
             "missing_content_itemstack_data",
-            builder -> builder.persistent(CustomData.CODEC).networkSynchronized(CustomData.STREAM_CODEC));
+            builder -> builder.persistent(CustomData.CODEC));
 
     public static final DataComponentType<CustomData> MISSING_CONTENT_AEKEY_DATA = register(
             "missing_content_aekey_data",
-            builder -> builder.persistent(CustomData.CODEC).networkSynchronized(CustomData.STREAM_CODEC));
+            builder -> builder.persistent(CustomData.CODEC));
 
     public static final DataComponentType<String> MISSING_CONTENT_ERROR = register("missing_content_error",
             builder -> builder.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));

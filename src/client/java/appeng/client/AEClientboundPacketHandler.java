@@ -34,6 +34,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.client.network.event.RegisterClientPayloadHandlersEvent;
 import net.neoforged.neoforge.common.SoundActions;
+import net.neoforged.neoforge.network.connection.ConnectionType;
 
 import appeng.api.util.IConfigurableObject;
 import appeng.blockentity.crafting.MolecularAssemblerAnimationStatus;
@@ -79,7 +80,8 @@ public class AEClientboundPacketHandler {
         AbstractContainerMenu c = player.containerMenu;
         if (c instanceof AEBaseMenu baseMenu && c.containerId == packet.containerId()) {
             baseMenu.receiveServerSyncData(
-                    new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(packet.syncData()), player.registryAccess()));
+                    new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(packet.syncData()), player.registryAccess(),
+                            ConnectionType.NEOFORGE));
         }
     }
 
@@ -116,7 +118,7 @@ public class AEClientboundPacketHandler {
             Player player) {
         spawnParticles(packet, player.level());
 
-        playBreakOrPickupSound(packet);
+        playBreakOrPickupSound(packet, player.level());
     }
 
     private void spawnParticles(BlockTransitionEffectPacket packet, Level level) {
@@ -135,7 +137,7 @@ public class AEClientboundPacketHandler {
         }
     }
 
-    private void playBreakOrPickupSound(BlockTransitionEffectPacket packet) {
+    private void playBreakOrPickupSound(BlockTransitionEffectPacket packet, Level level) {
 
         SoundEvent soundEvent;
         float volume;
@@ -145,7 +147,7 @@ public class AEClientboundPacketHandler {
             Fluid fluid = packet.blockState().getFluidState().getType();
             soundEvent = fluid.getFluidType().getSound(SoundActions.BUCKET_FILL);
             if (soundEvent == null) {
-                if (fluid.is(FluidTags.LAVA)) {
+                if (packet.blockState().getFluidState().is(FluidTags.LAVA)) {
                     soundEvent = SoundEvents.BUCKET_FILL_LAVA;
                 } else {
                     soundEvent = SoundEvents.BUCKET_FILL;
@@ -154,7 +156,7 @@ public class AEClientboundPacketHandler {
             volume = 1;
             pitch = 1;
         } else if (packet.soundMode() == BlockTransitionEffectPacket.SoundMode.BLOCK) {
-            SoundType soundType = packet.blockState().getSoundType();
+            SoundType soundType = packet.blockState().getSoundType(level, packet.pos(), null);
             soundEvent = soundType.getBreakSound();
             volume = soundType.volume;
             pitch = soundType.pitch;

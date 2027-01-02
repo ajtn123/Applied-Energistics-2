@@ -105,7 +105,6 @@ public class ElapsedTimeTracker {
         }
     }
 
-    // TODO: 1.21.4 Change the network packet and screen to use this rather than the counts below
     public float getProgress() {
         double startedUnits = 0;
         double completedUnits = 0;
@@ -116,16 +115,16 @@ public class ElapsedTimeTracker {
             completedUnits += completedForType / (double) keyType.getAmountPerUnit();
         }
 
-        return Mth.clamp((float) (completedUnits / startedUnits), 0, 1);
+        return startedUnits == 0 ? 1 : Mth.clamp((float) (completedUnits / startedUnits), 0, 1);
     }
 
-    @Deprecated(forRemoval = true)
-    public long getRemainingItemCount() {
-        return (int) (Integer.MAX_VALUE - (double) getProgress() * Integer.MAX_VALUE);
-    }
+    /**
+     * CraftingJobStatus and CraftingStatus carry integer counts, but mixed item and fluid work is measured
+     * in normalized units. Keep the same scale and round the remaining work down for both consumers.
+     */
+    public static final int PROGRESS_SCALE = Integer.MAX_VALUE;
 
-    @Deprecated(forRemoval = true)
-    public long getStartItemCount() {
-        return Integer.MAX_VALUE;
+    public int getScaledProgress() {
+        return PROGRESS_SCALE - (int) (PROGRESS_SCALE - (double) getProgress() * PROGRESS_SCALE);
     }
 }

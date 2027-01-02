@@ -237,7 +237,7 @@ public class WirelessTerminalMenuHost<T extends WirelessTerminalItem> extends It
         } else {
             MutableObject<Component> errorHolder = new MutableObject<>();
             if (getItem().getLinkedGrid(getItemStack(), getPlayer().level(), errorHolder::setValue) == null) {
-                this.linkStatus = ILinkStatus.ofDisconnected(errorHolder.getValue());
+                this.linkStatus = ILinkStatus.ofDisconnected(errorHolder.get());
             } else {
                 // If a grid exists, but no access point, we're out of range
                 this.linkStatus = ILinkStatus.ofDisconnected(PlayerMessages.OutOfRange.text());

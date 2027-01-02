@@ -42,7 +42,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 
 import appeng.blockentity.spatial.SpatialPylonBlockEntity;
@@ -52,7 +51,7 @@ import appeng.core.AppEng;
 /**
  * The baked model that will be used for rendering the spatial pylon.
  */
-public class SpatialPylonModel implements DynamicBlockStateModel {
+public class SpatialPylonModel implements AEBlockStateModel {
     private final Map<SpatialPylonTextureType, Material.Baked> materials;
     private final int materialFlags;
 
@@ -154,7 +153,7 @@ public class SpatialPylonModel implements DynamicBlockStateModel {
         // Reset back to default
         builder.setEmissiveMaterial(false);
 
-        parts.add(new SimpleModelWrapper(quadCollection.build(), true, particleMaterial()));
+        parts.add(new SimpleModelWrapper(quadCollection.build(), true, particleMaterial(level, pos, blockState)));
     }
 
     private static SpatialPylonTextureType getTextureTypeFromSideOutside(SpatialPylonBlockEntity.ClientState state,
@@ -192,20 +191,13 @@ public class SpatialPylonModel implements DynamicBlockStateModel {
     }
 
     @Override
-    public Material.Baked particleMaterial() {
+    public Material.Baked particleMaterial(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         return this.materials.get(SpatialPylonTextureType.DIM);
     }
 
     @Override
-    public @BakedQuad.MaterialFlags int materialFlags() {
-        return materialFlags;
-    }
-
-    @Override
     public @BakedQuad.MaterialFlags int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state) {
-        // TODO 26.1: Compute the actual wost-case material flags based on the concrete texture used by the pylon at the
-        // location
-        return DynamicBlockStateModel.super.materialFlags(level, pos, state);
+        return materialFlags;
     }
 
     public record Unbaked() implements CustomUnbakedBlockStateModel {

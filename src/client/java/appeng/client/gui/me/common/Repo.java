@@ -55,6 +55,7 @@ import appeng.client.gui.widgets.ISortSource;
 import appeng.core.AELog;
 import appeng.menu.me.common.GridInventoryEntry;
 import appeng.menu.me.common.IClientRepo;
+import appeng.util.CraftingRecipeUtil;
 import appeng.util.prioritylist.IPartitionList;
 
 /**
@@ -417,7 +418,7 @@ public class Repo implements IClientRepo {
     @Override
     public List<GridInventoryEntry> getByIngredient(Ingredient ingredient) {
         var entries = new ArrayList<GridInventoryEntry>();
-        var it = ingredient.items().iterator();
+        var it = CraftingRecipeUtil.itemHolders(ingredient).iterator();
         while (it.hasNext()) {
             entries.addAll(getByItem(it.next()));
         }

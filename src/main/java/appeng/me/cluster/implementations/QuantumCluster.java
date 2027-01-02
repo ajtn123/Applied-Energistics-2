@@ -148,7 +148,7 @@ public class QuantumCluster implements IAECluster, IActionHost {
                 // In future versions, we might actually want to delay the entire registration
                 // until the center
                 // block entity begins ticking normally.
-                if (level.hasChunkAt(qc.center.getBlockPos())) {
+                if (level.isLoaded(qc.center.getBlockPos())) {
                     final Level cur = level.getServer().getLevel(level.dimension());
 
                     final BlockEntity te = level.getBlockEntity(qc.center.getBlockPos());

@@ -298,10 +298,10 @@ public class FacadeBuilder {
             return quadCollection.getQuads(side);
         }
 
-        @SuppressWarnings("deprecation")
         @Override
+        @Deprecated
         public boolean useAmbientOcclusion() {
-            return originalPart.useAmbientOcclusion();
+            return ambientOcclusion() != TriState.FALSE;
         }
 
         @Override

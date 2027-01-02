@@ -29,16 +29,13 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
 /**
- * Wraps an inventory implementing ResourceHandler such that it can be used as an {@link InternalInventory}.
- * 
- * @deprecated We need to find a better abstraction of this since we use InternalInventory for UIs too, which still need
- *             direct mutable ItemStack access
+ * @deprecated External handler stacks are snapshots. Use {@link InternalInventory#wrapExternal} for transfers
+ *             and a real {@link InternalInventory} for menu slots.
  */
-public class PlatformInventoryWrapper implements InternalInventory {
-    private final ResourceHandler<ItemResource> handler;
-
+@Deprecated
+public class PlatformInventoryWrapper extends PlatformItemTransfer implements InternalInventory {
     public PlatformInventoryWrapper(ResourceHandler<ItemResource> handler) {
-        this.handler = handler;
+        super(handler);
     }
 
     @Override
@@ -47,25 +44,8 @@ public class PlatformInventoryWrapper implements InternalInventory {
     }
 
     @Override
-    public int size() {
-        return handler.size();
-    }
-
-    @Override
     public int getSlotLimit(int slot) {
         return handler.getCapacityAsInt(slot, ItemResource.EMPTY);
-    }
-
-    @Override
-    public ItemStack getStackInSlot(int slotIndex) {
-        // TODO 1.21.9: this is obviously not mutable
-        var resource = handler.getResource(slotIndex);
-        var amount = handler.getAmountAsInt(slotIndex);
-        if (!resource.isEmpty()) {
-            return resource.toStack(amount);
-        } else {
-            return ItemStack.EMPTY;
-        }
     }
 
     @Override
@@ -84,31 +64,4 @@ public class PlatformInventoryWrapper implements InternalInventory {
     public boolean isItemValid(int slot, ItemStack stack) {
         return handler.isValid(slot, ItemResource.of(stack));
     }
-
-    @Override
-    public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
-        try (var tx = Transaction.open(null)) {
-            var inserted = handler.insert(slot, ItemResource.of(stack), stack.getCount(), tx);
-            if (!simulate) {
-                tx.commit();
-            }
-            return stack.copyWithCount(stack.getCount() - inserted);
-        }
-    }
-
-    @Override
-    public ItemStack extractItem(int slot, int amount, boolean simulate) {
-        try (var tx = Transaction.open(null)) {
-            var resource = handler.getResource(slot);
-            if (resource.isEmpty()) {
-                return ItemStack.EMPTY;
-            }
-            var extracted = handler.extract(slot, resource, amount, tx);
-            if (!simulate) {
-                tx.commit();
-            }
-            return resource.toStack(extracted);
-        }
-    }
-
 }

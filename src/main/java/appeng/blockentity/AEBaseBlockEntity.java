@@ -41,7 +41,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -121,7 +120,7 @@ public class AEBaseBlockEntity extends BlockEntity
     }
 
     public boolean notLoaded() {
-        return !this.level.hasChunkAt(this.worldPosition);
+        return !this.level.isLoaded(this.worldPosition);
     }
 
     public final GlobalPos getGlobalPos() {
@@ -143,26 +142,19 @@ public class AEBaseBlockEntity extends BlockEntity
     protected void loadAdditional(ValueInput input) {
         // On the client, this can either be data received as part of an initial chunk update,
         // or as part of a sole block entity data update.
-        RegistryAccess registryAccess = null;
-        if (input.lookup() instanceof RegistryAccess) {
-            registryAccess = (RegistryAccess) input.lookup();
-        } else if (level != null) {
-            registryAccess = level.registryAccess();
-        }
         var updateData = input.getString("#upd").orElse(null);
         if (updateData != null) {
-            var decodedUpdateData = Base64.getDecoder().decode(updateData);
+            // Both the initial chunk update and the individual update packet target a placed block entity.
+            if (level == null) {
+                LOG.warn("Ignoring update packet for {} since no level is available.", this);
+                return;
+            }
 
-            if (registryAccess == null) {
-                LOG.warn("Ignoring  update packet for {} since no registry is available.", this);
-            } else if (readUpdateData(
-                    new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(decodedUpdateData), registryAccess,
-                            ConnectionType.NEOFORGE))) {
-                // Triggers a chunk re-render if the level is already loaded
-                if (level != null) {
-                    requestModelDataUpdate();
-                    level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 0);
-                }
+            var decodedUpdateData = Base64.getDecoder().decode(updateData);
+            if (readUpdateData(new RegistryFriendlyByteBuf(Unpooled.wrappedBuffer(decodedUpdateData),
+                    level.registryAccess(), ConnectionType.NEOFORGE))) {
+                requestModelDataUpdate();
+                level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 0);
             }
             return;
         }
@@ -509,15 +501,15 @@ public class AEBaseBlockEntity extends BlockEntity
     public void debugExport(JsonWriter writer, HolderLookup.Provider registries, Reference2IntMap<Object> machineIds,
             Reference2IntMap<IGridNode> nodeIds)
             throws IOException {
-        var data = new CompoundTag();
-        saveAdditional(TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries));
+        var data = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, registries);
+        saveAdditional(data);
 
         var ops = registries.createSerializationContext(JsonOps.INSTANCE);
         JsonStreamUtil.writeProperties(Map.of(
                 "blockState", BlockState.CODEC.encodeStart(ops, getBlockState()).getOrThrow(),
                 "level", level.dimension().identifier().toString(),
                 "pos", getBlockPos(),
-                "data", CompoundTag.CODEC.encodeStart(ops, data).getOrThrow()), writer);
+                "data", CompoundTag.CODEC.encodeStart(ops, data.buildResult()).getOrThrow()), writer);
     }
 
     @Override

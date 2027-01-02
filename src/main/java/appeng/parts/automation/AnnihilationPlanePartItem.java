@@ -15,12 +15,13 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 import appeng.core.localization.GuiText;
 import appeng.core.localization.Tooltips;
+import appeng.items.ItemTooltip;
 import appeng.items.parts.PartItem;
 
 /**
  * Special part item for {@link AnnihilationPlanePart} to handle enchants and extended tooltips.
  */
-public class AnnihilationPlanePartItem extends PartItem<AnnihilationPlanePart> {
+public class AnnihilationPlanePartItem extends PartItem<AnnihilationPlanePart> implements ItemTooltip {
     public AnnihilationPlanePartItem(Properties properties) {
         super(properties.component(DataComponents.ENCHANTABLE, new Enchantable(10))
                 .component(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY), AnnihilationPlanePart.class,
@@ -28,11 +29,9 @@ public class AnnihilationPlanePartItem extends PartItem<AnnihilationPlanePart> {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
+    public void appendItemDetails(ItemStack stack, TooltipContext context, TooltipDisplay tooltipDisplay,
             Consumer<Component> lines,
             TooltipFlag isAdvanced) {
-        super.appendHoverText(stack, context, tooltipDisplay, lines, isAdvanced);
-
         var enchantments = stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
         if (enchantments.isEmpty()) {
             lines.accept(Tooltips.of(GuiText.CanBeEnchanted));

@@ -56,7 +56,7 @@ public final class CraftingHelper {
                         .max(Comparator.comparingInt(Map.Entry::getValue))
                         .map(e -> ((AEItemKey) e.getKey()).toStack())
                         // TODO 1.21.4 Can't stay like this
-                        .orElse(ingredient.items().map(Holder::value).map(Item::getDefaultInstance).findFirst()
+                        .orElse(CraftingRecipeUtil.itemHolders(ingredient).map(Holder::value).map(Item::getDefaultInstance).findFirst()
                                 .orElse(ItemStack.EMPTY));
 
                 templateItems.set(i, stack);

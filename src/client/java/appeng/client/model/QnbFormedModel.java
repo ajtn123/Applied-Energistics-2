@@ -41,7 +41,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.DynamicBlockStateModel;
 import net.neoforged.neoforge.client.model.block.CustomUnbakedBlockStateModel;
 
 import appeng.block.qnb.QnbFormedState;
@@ -51,7 +50,7 @@ import appeng.client.render.MaterialUtil;
 import appeng.core.AppEng;
 import appeng.core.definitions.AEBlocks;
 
-public class QnbFormedModel implements DynamicBlockStateModel {
+public class QnbFormedModel implements AEBlockStateModel {
     private static final Identifier MODEL_RING = AppEng.makeId("block/quantum_ring");
     private static final Identifier MODEL_LINK = AppEng.makeId("block/quantum_link");
 
@@ -227,12 +226,12 @@ public class QnbFormedModel implements DynamicBlockStateModel {
     }
 
     @Override
-    public Material.Baked particleMaterial() {
+    public Material.Baked particleMaterial(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         return this.unformedRing.particleMaterial();
     }
 
     @Override
-    public @BakedQuad.MaterialFlags int materialFlags() {
+    public @BakedQuad.MaterialFlags int materialFlags(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         return materialFlags;
     }
 

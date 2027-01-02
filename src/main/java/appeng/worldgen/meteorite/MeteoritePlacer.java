@@ -34,6 +34,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
@@ -47,6 +48,12 @@ import appeng.worldgen.meteorite.fallout.FalloutSand;
 import appeng.worldgen.meteorite.fallout.FalloutSnow;
 
 public final class MeteoritePlacer {
+    // These two blocks count as solid for crater filling despite allowing movement through them.
+    static boolean isCraterGround(BlockState state) {
+        return Heightmap.Types.OCEAN_FLOOR_WG.isOpaque().test(state)
+                || state.is(Blocks.COBWEB) || state.is(Blocks.BAMBOO_SAPLING);
+    }
+
     public static void place(LevelAccessor level, PlacedMeteoriteSettings settings, BoundingBox boundingBox,
             RandomSource random) {
         var placer = new MeteoritePlacer(level, settings, boundingBox, random);
@@ -189,10 +196,8 @@ public final class MeteoritePlacer {
                     if (j > h + distanceFrom * 0.02) {
                         BlockState currentBlock = level.getBlockState(blockPos);
 
-                        if (craterType != CraterType.NORMAL && j < y && currentBlock.isSolid()) {
-                            if (j > h + distanceFrom * 0.02) {
-                                this.putter.put(level, blockPos, filler);
-                            }
+                        if (craterType != CraterType.NORMAL && j < y && isCraterGround(currentBlock)) {
+                            this.putter.put(level, blockPos, filler);
                         } else {
                             this.putter.put(level, blockPos, Blocks.AIR.defaultBlockState());
                         }

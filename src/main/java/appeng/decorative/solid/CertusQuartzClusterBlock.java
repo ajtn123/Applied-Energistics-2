@@ -106,7 +106,7 @@ public class CertusQuartzClusterBlock extends AEBaseBlock implements SimpleWater
     }
 
     public BlockState mirror(BlockState state, Mirror mirror) {
-        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+        return rotate(state, mirror.getRotation(state.getValue(FACING)));
     }
 
     public FluidState getFluidState(BlockState state) {
