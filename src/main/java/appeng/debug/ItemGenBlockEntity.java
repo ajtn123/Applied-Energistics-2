@@ -18,8 +18,9 @@
 
 package appeng.debug;
 
-import java.util.ArrayDeque;
-import java.util.Queue;
+import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -39,13 +40,20 @@ import appeng.util.inv.InternalInventoryHost;
 
 public class ItemGenBlockEntity extends AEBaseBlockEntity implements InternalInventoryHost {
 
-    private static final Queue<ItemStack> SHARED_POSSIBLE_ITEMS = new ArrayDeque<>();
+    // Delay registry access until an unfiltered generator first needs a stack.
+    private static final class AllItems {
+        static final ItemCycle CYCLE = new ItemCycle(BuiltInRegistries.ITEM.stream()
+                .filter(item -> item != Items.AIR)
+                .map(Item::getDefaultInstance)
+                .filter(stack -> !stack.isEmpty())
+                .toList());
+    }
 
     private final AppEngInternalInventory inv = new AppEngInternalInventory(this, 16, 64);
 
     private Item filter = Items.AIR;
 
-    private final Queue<ItemStack> possibleItems = new ArrayDeque<>();
+    private @Nullable ItemCycle filteredItems;
 
     public ItemGenBlockEntity(BlockEntityType<?> blockEntityType, BlockPos pos, BlockState blockState) {
         super(blockEntityType, pos, blockState);
@@ -54,9 +62,6 @@ public class ItemGenBlockEntity extends AEBaseBlockEntity implements InternalInv
     @Override
     public void clearRemoved() {
         super.clearRemoved();
-        if (SHARED_POSSIBLE_ITEMS.isEmpty()) {
-            initGlobalPossibleItems();
-        }
         scheduleInit();
     }
 
@@ -64,14 +69,6 @@ public class ItemGenBlockEntity extends AEBaseBlockEntity implements InternalInv
     public void onReady() {
         super.onReady();
         refillInv();
-    }
-
-    private synchronized static void initGlobalPossibleItems() {
-        if (SHARED_POSSIBLE_ITEMS.isEmpty()) {
-            for (Item item : BuiltInRegistries.ITEM) {
-                addPossibleItem(item, SHARED_POSSIBLE_ITEMS);
-            }
-        }
     }
 
     @Override
@@ -91,32 +88,34 @@ public class ItemGenBlockEntity extends AEBaseBlockEntity implements InternalInv
     }
 
     public void setItem(Item item) {
-        this.filter = item;
-        this.possibleItems.clear();
-
-        addPossibleItem(this.filter, this.possibleItems);
+        filter = item;
+        filteredItems = item == Items.AIR ? null : new ItemCycle(List.of(item.getDefaultInstance()));
         refillInv();
     }
 
-    private Queue<ItemStack> getPossibleItems() {
-        return this.filter != Items.AIR ? this.possibleItems : SHARED_POSSIBLE_ITEMS;
-    }
+    // Some tools have millions of durability values. Keep one template per item and
+    // visit the same damage values in order without materializing all of them.
+    static final class ItemCycle {
+        private final List<ItemStack> templates;
+        private int index;
+        private int damage;
 
-    private static void addPossibleItem(Item item, Queue<ItemStack> queue) {
-        if (item == null || item == Items.AIR) {
-            return;
+        ItemCycle(List<ItemStack> templates) {
+            this.templates = templates;
         }
 
-        ItemStack sampleStack = item.getDefaultInstance();
-        if (sampleStack.isDamageableItem()) {
-            int maxDamage = sampleStack.getMaxDamage();
-            for (int dmg = 0; dmg < maxDamage; dmg++) {
-                ItemStack is = sampleStack.copy();
-                is.setDamageValue(dmg);
-                queue.add(is);
+        synchronized ItemStack next() {
+            var template = templates.get(index);
+            var result = template.copyWithCount(template.getMaxStackSize());
+            if (result.isDamageableItem()) {
+                result.setDamageValue(damage);
+                if (++damage < template.getMaxDamage()) {
+                    return result;
+                }
+                damage = 0;
             }
-        } else {
-            queue.add(item.getDefaultInstance());
+            index = (index + 1) % templates.size();
+            return result;
         }
     }
 
@@ -139,12 +138,10 @@ public class ItemGenBlockEntity extends AEBaseBlockEntity implements InternalInv
     }
 
     private void refillSlot(int slot) {
-        var stack = getPossibleItems().poll();
-        if (stack != null) {
-            var copy = stack.copy();
-            copy.setCount(stack.getMaxStackSize());
-            inv.setItemDirect(slot, copy);
-            getPossibleItems().add(stack);
+        var cycle = filteredItems != null ? filteredItems : AllItems.CYCLE;
+        var stack = cycle.next();
+        if (!stack.isEmpty()) {
+            inv.setItemDirect(slot, stack);
         }
     }
 }
